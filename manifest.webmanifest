@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Cinzas do Exílio",
+  "short_name": "Cinzas",
+  "description": "RPG de ação automático: tu escolhes as dungeons e o equipamento, o herói luta sozinho.",
+  "lang": "pt",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d090b",
+  "theme_color": "#0d090b",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

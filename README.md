@@ -2,7 +2,7 @@
 
 RPG de ação em português, inspirado no Path of Exile 2, em que o herói luta sozinho. Tu tratas do equipamento, das gemas, da árvore de passivas e escolhes as dungeons, tudo a partir do Esconderijo.
 
-Joga-se no browser, sem instalar nada: basta abrir `index.html` num servidor web (por exemplo, o GitHub Pages).
+Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instalado no telemóvel: **Definições → Instalar o jogo**. Instalado, também abre sem internet.
 
 ## O que tem
 
@@ -25,6 +25,8 @@ Joga-se no browser, sem instalar nada: basta abrir `index.html` num servidor web
 | `js/draw.js` | Câmara e desenho |
 | `js/ui.js` | Menus e ciclo do jogo |
 | `js/save.js` | Gravação automática no aparelho e código de save |
+| `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
+| `testes/versao.js` | Atualiza a lista de ficheiros em `sw.js` |
 | `testes/simular.js` | Joga a campanha sozinho para testar bugs e equilíbrio |
 
 Os afixos dos itens são guardados pela posição na lista. **Junta sempre os novos no fim**, senão os itens dos saves antigos mudam. O mesmo vale para os nós da árvore.
@@ -36,3 +38,11 @@ node testes/simular.js guerreiro 60
 ```
 
 Classes: `guerreiro`, `arqueira`, `feiticeira`, `mercenario`, `monge`, `bruxa`. O número é a quantidade de dungeons.
+
+## Antes de enviar uma versão nova
+
+```
+node testes/versao.js
+```
+
+Sem isto, quem tem o jogo instalado continua na versão antiga.
