@@ -1,30 +1,35 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "88d850c918dfa365edac3668c8b7b0bb9c7d52369e6fd34acb142a95e6b6ed44",
- "manifest.webmanifest": "90fc100e136669f09d9bb08daf9384a1d69faa9e1c72e3a11cbb094279b8535b",
+ "index.html": "a8c8f9bec10a84610af15f59d0113dc28b134084cfdf7e123823fbd7790fd27d",
+ "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/atlas.js": "7202fe96da97c2d05cb257614fb8521a5cef2c492bfdb1e8fd057e2e85f108cf",
  "js/calc.js": "1454400318e603c8cc27be151ba67ef21711a32438e8a93a6fb0b735becec14c",
  "js/data.js": "d0140424eb24ddb71a1d5d949d7fff50ec0944a5a188a73e85d37c6bd41a20fb",
- "js/draw.js": "a62be1c5eb2ec7eb87cbfe6a6d6b677b73795d459e644492a593357c7286a158",
+ "js/draw.js": "2d4e6fd5e94884aa08cc50817450fc95ae167c0be0a0a97f86a07da9f35f7ade",
  "js/extra.js": "d611885ea28ced93cd38ede046b279741404145a7058bc043b3108aa0b1a543c",
- "js/instalar.js": "c8d86cf80f70c183d9cf62a7e39900cd6956b488f57cc160f13d0ef2d2b0faee",
+ "js/heroi.js": "4bc175cb7268fb50a65979c37285c6bbadf78e548303d233635e5049b2a270f6",
+ "js/instalar.js": "fa0ed80c8e4fb2669b371b5cc8625e696b633f538766c17aa634c0c376ff6b48",
  "js/itens.js": "29801bbf0ca238f75aed104bc289768dfd76f610d871fbc87373e2bc4e5b832b",
  "js/leva3.js": "1fddc94426f1c2279b0f4c0d7f671d43a17342b2832cb82a46b01b13124b721c",
  "js/look.js": "bfe553e877300d7474f96a7caea56a2d2102f850f7eb38698976e2392adef434",
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/models.js": "1cd10a9cc01da1cb335eada108ecd649944faf35d584a3d0924cd94bb5692109",
- "js/render.js": "d08ab6583fd918783f5856af7e0a9e7cb65c2450c3b898975658da4ff40b84b2",
+ "js/render.js": "5362726cf6a4de5aa91c771ee61def462893eee4cc6c7d1aec3f78ea75a9b286",
  "js/save.js": "8802efc63f642d1db5355225048fef7dbdbf6ff2864fa84c00270c6df9133c09",
  "js/sim.js": "42bb72fa0d8e3e10caec21dec3182a95d5b571a1c34e9293aff46a340b0bb5f9",
- "js/ui.js": "dcab1b25bd9574c91f0687dced00da7ef7f7856849870b8a19da57c53a4fcb5f",
+ "js/ui.js": "a532538501d89f3cbe4d02daa95c96c1c756d7eb4d55881cf9df0b58a1d18376",
  "js/ui3.js": "14ef9f8b4d97d2e99fcbb1ccf71b95fc1edc26245c886a7f0a194fa3e2de4ef8",
  "js/uniques.js": "12ec6313a2ab34301286dc9a23343923770628084d6863a2143d9c852cfdd806",
  "icones/icone-192.png": "5195c834837af21d5b88971c79c57d571097fba9d0b24dff19d45df50bdacc3b",
  "icones/icone-512.png": "6ef2569d1dc21da585485350038c897e3ec573420c3c8874e13940ec727b508c",
  "icones/icone-apple-180.png": "40fb947895a8aaaba9bf2d52d8dd03487b6fdc766d3132ae7bd6b9ddb57e383f",
  "icones/icone-mascara-512.png": "22d05de7a216d886d7996271d263e9a14d9692e7b59b16ac4a8c37ead4b13747",
- "icones/itens.png": "25faff68dda33bacbebe3d34f749e43697d81658a43f6431a0cc10d15bdb2202"
+ "icones/itens.png": "25faff68dda33bacbebe3d34f749e43697d81658a43f6431a0cc10d15bdb2202",
+ "letras/LICENCA.txt": "6b78313d0d45db00c8c0bb990557565a19ad219d3dfc6f77cc1fd48fa893c8fb",
+ "letras/texto-500.woff": "fe4e1fb7757dcc57e49d2f5028399a8fdc644da3c87f934754fe3688bb0affb0",
+ "letras/texto-600.woff": "7370c7fa4d2baf04dc346a0183247006e122ed94d8e574a7cfd033c9390c9365",
+ "letras/titulo-700.woff": "89421835b078e02d4e8f31ade0e9502f77508bd2e44a635a281498261b3ae917"
 };/*FIM*/
 const V='cinzas-'+VERSAO(),FT='cinzas-letras';
 function VERSAO(){let h=5381;for(const c of JSON.stringify(FX))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)}

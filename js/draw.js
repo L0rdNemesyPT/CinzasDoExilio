@@ -1,8 +1,10 @@
 'use strict';
 /* ===== CÂMARA, TERRENO E DESENHO ===== */
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+/* as letras ficam numa folha própria, à resolução do ecrã, por cima do píxel ampliado */
+const cvT=document.getElementById('cvT'),ctT=cvT.getContext('2d'),TQ=[];
 const cam={x:0,y:300,z:3,min:1,max:6};let DPR=1,VW=1,VH=1,OX=0,OY=0;
-function resize(){DPR=Math.max(1,window.devicePixelRatio||1);cam.min=Math.max(1,Math.round(.55*DPR));cam.max=Math.max(cam.min+1,Math.round(2.4*DPR));VW=Math.max(1,Math.ceil(innerWidth*DPR/cam.z));VH=Math.max(1,Math.ceil(innerHeight*DPR/cam.z));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}cv.style.width=VW*cam.z/DPR+'px';cv.style.height=VH*cam.z/DPR+'px';ctx.imageSmoothingEnabled=false}
+function resize(){DPR=Math.max(1,window.devicePixelRatio||1);cam.min=Math.max(1,Math.round(.55*DPR));cam.max=Math.max(cam.min+1,Math.round(2.4*DPR));VW=Math.max(1,Math.ceil(innerWidth*DPR/cam.z));VH=Math.max(1,Math.ceil(innerHeight*DPR/cam.z));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}cv.style.width=VW*cam.z/DPR+'px';cv.style.height=VH*cam.z/DPR+'px';ctx.imageSmoothingEnabled=false;const w=Math.ceil(innerWidth*DPR),h=Math.ceil(innerHeight*DPR);if(cvT.width!==w||cvT.height!==h){cvT.width=w;cvT.height=h;cvT.style.width=innerWidth+'px';cvT.style.height=innerHeight+'px'}}
 function setZoom(z){cam.z=clamp(Math.round(z),cam.min,cam.max);resize()}
 const toArt=(cx,cy)=>[cam.x+cx*DPR/cam.z-VW/2,cam.y+cy*DPR/cam.z-VH/2],toWorld=(cx,cy)=>{const[a,b]=toArt(cx,cy);return[(a/24+b/12)/2,(b/12-a/24)/2]},toScreen=(x,y,z=0)=>[(isoX(x,y)-cam.x+VW/2)*cam.z/DPR,(isoY(x,y,z)-cam.y+VH/2)*cam.z/DPR];
 function put(s,x,y,z=0,dy=0){const X=Math.round(isoX(x,y))-s.ax+OX,Y=Math.round(isoY(x,y,z)+dy)-s.ay+OY;if(X>VW||Y>VH||X+s.w<0||Y+s.h<0)return;ctx.drawImage(s.c,X,Y)}
@@ -34,10 +36,10 @@ function buildWalls(m){const N=m.N,at=(x,y)=>x<0||y<0||x>=N||y>=N?0:m.t[y*N+x],f
 const wallS=(m,w)=>spr(`wl|${m.b}|${w.k}|${w.tall}|${w.v}`,wallFn(w.k,w.tall,w.v,m.bio),{shadow:0});
 /* luzes */
 const LG=new Map();function light(x,y,z,r,c,a=1){const k=c+r;let g=LG.get(k);if(!g){g=document.createElement('canvas');g.width=g.height=r*2;const q=g.getContext('2d'),h=hex(c),G0=q.createRadialGradient(r,r,1,r,r,r);G0.addColorStop(0,`rgba(${h},.42)`);G0.addColorStop(.45,`rgba(${h},.14)`);G0.addColorStop(1,`rgba(${h},0)`);q.fillStyle=G0;q.fillRect(0,0,r*2,r*2);LG.set(k,g)}ctx.globalAlpha=a;ctx.drawImage(g,Math.round(isoX(x,y)+OX-r),Math.round(isoY(x,y,z)+OY-r));ctx.globalAlpha=1}
-const DG={0:[7,5,5,5,7],1:[2,6,2,2,7],2:[7,1,7,4,7],3:[7,1,3,1,7],4:[5,5,7,1,1],5:[7,4,7,1,7],6:[7,4,7,5,7],7:[7,1,2,2,2],8:[7,5,7,5,7],9:[7,5,7,1,7],k:[5,6,4,6,5],M:[5,7,7,5,5],',':[0,0,0,2,4]};
 const shortN=n=>n<10000?String(n):n<1e6?Math.round(n/1000)+'k':(n/1e6).toFixed(1).replace('.',',')+'M';
-function pixText(s,x,y,c,q=1){x=Math.round(x-s.length*2*q);y=Math.round(y);for(const p of[1,0]){ctx.fillStyle=p?'#160a08':c;for(let i=0;i<s.length;i++){const g=DG[s[i]];if(g)for(let r=0;r<5;r++)for(let b=0;b<3;b++)if(g[r]&(4>>b)){if(p)ctx.fillRect(x+i*4*q+b*q-1,y+r*q-1,q+2,q+2);else ctx.fillRect(x+i*4*q+b*q,y+r*q,q,q)}}}}
-function txt(s,x,y,c,sz=9,bg){ctx.font=`600 ${sz}px "Pixelify Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';x=Math.round(x);y=Math.round(y);if(bg){const w=Math.ceil(ctx.measureText(s).width/2)+3;ctx.fillStyle=bg;ctx.fillRect(x-w,y-6,w*2,11)}ctx.lineWidth=3;ctx.strokeStyle='#140a08';ctx.lineJoin='round';ctx.strokeText(s,x,y);ctx.fillStyle=c;ctx.fillText(s,x,y)}
+function txt(s,x,y,c,sz=14,bg){TQ.push([s,x,y,c,sz,bg])}
+/* nomes de loot (com fundo): se dois se tapam, o de cima sobe; nenhum sai pelos lados */
+function drawT(){if(!TQ.length&&!TQ.on)return;ctT.clearRect(0,0,cvT.width,cvT.height);TQ.on=TQ.length;const q=cam.z,R=[];ctT.textAlign='center';ctT.textBaseline='middle';ctT.lineJoin='round';TQ.sort((a,b)=>b[2]-a[2]);for(const[s,x,y,c,sz,bg]of TQ){const f=sz*DPR*(A.cfg.tl?1.15:1);let X=Math.round(x*q),Y=Math.round(y*q);ctT.font=`600 ${f}px "Cinzas Texto",sans-serif`;if(bg){const w=ctT.measureText(s).width/2+5*DPR,h=f*.72;if(X<-w||X>cvT.width+w)continue;X=clamp(X,w+3*DPR,cvT.width-w-3*DPR);for(let k=0,m=1;m&&k<12;k++){m=0;for(const r of R)if(Math.abs(r[0]-X)<r[2]+w&&Math.abs(r[1]-Y)<h*2+DPR){Y=r[1]-h*2-DPR*1.5;m=1}}R.push([X,Y,w]);ctT.fillStyle=bg;ctT.fillRect(X-w,Y-h,w*2,h*2)}else{ctT.lineWidth=f*.26;ctT.strokeStyle='#140a08';ctT.strokeText(s,X,Y)}ctT.fillStyle=c;ctT.fillText(s,X,Y+f*.04)}TQ.length=0}
 function hpBar(x,y,z,k,w,c){const X=Math.round(isoX(x,y)+OX-w/2),Y=Math.round(isoY(x,y,z)+OY);ctx.fillStyle='#1d120b';ctx.fillRect(X-1,Y-1,w+2,4);ctx.fillStyle='#4a1510';ctx.fillRect(X,Y,w,2);ctx.fillStyle=c;ctx.fillRect(X,Y,Math.max(1,Math.round(w*k)),2)}
 const frameOf=u=>u.atk>0?'a'+clamp(Math.floor((1-u.atk)*3),0,2):u.mt>0?'w'+Math.floor(u.mv*3.6)%4:'i';
 const eH=e=>e.boss?2.15:e.big?1.35:e.b.fly?1.15:.98;
@@ -84,8 +86,8 @@ function drawGame(now,dt){const g=G,m=g.map,h=g.h,N=m.N;budT=performance.now()+6
  for(const e of g.mobs)if(vis(e.x,e.y)&&!e.boss&&(e.hp<e.mhp||e.rar===2))hpBar(e.x,e.y,eH(e)*(e.rar===2?1.1:1),clamp(e.hp/e.mhp,0,1),e.rar===2?24:12,['#e0402c','#6a8cff','#ffcf3a'][e.rar]||'#e0402c');
  for(const u of g.gd)if(u.mhp&&!u.dead&&u.hp<u.mhp&&vis(u.x,u.y))hpBar(u.x,u.y,u.m==='petUrso'?1.3:1.1,clamp(u.hp/u.mhp,0,1),12,'#5aa8ff');
  if(!g.over)hpBar(h.x,h.y,1.22,clamp(h.hp/g.S.life,0,1),18,'#5ecb3c');
- labels.slice(-9).forEach(l=>txt(l[0],l[1],l[2],l[3],8,'rgba(10,6,8,.72)'));
- for(const t of g.tx){const X=isoX(t.x,t.y)+OX,Y=isoY(t.x,t.y,1)+OY-t.t*18;typeof t.s==='number'?pixText(shortN(t.s),X,Y,t.c,t.big?2:1):txt(t.s,X,Y-6,t.c,t.big?11:9)}}
+ labels.slice(-9).forEach(l=>txt(l[0],l[1],l[2]+4,l[3],13,'rgba(10,6,8,.8)'));
+ for(const t of g.tx.slice(-20)){if(t.dx==null){const n=TQ.n=(TQ.n||0)+1;t.dx=(n*5%11-5)*4.6;t.dy=(n*3%4)*5}const X=isoX(t.x,t.y)+OX+(typeof t.s==='number'?t.dx:0),Y=isoY(t.x,t.y,1)+OY-t.t*18-(typeof t.s==='number'?t.dy:9);typeof t.s==='number'?txt(shortN(t.s),X,Y,t.c,t.big?20:13):txt(t.s,X,Y-6,t.c,t.big?18:14)}}
 let HUDY=0;
 const TMC=id=>id.startsWith('e_')?(UQM[id.slice(2)]?UQM[id.slice(2)].c[1]:EX[id.slice(2)]?EX[id.slice(2)][1]:'#fff'):id.startsWith('h_')?RMOD[id.slice(2)].c:id==='fr'?'#ff5a4a':'#ffb0a0';
 const tc=document.createElement('canvas'),tcx=tc.getContext('2d');

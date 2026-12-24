@@ -84,7 +84,7 @@ function hit(p,ox,oy,oz,dx,dy,dz){ // devolve t ou 1e9
   NX=nx;NY=ny;NZ=nz;LX=x+a*t;LY=y+b*t;LZ=z+c*t;return t}
 
 function render(g,o={}){
-  let a=1e9,b=-1e9,c=1e9,d=-1e9;const P=g.p,sh=o.shadow!==0;
+  let a=1e9,b=-1e9,c=1e9,d=-1e9;const P=g.p,sh=o.shadow!==0,qz=o.q||11;
   for(const p of P){a=Math.min(a,p.s[0]);b=Math.max(b,p.s[1]);c=Math.min(c,p.s[2]);d=Math.max(d,p.s[3]);
     if(sh&&!p.mat.glow){a=Math.min(a,p.sh[0]);b=Math.max(b,p.sh[1]);c=Math.min(c,p.sh[2]);d=Math.max(d,p.sh[3])}}
   const ax=Math.ceil(-a)+2,ay=Math.ceil(-c)+2,W=Math.ceil(b)+ax+2,H=Math.ceil(d)+ay+2;
@@ -100,10 +100,10 @@ function render(g,o={}){
     q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;
     if(!q.mat.glow){const m=q.m;let wx=m[0]*nx+m[1]*ny+m[2]*nz,wy=m[3]*nx+m[4]*ny+m[5]*nz,wz=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
       let nd=wx*L[0]+wy*L[1]+wz*L[2];
-      if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;for(const p of P)if(!p.mat.glow&&hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}else nd=0;
+      if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);for(const p of P){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
       const k=.5+.66*nd+.06*wz;r*=k*1.03;gg*=k;bb*=k*(1.08-.14*nd)}
     const by=.25+.5*BAY[(py&3)*4+(px&3)];
-    D[i]=Math.floor(r/11+by)*11;D[i+1]=Math.floor(gg/11+by)*11;D[i+2]=Math.floor(bb/11+by)*11;D[i+3]=255}
+    D[i]=Math.floor(r/qz+by)*qz;D[i+1]=Math.floor(gg/qz+by)*qz;D[i+2]=Math.floor(bb/qz+by)*qz;D[i+3]=255}
   if(o.outline){const S=new Uint8Array(W*H);for(let i=0;i<W*H;i++)S[i]=D[i*4+3]===255?1:0;
     for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!S[i]&&(S[i-1]||S[i+1]||S[i-W]||S[i+W])){const j=i*4;D[j]=26;D[j+1]=16;D[j+2]=12;D[j+3]=185}}}
   cx.putImageData(im,0,0);return{c:cv,ax,ay,w:W,h:H}}
