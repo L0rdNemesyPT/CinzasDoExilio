@@ -1,10 +1,11 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "37d47298504b73382330ebf64937cce67813863452632546e1fbc663da323675",
+ "index.html": "ebc5b414e99f67036f9b7f0bdda59dd3e44e22f13b2e0f666905d8cb409739a8",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "f005b09facb113c02a5d4a1d2bfd944e612dedc163b9f4d45f14bbf31f1e7360",
  "js/atlas.js": "c703c535fd1cf6a5713ac1deac08411527ba76155d0302ca8cdd90e998f001de",
+ "js/barras.js": "ce0b953e076af05b7a30f7831ded94768156ca1dcceaf64fc9627eb42dd68b9e",
  "js/calc.js": "db075b804b75812691276c3fc207872f862c073bd04809b5bf2cf4a6b5e3250b",
  "js/cenario.js": "bf03ace360a747e555a5a12f1af420d34a3956227a75a617ea64a043f3250900",
  "js/chefes.js": "3e4917ed04c80bd12e4e9ed7830db6f3d5ca30896bd84e31648b975927e6e4f8",
@@ -32,7 +33,7 @@
  "js/som.js": "77b665f041034d1ca2c65bb6cc06149f3569c3c6b2e21b2c9cc998b059a5fa5f",
  "js/templo.js": "900b703fb5a76e9ffbbe747085dfc2a0dded61d7a9f9b9e697b8a86669b10566",
  "js/temploui.js": "a0ce975a2f2e784e19935ebff577e7078b412e9cdcd2d6872836ff329b88ef1e",
- "js/ui.js": "d75bca376fe17a441f24964c19b5a78cdfab3387799c56eb4c0a424865cb9e00",
+ "js/ui.js": "488f4e5825a1356f742753f86d23e4a32bce9b592fffdccf2caa0fc98ee9acf2",
  "js/ui3.js": "2b9f3a65447ef4a9fbe21fd7c11c84b7fa04ff5f03186c8cd066b8aadc1faab6",
  "js/unicos2.js": "da5dac1641adedab8fd9a2820e8a2f53e411a92649a75974c42d12b4ed4ead3a",
  "js/uniques.js": "f1a7dadf007d6f9c4c8b4d6c6a85f6f03052d6671f44e191025c9401490c1876",

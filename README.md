@@ -45,6 +45,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/calc.js` | Contas: atributos, dano, artesanato, árvore |
 | `js/sim.js` | A dungeon: mapa, combate, decisões do herói, loot |
 | `js/draw.js` | Câmara e desenho |
+| `js/barras.js` | Barras e informação durante a dungeon |
 | `js/ui.js`, `js/ui3.js` | Menus e ciclo do jogo |
 | `js/save.js` | Gravação automática no aparelho e código de save |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
