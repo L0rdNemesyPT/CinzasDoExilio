@@ -126,5 +126,5 @@ const UQM=Object.fromEntries(UQ.map(u=>[u.id,u])),uOf=it=>it&&it.u?UQM[it.u]:nul
 UQ.forEach(u=>{const i=+u.id.slice(1);if(u.id[0]==='u'&&i<=16)u.src=i-1});
 {const cnt=DUNG.map((_,i)=>UQ.filter(u=>u.src===i).length);UQ.filter(u=>u.src==null&&u.il<=50&&!u.vz).sort((a,b)=>a.il-b.il).forEach(u=>{let b=0,bv=1e9;DUNG.forEach((d,i)=>{const df=d.l-u.il;if(df<-9||df>4)return;const v=cnt[i]*2+Math.abs(df)*.7;if(v<bv){bv=v;b=i}});u.src=b;cnt[b]++})}
 const uMap=u=>clamp(Math.ceil((u.il-49)/2),1,15);
-const uSrc=u=>u.vz?'O Arauto do Vazio':u.src!=null?DUNG[u.src].n+' · '+BOSS[DUNG[u.src].boss].n:'Mapas de nível '+uMap(u)+' ou mais';
+const uSrc=u=>u.vz?'O Arauto do Vazio':u.src!=null?DUNG[u.src].n+' · '+BOSS[DUNG[u.src].boss].n:'Atlas, com Pedras-Guia de nível '+uMap(u)+' ou mais';
 const uPick=L=>wpick(L,u=>u.w||10);

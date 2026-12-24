@@ -28,6 +28,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/monstros.js` | Desenho dos monstros, aliados, formas e chefes |
 | `js/cenario.js` | Cenários: chão, paredes, objetos e miudezas de cada sítio |
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
+| `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas e Pedras-Guia |
+| `js/mundoui.js` | Atlas: desenho do mapa, nevoeiro e menus |
 | `js/efeitos.js` | Efeitos das habilidades: explosões, raios, cortes, projéteis e zonas |
 | `js/som.js` | Volumes, sons curtos e escolha da música |
 | `js/compositor.js` | Os 9 temas e os instrumentos; corre num Worker |

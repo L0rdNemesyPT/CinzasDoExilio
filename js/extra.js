@@ -79,7 +79,7 @@ const uSrc2=u=>u.pb?BOSS[FRG[u.pb].b].n+' ('+FRG[u.pb].t+')':u.sg?'Cercos a cast
 
 /* ---------- árvore do Atlas ---------- */
 const ATL=[
- {n:'Cartografia',c:'#e8c890',i:'map',l:[['+15% de Mapas encontrados',{mapa:15}],['+20% de Mapas encontrados',{mapa:20}],['+10% de grupos de monstros',{pk:10}],['+30% de Mapas encontrados',{mapa:30}],['Os Mapas podem vir 1 nível acima mais vezes',{sobe:25}]]},
+ {n:'Cartografia',c:'#e8c890',i:'map',l:[['+15% de Pedras-Guia encontradas',{mapa:15}],['+20% de Pedras-Guia encontradas',{mapa:20}],['+10% de grupos de monstros',{pk:10}],['+30% de Pedras-Guia encontradas',{mapa:30}],['As pedras podem vir 1 nível acima mais vezes',{sobe:25}]]},
  {n:'Fortuna',c:'#ffd24a',i:'gold',l:[['+15% de Raridade',{rar:15}],['+30% de Ouro',{ouro:30}],['+25% de Raridade',{rar:25}],['+25% de Orbes',{orbe:25}],['+40% de Raridade',{rar:40}]]},
  {n:'Horda',c:'#ff7a5a',i:'skull',l:[['+8% de grupos',{pk:8}],['+25% de monstros Raros',{rr:25}],['+10% de XP',{xp:10}],['+12% de grupos',{pk:12}],['+15% de XP',{xp:15}]]},
  {n:'Tiranos',c:'#ff9a4a',i:'boss',l:[['Chefes largam +1 item',{boss:1}],['+30% de Únicos dos chefes',{uni:30}],['Chefes largam +1 item',{boss:1}],['+30% de fragmentos dos chefes',{key:30}],['+60% de Únicos dos chefes',{uni:60}]]},
@@ -100,7 +100,7 @@ const CHL=[
  ['u10','Colecionador','Encontra 10 Únicos',()=>Object.keys(A.uq).length,10,{o:['caos',4]}],['u50','Museu','Encontra 50 Únicos',()=>Object.keys(A.uq).length,50,{o:['divino',4]}],['u100','Tesouro Nacional','Encontra 100 Únicos',()=>Object.keys(A.uq).length,100,{o:['divino',12]}],
  ['cr','Mãos de Ferreiro','Usa 50 orbes na Bancada',()=>A.st.cr||0,50,{o:['regio',6]}],['es','Quebra-Cristais','Usa 5 Essências',()=>A.st.es||0,5,{s:1}],['jo','Joalheiro','Encaixa 3 Joias na árvore',()=>best(h=>Object.keys(h.jw).length),3,{o:['exal',3]}],['un','Perfumista','Unge um amuleto',()=>A.st.un||0,1,{o:['exal',3]}],
  ['fe','Do Outro Lado','Fecha 10 Fendas',()=>A.st.fenda||0,10,{f:['fenda',5]}],['ri','Devoto','Completa 10 Rituais',()=>A.st.ritual||0,10,{f:['ritual',5]}],['de','Lúcido','Sai de 10 Delírios',()=>A.st.delirio||0,10,{f:['delirio',5]}],['ab','Vertigem','Fecha 10 Abismos',()=>A.st.abismo||0,10,{f:['abismo',5]}],
- ['m1','Cartógrafo','Completa 10 Mapas',()=>A.st.m||0,10,{o:['alq',8]}],['m15','Fim do Mapa','Vence um Mapa de nível 15',()=>A.best||0,15,{o:['divino',5]}],['pn','Os Quatro','Vence os 4 chefes das mecânicas',()=>Object.keys(FRG).filter(k=>A.pk[k]).length,4,{o:['divino',10]}],['vz','Silêncio','Vence o Arauto do Vazio',()=>A.pk.vazio?1:0,1,{o:['divino',10]}]];
+ ['m1','Cartógrafo','Vence 10 vezes com Pedras-Guia',()=>A.st.m||0,10,{o:['alq',8]}],['m15','Fim do Caminho','Vence com uma Pedra-Guia de nível 15',()=>A.best||0,15,{o:['divino',5]}],['pn','Os Quatro','Vence os 4 chefes das mecânicas',()=>Object.keys(FRG).filter(k=>A.pk[k]).length,4,{o:['divino',10]}],['vz','Silêncio','Vence o Arauto do Vazio',()=>A.pk.vazio?1:0,1,{o:['divino',10]}]];
 const chlOK=c=>!A.ch[c[0]]&&c[3]()>=c[4];
 const cnt=(k,n=1)=>{A.st[k]=(A.st[k]||0)+n};
 /* registo único das moedas novas */
