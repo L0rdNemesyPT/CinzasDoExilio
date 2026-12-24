@@ -25,8 +25,10 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/data.js`, `js/uniques.js`, `js/extra.js`, `js/leva3.js` | Conteúdo: habilidades, itens, dungeons, Únicos, classes, mecânicas |
 | `js/itens.js`, `js/atlas.js`, `icones/itens.png` | Desenho dos ícones de itens e a imagem com todos já pintados |
 | `js/heroi.js` | O herói: corpo, classes e cada peça de equipamento vestida; retrato dos menus |
+| `js/monstros.js` | Desenho dos monstros, aliados, formas e chefes |
 | `letras/` | Tipos de letra do jogo (licença em `LICENCA.txt`) |
 | `js/afixos.js` | Atributos que saem nos itens: peças, escalões, níveis e valores do Path of Exile 2 |
+| `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |
 | `js/calc.js` | Contas: atributos, dano, artesanato, árvore |
 | `js/sim.js` | A dungeon: mapa, combate, decisões do herói, loot |

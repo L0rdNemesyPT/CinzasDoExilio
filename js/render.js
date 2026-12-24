@@ -89,18 +89,21 @@ function render(g,o={}){
     if(sh&&!p.mat.glow){a=Math.min(a,p.sh[0]);b=Math.max(b,p.sh[1]);c=Math.min(c,p.sh[2]);d=Math.max(d,p.sh[3])}}
   const ax=Math.ceil(-a)+2,ay=Math.ceil(-c)+2,W=Math.ceil(b)+ax+2,H=Math.ceil(d)+ay+2;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d'),im=cx.createImageData(W,H),D=im.data;
-  for(let py=0;py<H;py++)for(let px=0;px<W;px++){
+  /* grelha de 8 em 8 píxeis: cada ponto só testa as peças que lhe passam por perto (e a sombra delas) */
+  const GW=(W>>3)+1,GH=(H>>3)+1,none=[],mk=(b,L)=>{const x0=Math.max(0,Math.floor(b[0]-1+ax)>>3),x1=Math.min(GW-1,Math.ceil(b[1]+1+ax)>>3),y0=Math.max(0,Math.floor(b[2]-1+ay)>>3),y1=Math.min(GH-1,Math.ceil(b[3]+1+ay)>>3);return(p,G)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)(G[y*GW+x]||(G[y*GW+x]=[])).push(p)}},GA=new Array(GW*GH),GS=new Array(GW*GH);
+  for(const p of P){mk(p.s)(p,GA);if(!p.mat.glow)mk(p.sh)(p,GS)}
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const PP=GA[(py>>3)*GW+(px>>3)]||none;
     const sx=px+.5-ax,sy=py+.5-ay,A=sx/HW,Bq=sy/HH,gx=(A+Bq)/2,gy=(Bq-A)/2,ox=gx+V[0]*9,oy=gy+V[1]*9,oz=V[2]*9;
     let T=1e9,q=null,nx,ny,nz,lx,ly,lz;
-    for(const p of P){const s=p.s;if(sx<s[0]-1||sx>s[1]+1||sy<s[2]-1||sy>s[3]+1)continue;const t=hit(p,ox,oy,oz,-V[0],-V[1],-V[2]);if(t<T){T=t;q=p;nx=NX;ny=NY;nz=NZ;lx=LX;ly=LY;lz=LZ}}
+    for(const p of PP){const s=p.s;if(sx<s[0]-1||sx>s[1]+1||sy<s[2]-1||sy>s[3]+1)continue;const t=hit(p,ox,oy,oz,-V[0],-V[1],-V[2]);if(t<T){T=t;q=p;nx=NX;ny=NY;nz=NZ;lx=LX;ly=LY;lz=LZ}}
     const i=(py*W+px)*4;
     if(q&&oz-V[2]*T<-.02)q=null;
-    if(!q){if(sh){let s=false;for(const p of P){if(p.mat.glow)continue;const e=p.sh;if(sx<e[0]-1||sx>e[1]+1||sy<e[2]-1||sy>e[3]+1)continue;if(hit(p,gx,gy,.002,L[0],L[1],L[2])<1e8){s=true;break}}
+    if(!q){if(sh){let s=false;for(const p of GS[(py>>3)*GW+(px>>3)]||none){const e=p.sh;if(sx<e[0]-1||sx>e[1]+1||sy<e[2]-1||sy>e[3]+1)continue;if(hit(p,gx,gy,.002,L[0],L[1],L[2])<1e8){s=true;break}}
         if(s){D[i]=18;D[i+1]=16;D[i+2]=30;D[i+3]=88}}continue}
     q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;
     if(!q.mat.glow){const m=q.m;let wx=m[0]*nx+m[1]*ny+m[2]*nz,wy=m[3]*nx+m[4]*ny+m[5]*nz,wz=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
       let nd=wx*L[0]+wy*L[1]+wz*L[2];
-      if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);for(const p of P){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
+      if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);const gu=Math.floor(u+ax)>>3,gv=Math.floor(v+ay)>>3;for(const p of gu<0||gv<0||gu>=GW||gv>=GH?sh?none:P:GS[gv*GW+gu]||none){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
       const k=.5+.66*nd+.06*wz;r*=k*1.03;gg*=k;bb*=k*(1.08-.14*nd)}
     const by=.25+.5*BAY[(py&3)*4+(px&3)];
     D[i]=Math.floor(r/qz+by)*qz;D[i+1]=Math.floor(gg/qz+by)*qz;D[i+2]=Math.floor(bb/qz+by)*qz;D[i+3]=255}
