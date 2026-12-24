@@ -180,3 +180,13 @@ for(const u of UQ)UQM[u.id]=u;
 CHL.push(['a5','A Cidade Queimada','Vence a Catedral Partida',()=>best(h=>h.prog.d20?1:0),1,{o:['exal',6]}],['a6','O Fim da Luz','Vence O Coração do Mundo',()=>best(h=>h.prog.d24?1:0),1,{o:['divino',8]}],
  ['cs1','Primeira Bandeira','Conquista um castelo',()=>A.ex.k,1,{g:1500}],['cs10','Rei da Colina','Conquista os 10 castelos',()=>A.ex.k,10,{o:['divino',10]}],['ex','Arqueólogo','Completa 10 Expedições',()=>A.st.exped||0,10,{o:['exal',6]}],
  ['pv','Sete Portas','Completa 5 Provações',()=>A.st.prov||0,5,{o:['caos',8]}],['ws','Duas Mãos Cheias','Usa um 2.º conjunto de armas',()=>best(h=>h.ws&&h.ws.arma?1:0),1,{o:['regio',4]}],['cl6','Toda a Gente','Leva 6 classes ao nível 20',()=>new Set(A.heroes.filter(h=>h.lv>=20).map(h=>h.c)).size,6,{o:['divino',4]}]);
+/* ---------- Únicos dos sítios únicos do Atlas (un = sítio) ---------- */
+{const n=(id,nm,b,c,m,f,un)=>{uq(id,nm,b,56,c,m,f,{un});UQM[id]=UQ[UQ.length-1]};
+n('n1','Último Cêntimo','ane5','d8a83a fff0a0',[['goldP',90,130],['rar',24,34],['life',50,70],['resA',10,14]],'Gastaram tudo o resto primeiro.','moeda');
+n('n2','Os Dois Rostos','amu2','b8c4d8 ffffff',[['fxEcho',14,18],['crit',38,52],['spirit',22,32],['life',45,65]],'Um olha para ti. O outro para quem vem atrás.','espelho');
+n('n3','Olho do Faroleiro','elev5','4a5a6a ffe48a',[['dP',120,160],['luz',40,60],['crit',34,46],['resF',28,36],['life',70,90]],'Viu chegar todos os barcos. Não avisou nenhum.','farol');
+n('n4','Coração de Vidro','pees5','a8dcf0 ffffff',[['dP',150,190],['dmgP',55,75],['resA',12,16],['dr',-12,-12]],'Bate mais depressa quem sabe que vai partir.','vidro');
+n('n5','Margem Anotada','foc5','6a4a2a 8fd0ff',[['dP',110,150],['gem',1,1],['xpP',12,18],['cs',12,16],['manaP',14,20]],'As respostas estavam escritas ao lado das perguntas.','saber');
+n('n6','Vértebra de Rei','cin5','e0d4b0 ff5a4a',[['life',100,130],['fxHead',14,14],['str',28,38],['stunT',90,130]],'Dobrou-se só uma vez, e foi para sempre.','reis');
+n('n7','Bússola do Afogado','boev5','2f5a6a 7ae0d8',[['dP',90,130],['ms',30,34],['rar',18,26],['resC',30,38],['fxDodge',6,9]],'Aponta sempre para o fundo.','galeao');
+n('n8','Grão Que Falta','luev5','c8b07a fff4c8',[['dP',100,140],['as',14,18],['cdr',14,20],['critM',26,36],['life',50,70]],'Sem ele, a ampulheta nunca acabou de contar.','ampulheta')}
