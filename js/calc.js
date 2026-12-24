@@ -92,7 +92,7 @@ const fltV=(k,v,it)=>FLT.has(k)?v/DK(['wPh','wF','wC','wL'].includes(k)?BASE[it.
 function modIt(it,m){const a=it.u?null:AF[m[0]];if(a&&a.r)return ST[a.k].replace('{r}',nf(m[3][0])+'–'+nf(m[3][1]));return modL(it,m).map(([k,v])=>modTxt(k,fltV(k,v,it))).join(' · ')}
 const modT=(it,m)=>it.u?'':'T'+(AF[m[0]].v.length-m[1]);
 function itemCalc(it){const b=BASE[it.b],lo={},gl=[],us={};const add=(k,v)=>{if(k.startsWith('u:'))us[k.slice(2)]=(us[k.slice(2)]||0)+v;else if(LOC.has(k)||k.startsWith('f_'))lo[k]=(lo[k]||0)+v;else gl.push([k,v])};
- for(const m of it.m)for(const[k,v]of modL(it,m))add(k,v);if(it.ci)add(it.ci[0],it.ci[1]);if(it.an!=null&&TREE[it.an])for(const k in TREE[it.an].m)add(k,TREE[it.an].m[k]);
+ for(const m of it.m)for(const[k,v]of modL(it,m))add(k,v);if(it.ci)add(it.ci[0],it.ci[1]);if(it.ci2)add(it.ci2[0],it.ci2[1]);if(it.an!=null&&TREE[it.an])for(const k in TREE[it.an].m)add(k,TREE[it.an].m[k]);
  for(const r of it.ru||[]){const R=RUNE[r],q=b.sl==='arma'?R.w:R.a;add(q[0],['wF','wC','wL'].includes(q[0])?Math.round(WD(b.l)*q[1]*(b.w.two?1.4:1)+2):q[1])}
  if(b.im)for(const i of b.im)gl.push(i);
  const r={gl,lo,us},q=(it.q||0);if(isFl(b)){r.dur=(b.dur||4)*(1+(lo.f_dur||0)/100);r.cost=(b.sl==='elixir'?30:20)*(1-Math.min(60,lo.f_cost||0)/100);r.mx=60*(1+(lo.f_max||0)/100);r.rt=1+(lo.f_rate||0)/100;r.chg=1+(lo.f_chg||0)/100;r.has=Object.keys(us).length>0;if(b.us)for(const k in b.us)us[k]=(us[k]||0)+Math.round(b.us[k]*(1+((lo.f_eff||0)+q)/100));if(b.rec)r.heal=Math.round(b.rec*(1+q/100)*(1+((lo.f_rec||0)+(lo.f_sac||0))/100)*(1-(lo.f_now||0)/100))}
@@ -126,7 +126,7 @@ function salvage(it){const o={};const g=(k,n=1)=>o[k]=(o[k]||0)+n;if(it.r===0){i
 /* ---------- atributos do herói ---------- */
 function gather(H,ov,tmp,fw){const m={};const add=(k,v)=>m[k]=(m[k]||0)+v,am=o=>{for(const k in o)add(k,o[k])};
  const eq=ov||H.eq,C=CLS[H.c];add('str',C.at[0]+H.lv*(C.at[0]>9?1.2:.5));add('dex',C.at[1]+H.lv*(C.at[1]>9?1.2:.5));add('int',C.at[2]+H.lv*(C.at[2]>9?1.2:.5));
- for(const i of H.tree)am(TREE[i].m);if(H.asc)for(const i of H.ascn)am(ASC[H.asc].b[i>>1][1+(i&1)]);
+ for(const i of H.tree)am(TREE[i].m);if(H.asc)for(const i of H.ascn)am(ASC[H.asc].b[i>>1][1+(i&1)]);qBon(H,add);
  if(!ov||ov.jw!==0){const J=ov&&ov.jw||H.jw;for(const n in J)if(H.tree.includes(+n))for(const[k,v]of icalc(J[n]).gl)add(k,v)}
  let wp=null;const it={};for(const s of SLOTS){const x=eq[s];if(!x)continue;const c=icalc(x);it[s]=c;if(s==='arma')wp=c;for(const[k,v]of c.gl)add(k,v)}
  for(const[a,b]of[['anel1','anel2'],['anel2','anel1']])if(it[a]&&it[b]&&it[a].gl.some(g=>g[0]==='fxMirror'))for(const[k,v]of it[b].gl)if(k!=='fxMirror')add(k,v);
@@ -178,7 +178,7 @@ const flV=i=>{const c=icalc(i),l=c.lo;return c.heal*(1+Math.min(100,l.f_ins||0)/
 const modsU=i=>icalc(i).us;
 const heroKey=H=>H.id+H.lv+'|'+H.tree.length+'|'+H.ascn.length+'|'+SLOTS.map(s=>H.eq[s]?H.eq[s].id+H.eq[s].m.length+(H.eq[s].q||0)+(H.eq[s].ru||'')+(H.eq[s].an||'')+H.eq[s].m.reduce((a,m)=>a+m[2],0):'').join()+'|'+H.aur+'|'+H.bar.map(b=>b?b.id+(H.sk[b.id]||0)+b.su:'')+'|'+(H.ws&&H.ws.arma?H.ws.arma.id+H.ws.arma.m.length+(H.ws.mao?H.ws.mao.id:''):'')+'|'+Object.entries(H.jw).map(([k,j])=>k+j.id+j.m.length).join()+H.tree[H.tree.length-1];
 const CMC=new WeakMap();let CMA={k:'',v:null};
-function cmpItem(H,it){const k=heroKey(H),ik=k+it.m.length+it.m.reduce((a,m)=>a+m[2]+m[0],0)+(it.q||0)+(it.ru||'')+(it.an||'')+(it.ci||'');const c=CMC.get(it);if(c&&c.k===ik)return c.v;if(CMA.k!==k)CMA={k,v:heroPow(H,null,1)};const v=cmpRaw(H,it,CMA.v);CMC.set(it,{k:ik,v});return v}
+function cmpItem(H,it){const k=heroKey(H),ik=k+it.m.length+it.m.reduce((a,m)=>a+m[2]+m[0],0)+(it.q||0)+(it.ru||'')+(it.an||'')+(it.ci||'')+(it.ci2||'');const c=CMC.get(it);if(c&&c.k===ik)return c.v;if(CMA.k!==k)CMA={k,v:heroPow(H,null,1)};const v=cmpRaw(H,it,CMA.v);CMC.set(it,{k:ik,v});return v}
 const freeSock=H=>H.tree.find(n=>TREE[n].t===4&&!H.jw[n]);
 function cmpRaw(H,it,A0){const b0=BASE[it.b];if(b0.jk){let n=freeSock(H),v=null;const ss=n!=null?[n]:H.tree.filter(i=>TREE[i].t===4);if(!ss.length)return{s:'joia',p:0,d:0,e:0,no:1};for(const q of ss){const o=H.jw;H.jw={...o,[q]:it};const B=heroPow(H,null,1);H.jw=o;const r={s:'joia',n:q,d:B.dps/Math.max(1,A0.dps)-1,e:B.ehp/A0.ehp-1,p:B.pw/A0.pw-1};if(!v||r.p>v.p)v=r}return v}
  const s=bestSlot(H,it),b=BASE[it.b];if(b.rec){const o=H.eq[s];return{s,p:o?flV(it)/flV(o)-1:1,fl:1}}
@@ -189,7 +189,7 @@ function fixAur(H){let n=0;while(H.aur.length){const S=stats(H);if(S.spU<=S.sp)b
 function suggest(H){const base=heroPow(H).pw,free=ptsFree(H);let best=null;for(const n of TREE)if(n.t===1&&!H.tree.includes(n.i)){const p=treePath(H,n.i);if(!p||p.length>9)continue;const o=H.tree;H.tree=o.concat(p);const v=(heroPow(H).pw/base-1)/p.length;H.tree=o;if(!best||v>best.v)best={v,p}}return best&&best.p.slice(0,free)}
 
 /* ---------- herói novo ---------- */
-function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],bp:0,asc:null,ascn:[],ap:0,sk:{},su:[],au:{},aur:[],bar:[null,null,null,null],jw:{},prog:{},spq:0,t:0,kills:0,deaths:0,pen:0,ws:{},mt:{}};
+function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],bp:0,asc:null,ascn:[],ap:0,sk:{},su:[],au:{},aur:[],bar:[null,null,null,null],jw:{},prog:{},spq:0,t:0,kills:0,deaths:0,pen:0,ws:{},mt:{},q:{},qe:{},cn:{}};
  H.eq.arma=mkItem(C.w+'0',1,0);H.eq.fvida=mkItem('fv0',1);H.eq.fmana=mkItem('fm0',1);H.eq.peito=mkItem('pe'+CLR[c].d+'0',1,0);
  C.sk.forEach((s,i)=>{H.sk[s]=1;H.bar[i]={id:s,su:[]}});if(c==='bruxa'){H.au.guardioes=1;H.aur.push('guardioes')}return H}
 const newAcc=()=>({v:1,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,at:[],mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,ex:newEx(),art:{},exo:null,heroes:[],uq:{},cur:0,theme:'bosque',shop:null,best:0,

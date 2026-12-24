@@ -1,0 +1,54 @@
+'use strict';
+/* ===== VILAS: cenário, habitantes e conversas ===== */
+const VM=(o,w,c)=>mh({s:1.06,sk:'#d8a078',t:'couro',tr:'#c89a4a',lv:'#5a3a24',bt:'#3a2a20',ol:'#2a1a14',...o,w:w||'',wC:ARC(c||'#8a5c34','#ffd84a',1,'#6a5a48')});
+const GENM={
+ iris:VM({s:1.08,fat:.94,sk:'#f0cdb0',t:'manto',c:'#3a5aa0',c2:'#20305c',tr:'#e0c070',cabelo:'#dfe4f0',longo:1,capa:'#c8d0e8',gola:1,gema:'#9ac8ff'}),
+ tome:VM({c:'#4a7a8c',c2:'#2c4a58',barba:'#d8d4cc',ch:'capuz',cc:'#d8b040'},'lanca'),berta:VM({s:1.12,fat:1.26,sk:'#b87850',c:'#6a4630',c2:'#3c2a20',pano:'#8a3a24',cabelo:'#4a2418'},'martelo','#8a90a0'),osorio:VM({t:'manto',c:'#5a4a3a',c2:'#3a2e24',tr:'#e0c878',barba:'#c8c0b0',ch:'capuz',cc:'#5a4a3a'},'cajado'),
+ zaida:VM({fat:.95,sk:'#8a5636',t:'manto',c:'#2f8a9a',c2:'#e0c080',ch:'capuz',cc:'#e8dcc0'}),cobre:VM({fat:1.2,sk:'#c08a5a',c:'#8a5a30',c2:'#4a3424',barba:'#b8602a',ch:'capacete',cc:'#b8864a'},'clava'),nefer:VM({fat:.94,sk:'#a06a42',c:'#d8c090',c2:'#8a6a3a',cabelo:'#1c1410',longo:1,capa:'#a83a2a'}),
+ moira:VM({fat:1.04,sk:'#9a6a48',t:'manto',c:'#4a7a3a',c2:'#2c4a24',cabelo:'#b8b4a8',longo:1,gema:'#a0e060'},'cajado','#6a4a2a'),kanu:VM({sk:'#6e4428',t:'trapos',c:'#8a6a3a',c2:'#4a3a20',cabelo:'#140e0a',capa:'#6a7a3a'},'longo','#7a5228'),teodoro:VM({sk:'#e8c0a0',t:'manto',c:'#4a3a5a',c2:'#2a2034',cabelo:'#7a4a2a',tr:'#8a6ab0'}),
+ elvira:VM({s:1.12,sk:'#e8b890',t:'placa',c:'#8a9ab0',c2:'#56647a',pano:'#2f5fa0',om:'placa',oc:'#8a9ab0',cabelo:'#c86a2a',capa:'#2a4a80'},'espada','#c8d0dc'),bruno:VM({t:'couro',c:'#6a5a50',c2:'#443a34',barba:'#f0ece4',capa:'#8a2a2a',ch:'capacete',cc:'#8a8e98'},'lanca'),nara:VM({fat:1.1,sk:'#7a4a30',c:'#4a4048',c2:'#2c262c',pano:'#c8602a',cabelo:'#1a1210'},'martelo','#a0a6b4'),
+ mateus:VM({t:'manto',c:'#a87a30',c2:'#6a4a20',barba:'#6a4a30',ch:'capuz',cc:'#8a6428'}),vera:VM({fat:1.08,sk:'#f0c8b0',t:'manto',c:'#a84a6a',c2:'#6a2a44',cabelo:'#d8d0c8',longo:1,gola:1}),anselmo:VM({fat:1.1,sk:'#c8b098',t:'trapos',c:'#4a4a40',c2:'#2c2c28',ch:'capuz',cc:'#3a3a34',barba:'#8a8478'},'pa','#8a8e90'),
+ olga:VM({sk:'#e8c0a0',t:'manto',c:'#d8a040',c2:'#8a5a20',cabelo:'#e8e4dc',capa:'#5a4a7a',gema:'#ffe090'},'cajado'),petro:VM({s:1.1,fat:1.15,sk:'#a8a08c',c:'#8c8674',c2:'#6a6456',cabelo:'#6a7a4a',musgo:M.leafA}),um:VM({s:1.14,t:'placa',sk:'#241a14',cab:'vazio',ol:'#a8d0ff',c:'#b0b4bc',c2:'#6a707c',ch:'elmo',cc:'#b0b4bc',pena:'#8a9ac8',om:'placa',oc:'#b0b4bc'},'lanca')};
+/* casas e objetos das vilas */
+const CASA={
+ cabana:g=>{g.gable(0,0,0,1.5,1.3,.95,fm('#8a6a4a',.2)).box(.76,.1,0,.02,.36,.6,M.dark).box(.77,-.36,.34,.02,.24,.24,gm('#ffd070')).box(-.3,.3,1,.2,.2,.6,M.stoneD);for(let i=0;i<4;i++)g.push().t(.8,-.62+i*.1,0).ry(-.2).cyl(0,0,0,.02,.02,.9,M.brown).pop()},
+ adobe:g=>{const m=fm('#d8b078',.12);g.box(0,0,0,1.4,1.2,.95,m).box(0,0,.95,1.5,1.3,.08,fm('#b88a54')).box(-.2,.1,1.03,.7,.6,.5,m).box(.71,.1,0,.02,.36,.62,M.dark).box(.72,-.34,.45,.02,.22,.26,gm('#ffd070'));for(const y of[-.4,0,.4])g.push().t(.68,y,.86).ry(1.57).cyl(0,0,0,.03,.03,.22,M.woodD).pop();g.push().t(.95,.1,.72).ry(.3).box(0,0,0,.6,.8,.03,fm('#a83a2a')).pop()},
+ palafita:g=>{for(const a of[-.5,.5])for(const b of[-.45,.45])g.cyl(a,b,0,.05,.05,.55,M.woodD);g.box(0,0,.5,1.5,1.3,.08,M.wood).push().t(-.1,0,.58).gable(0,0,0,1.2,1.1,.7,M.thatch).box(.61,0,0,.02,.34,.5,M.dark).box(.62,-.34,.26,.02,.2,.2,gm('#ffd070')).pop();for(let i=0;i<5;i++)g.box(.82+i*.06,.3,.42-i*.1,.08,.36,.03,M.woodH)},
+ pedra:g=>{g.box(0,0,0,1.4,1.2,.85,M.stone).gable(0,0,.8,1.5,1.32,.5,fm('#dfe8f0',.08)).box(.71,.1,0,.02,.36,.6,M.woodD).box(.72,-.34,.4,.02,.22,.24,gm('#ffc060')).box(-.4,-.3,.9,.26,.26,.8,M.stoneD)},
+ ruina:g=>{g.box(0,-.5,0,1.4,.16,1.1,M.stone).box(-.62,0,0,.16,1.1,1.35,M.stone).box(.3,.5,0,.7,.16,.5,M.stoneD).push().t(.05,0,.95).ry(.25).box(0,0,0,1.2,1.1,.05,fm('#8a4a3a',.2)).pop().box(.1,-.1,0,.3,.3,.24,M.woodD).box(.1,-.1,.24,.1,.1,.12,gm('#ffc060'));for(let i=0;i<6;i++)g.sph(.4+hash(i,1)*.5,-.3+hash(i,2)*.9,.05,.1,.1,.08,M.rock)},
+ poco:g=>{g.cyl(0,0,0,.42,.42,.36,M.stone).cyl(0,0,.3,.32,.32,.08,fm('#2a5a7a'));for(const s of[-1,1])g.box(0,s*.36,.3,.07,.07,.7,M.woodD);g.gableY(0,0,.98,.6,.95,.24,M.woodH).cyl(0,0,.6,.09,.07,.14,M.wood)},
+ caixas:g=>{g.box(0,0,0,.4,.4,.36,M.woodH).box(.42,.1,0,.3,.3,.28,M.wood).box(.05,.02,.36,.3,.3,.26,M.wood).cyl(-.05,.46,0,.17,.17,.38,M.brown).cyl(-.05,.46,.12,.18,.18,.04,M.ironD)},
+ candeia:g=>{g.cyl(0,0,0,.05,.035,1.25,M.woodD).box(.12,0,1.2,.28,.04,.04,M.woodD).box(.22,0,.98,.13,.13,.18,gm('#ffd070')).box(.22,0,1.16,.17,.17,.03,M.ironD)}};
+HMOD.estrada=g=>{g.cyl(0,0,-.02,.42,.38,.06,M.earth).cyl(0,0,0,.055,.045,1.25,M.woodD);g.push().t(0,0,.95).rz(.5).box(.2,0,0,.56,.05,.18,M.woodH).pop().push().t(0,0,.68).rz(-.9).box(.18,0,0,.5,.05,.16,M.wood).pop();g.box(.2,.16,.0,.1,.1,.14,gm('#ffd070')).box(.2,.16,.14,.13,.13,.03,M.ironD)};
+/* objetos das missões dentro das dungeons */
+const OQ={medalha:g=>g.cyl(0,0,0,.2,.16,.12,M.rock).push().t(0,0,.4).rz(.785).ry(1.57).cyl(0,0,-.03,.17,.17,.06,M.gold).cyl(0,0,.03,.1,.1,.02,gm('#ffe8a0')).pop(),
+ barril:g=>g.cyl(0,0,0,.2,.24,.24,M.brown).cyl(0,0,.24,.24,.2,.24,M.brown).cyl(0,0,.1,.25,.25,.05,M.ironD).cyl(0,0,.34,.25,.25,.05,M.ironD).cyl(0,0,.48,.03,.02,.14,M.white).sph(0,0,.65,.05,.05,.05,M.gFire),
+ flor:g=>{g.cyl(0,0,0,.03,.02,.4,M.leafB);for(let i=0;i<6;i++)g.push().t(0,0,.42).rz(i*1.047).ry(1.1).sph(0,0,.13,.05,.08,.13,gm('#ff7ad0')).pop();g.sph(0,0,.45,.08,.08,.08,M.gWin);for(let i=0;i<3;i++)g.push().rz(i*2.1).ry(.9).sph(0,0,.16,.03,.07,.16,M.leafA).pop()},
+ bandeira:g=>{g.push().ry(.35).cyl(0,0,0,.03,.03,1,M.woodD).box(0,.2,.55,.03,.4,.36,M.crimson).box(.02,.2,.68,.01,.14,.14,M.gold).pop().sph(0,0,.02,.16,.16,.05,M.rock)},
+ espelho:g=>{g.cyl(0,0,0,.2,.16,.1,M.rock).push().t(0,0,.44).rz(.785).ry(1.57).cyl(0,0,-.03,.2,.2,.05,M.gold).cyl(0,0,.02,.15,.15,.02,gm('#d8f4ff')).pop().box(0,0,.1,.05,.05,.2,M.gold)},
+ lanterna:g=>{g.box(0,0,0,.24,.24,.05,M.ironD).box(0,0,.05,.17,.17,.26,gm('#ffe08a')).box(0,0,.31,.24,.24,.05,M.ironD).pyr(0,0,.36,.2,.2,.12,M.ironD)},
+ jaula:(g,o)=>{g.box(0,0,0,.72,.72,.07,M.woodD);if(!o)VILL[1](g.push().sc(.92),'i'),g.pop();for(let i=0;i<4;i++)for(const s of[-1,1]){if(o&&s>0)continue;g.box(s*.33,-.33+i*.22,.07,.035,.035,.95,M.ironD).box(-.33+i*.22,s*.33,.07,.035,.035,.95,M.ironD)}g.box(0,0,1.02,.74,.74,.06,M.woodD)}};
+/* ---------- cenário ---------- */
+const HST0=HST;let HDcasa=null;
+function goVila(a){const V=VILA[a],H=Hc();if(!HD||!HD.vila)HDcasa=HD;PST={dung:{k:'portal',p:[0,-9.2],n:'Dungeons'},heroi:{k:'fogueira',p:[0,1.4],n:'Herói'},n_iris:{np:'iris',p:[1.7,-3.2],n:'Íris',d:1},loja:{k:'mercador',p:[-4,5.6],n:'Mercador'},baul:{k:'bau',p:[4.4,6.2],n:'Baú'}};
+ Object.keys(GEN).filter(k=>GEN[k].a===a).forEach((k,i)=>PST['n_'+k]={np:k,p:[[-3.9,-4.6],[4.2,.4],[-4.3,.6]][i],n:GEN[k].n,d:[0,1,0][i]});
+ buildHide(V.b);HD.vila=a;HD.casas=[[V.casa,-5.6,-7.6],[V.casa,5.6,-5.4],[V.casa,-6.2,-1.6],[V.casa,6.3,3.2],['poco',2.6,-7],['caixas',5.6,-2],['caixas',-5.4,3.2],['candeia',-2.2,-6.6],['candeia',2.6,3.9],['candeia',-2.6,8.6]].map(([k,u,v])=>{const[x,y]=kp(u,v);return{k,x,y}}).filter(c=>HD.m.t[(c.y|0)*HD.m.N+(c.x|0)]===FL);
+ HD.m.deco=HD.m.deco.filter(d=>!HD.casas.some(c=>Math.hypot(c.x-d.x,c.y-d.y)<1.7));closeP();closeS();const[x,y]=kp(0,-.6);cam.x=isoX(x,y);cam.y=isoY(x,y);homeUI();sfx('clique');if(a===vAtual(H)&&irisNova(H)&&!H.cn['v'+a]){H.cn['v'+a]=1;fala('iris')}}
+function sairVila(){PST=HST0;HD=HDcasa;HDcasa=null;goHome()}
+/* ---------- conversas ---------- */
+const genU=k=>{const n='gn'+k;let u=ICN.get(n);if(!u){const s=spr('gn|'+k,g=>{g.sc(1.9).rz(.62);GENM[k](g,'i')},{outline:true,shadow:0});u=crop(s);ICN.set(n,u);SPR.delete('gn|'+k)}return u};
+const palco=(k,a)=>`<div class="stage fr" style="position:relative;background:#120c10"><img src="${thumb(VILA[a].b,null)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75"><img src="${genU(k)}" alt="" style="position:relative;height:100%;max-height:150px;object-fit:contain;margin:auto;display:block"></div>`;
+const dito=L=>L.map(t=>`<p class="dito">${t}</p>`).join('');
+function qCarta(H,q){const n=qMax(q),v=qVal(H,q),d=DUNG.find(d=>d.id===q.d);return`<div class="sg fr" style="margin-top:10px"><b style="color:#ffe08a;font-size:calc(17px*var(--z))">${q.t}</b><p style="margin:2px 0 6px">${qObj(q)}</p><div class="xp"><i style="width:${v/n*100}%"></i></div><p style="margin:6px 0 0;color:#ffd98a">Prémio: ${q.r.es?'escolhes um de três':rTxt(q.r)}</p></div><button class="btn gold wide" data-a="dI" data-v="${q.d}">Ir para ${d.n}</button>`}
+function fala(k){const H=Hc(),a=HD&&HD.vila||vAtual(H);let b;if(k==='iris'){const at=a===vAtual(H),c=at?cap(H):Math.min(cap(H),a*4-1),d=DUNG[cap(H)];b=palco('iris',a)+`<b class="fnom" style="color:${GUIA.c}">Íris</b><small class="fof">${GUIA.t}</small>${dito(IRIS[c])}${at?(d?`<button class="btn gold wide" data-a="dI" data-v="${d.id}">Ir para ${d.n}</button>`:''):`<p style="margin:8px 0 0">Continuo à tua espera em ${VILA[vAtual(H)].n}.</p>`}`;if(at)H.cn['i'+c]=1}
+ else{const g=GEN[k],q=QST.find(q=>q.g===k);b=palco(k,g.a)+`<b class="fnom" style="color:${g.c}">${g.n}</b><small class="fof">${g.t}</small>`;
+  if(!qAb(H,q))b+=dito([g.ola])+`<p style="margin:8px 0 0">Terá trabalho para ti quando chegares a ${DUNG.find(d=>d.id===q.d).n}.</p>`;
+  else if(qFeita(H,q))b+=dito([q.f])+`<p class="up" style="margin:8px 0 0">Bónus para sempre: ${rTxt(q.r.es?q.r.es[H.qe[q.id]|0]:q.r)}</p>`;
+  else if(qPronta(H,q))b+=dito([q.f])+(q.r.es?`<h3>Escolhe o teu prémio</h3><p style="margin:0 0 6px">É para sempre e só podes levar um.</p>${q.r.es.map((r,i)=>`<button class="btn wide" style="margin:0 0 6px" data-a="qR" data-v="${q.id}" data-n="${i}">${rTxt(r)}</button>`).join('')}`:`<button class="btn gold wide" data-a="qR" data-v="${q.id}">Receber: ${rTxt(q.r)}</button>`);
+  else{b+=dito([H.cn['q'+q.id]?'':g.ola,q.p].filter(Boolean))+qCarta(H,q);H.cn['q'+q.id]=1}}
+ pop('fala',b);fala.k=k;homeUI();save()}
+/* cartões da campanha */
+function vilaCard(H,a){const L=QST.filter(q=>q.a===a),n=L.filter(q=>qFeita(H,q)).length,v=vNov(H,a);return`<button class="row fr${v?' on':''}" data-a="irV" data-v="${a}"><div class="ic vic"><img src="${genU(a===vAtual(H)?'iris':Object.keys(GEN).find(k=>GEN[k].a===a))}" alt=""></div><div><b>${VILA[a].n}</b><span>Vila · ${n} de 3 missões</span>${v?'<span style="color:#ffe08a">Alguém quer falar contigo</span>':''}</div><em>Visitar</em></button>`}
+const qLinha=(H,d)=>{const q=qDe(H,d.id);return q?`<span style="color:#ffe08a">! ${q.t}${qMax(q)>1?` · ${qVal(H,q)}/${qMax(q)}`:''}</span>`:''};
+const ACTVI={irV(d){goVila(+d.v)},vila(){goVila(vAtual(Hc()))},casa(){sfx('clique');closeP();closeS();sairVila()},qR(d){const t=qRecebe(Hc(),d.v,+d.n||0);if(!t)return;S1('up',()=>{fala(QM[d.v].g);toast(QM[d.v].t,t)})}};
+for(const k of['iris',...Object.keys(GEN)])ACTVI['n_'+k]=()=>{sfx('clique');fala(k)};

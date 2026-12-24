@@ -75,7 +75,7 @@ uj('p7','Couraça do Poço','pear7',78,'3a4a3a 8cff8a',[['dP',170,220],['life',1
 uj('p8','Última Pá','martelo7',78,'8a8a7a a8ff9a',[['wP',190,240],['wC',60,90],['fxExpl',25,35],['aoe',15,20]],'Abriu o buraco. Fechou o mundo.',{pb:'abismo'});
 for(const u of UQ)UQM[u.id]=u;
 UQ.forEach(u=>{if(u.src==null&&u.il<=50&&!u.vz&&!u.pb){let b=0;DUNG.forEach((d,i)=>{if(d.l<=u.il+2)b=i});u.src=b}});
-const uSrc2=u=>u.un?'Atlas: '+SUN[u.un][0]:u.pb?BOSS[FRG[u.pb].b].n+' ('+FRG[u.pb].t+')':u.sg?'Cercos a castelos, a partir do nível '+Math.max(20,u.il-3):u.pv?'O Guardião no fim das Provações, a partir do nível '+Math.max(16,u.il-3):uSrc(u),uWild=u=>!u.un&&!u.vz&&!u.pb&&!u.sg&&!u.pv;
+const uSrc2=u=>u.tp?'Templo Soterrado: '+BOSS.rainhaR.n:u.un?'Atlas: '+SUN[u.un][0]:u.pb?BOSS[FRG[u.pb].b].n+' ('+FRG[u.pb].t+')':u.sg?'Cercos a castelos, a partir do nível '+Math.max(20,u.il-3):u.pv?'O Guardião no fim das Provações, a partir do nível '+Math.max(16,u.il-3):uSrc(u),uWild=u=>!u.tp&&!u.un&&!u.vz&&!u.pb&&!u.sg&&!u.pv;
 
 /* ---------- árvore do Atlas ---------- */
 const ATL=[

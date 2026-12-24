@@ -7,12 +7,14 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 ## O que tem
 
 - 10 classes com 2 Ascendências cada: Guerreiro, Arqueira, Feiticeira, Mercenário, Monge, Bruxa, Caçadora, Druida, Duelista e Sombra
+- História em 6 vilas, uma por ato, com 19 personagens e 18 missões que dão bónus para sempre
+- Templo Soterrado: constróis as salas num tabuleiro e depois entras nele; no fim está a Rainha Rubra
 - 24 dungeons em 6 atos, Mapas de nível 1 a 15 e 5 chefes de topo
 - Exército com 6 tipos de tropas e cercos a 10 castelos
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 154 Únicos, árvore de passivas com encaixes de Joias, árvore do Atlas e 37 Desafios
+- 166 Únicos, árvore de passivas com encaixes de Joias, árvore do Atlas e 50 Desafios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
 
 ## Ficheiros
@@ -28,6 +30,9 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/monstros.js` | Desenho dos monstros, aliados, formas e chefes |
 | `js/cenario.js` | Cenários: chão, paredes, objetos e miudezas de cada sítio |
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
+| `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |
+| `js/templo.js`, `js/temploui.js` | Templo Soterrado: tabuleiro, salas, Rainha, corrupção dupla; menus e modelos |
+| `js/habil.js`, `icones/habil.webp` | Ícones das habilidades, auras, suportes e salas do Templo, já pintados |
 | `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas, Pedras-Guia, Sítios Únicos, missões de cada região e Esconderijos por descobrir |
 | `js/mundoui.js` | Atlas: desenho do mapa, nevoeiro, missões e menus |
 | `js/efeitos.js` | Efeitos das habilidades: explosões, raios, cortes, projéteis e zonas |
@@ -44,6 +49,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/save.js` | Gravação automática no aparelho e código de save |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
+| `testes/habil.py` | Volta a pintar os ícones das habilidades (`pintor.js` é o motor, `pintor-lista.js` os desenhos); corre depois de juntar habilidades, auras, suportes ou salas |
 | `testes/versao.js` | Atualiza a lista de ficheiros em `sw.js` |
 | `testes/simular.js` | Joga a campanha sozinho para testar bugs e equilíbrio |
 
