@@ -1,7 +1,7 @@
 /* Pinta todos os ícones de itens e guarda-os em icones/itens.png + js/atlas.js.
    Corre depois de juntar ou mudar itens: node testes/icones.js   ("ver" só confirma) */
 const fs=require('fs'),p=require('path'),z=require('zlib'),R=p.join(__dirname,'..');global.document={createElement:()=>({getContext:()=>({})})};global.window={};
-const src=['render','data','uniques','extra','leva3','calc','itens'].map(f=>fs.readFileSync(p.join(R,'js',f+'.js'),'utf8').replace("'use strict';",'')).join('\n');
+const src=['render','data','uniques','extra','leva3','afixos','calc','itens'].map(f=>fs.readFileSync(p.join(R,'js',f+'.js'),'utf8').replace("'use strict';",'')).join('\n');
 const L=new Function(src+`;{const L=[];for(const b of Object.values(BASE))L.push(['i'+b.id,()=>paintItem(b,0).px(0)]);for(const u of UQ)L.push(['i'+u.b+u.id,()=>paintItem(BASE[u.b],u).px(u.c[1])]);for(const k in ORB)L.push(['o'+k,()=>paintFit(MIS[k],1.3).px(0)]);
 const m=(k,c)=>L.push(['m'+k+c,()=>paintFit(MIC[k](c),1.3).px(0)]);for(const r of Object.values(RUNE))m('rune',r.c);for(const c of['#5affd8','#ffb0f0','#ffd08a',...new Set(Object.values(SU).map(s=>s.c))])if(!L.some(q=>q[0]==='mgem'+c))m('gem',c);for(const c of['#c8b890','#6a8aff','#ffd84a'])m('map',c);m('key','');m('gold','');m('flag','');for(const k in CUR)for(const q of Object.values(CUR[k]))m(k,q.c);return L}`)();
 const js="'use strict';\n/* gerado por testes/icones.js */\nconst ATLK="+JSON.stringify(L.map(q=>q[0]))+";\n",f=p.join(R,'js','atlas.js');
