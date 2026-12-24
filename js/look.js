@@ -69,30 +69,7 @@ function heroFn(H){const k=lookOf(H);let f=LKC.get(k);if(f)return f;const e=H.eq
  if(w)o.w={espada:'espada',maca:'maca',machadao:'machadao',martelo:'martelo',arco:'longo',besta:'besta',varinha:'varinha',cajado:'cajado',bordao:'bordao',lanca:'lanca',adaga:'adaga',talisma:'talisma'}[w.f];if(m){if(m.k==='escudo')o.sh=m.t<2?'madeira':m.t>=4?'torre':'ferro';if(m.k==='aljava')o.quiver=M.white}
  const ua=uC(e.arma),tint=w?{m:fm(ua?ua[0]:WC[w.t]),g:gm(ua?ua[1]:WG[w.t]),u:ua?1:0}:null,um=uC(e.mao),ue=uC(e.elmo);
  f=(g,fr)=>{WTINT=tint;biped(g,o,fr);WTINT=null;const s=o.s;g.push().sc(s);if(fem&&(!h||h.d==='es')){g.sph(-.07,0,.55,.06,.075,.13,hr)}if(m&&m.k==='foco')g.sph(.18,.18,.5,.06,.06,.06,gm(um?um[1]:WG[m.t]));if(m&&m.k==='escudo'&&um)g.sph(.19,.15,.42,.04,.05,.05,gm(um[1]));if(ue)g.sph(.09,0,.69,.03,.03,.035,gm(ue[1]));if(uC(e.peito))g.sph(.1,0,.46,.03,.045,.045,gm(uC(e.peito)[1]));g.pop()};LKC.set(k,f);return f}
-/* ---------- cenário ---------- */
-Object.assign(DECO,{
- destroco:(g,v)=>{for(let i=0;i<4;i++)g.push().t(-.2+i*.13,(i%2)*.1,0).rz(v+.2*i).rx(.9).box(0,0,0,.06,.03,.5,M.woodD).pop();g.box(.1,-.15,0,.22,.2,.18,M.woodH)},
- ossos:(g,v)=>{g.sph(.05,0,.07,.09,.08,.08,M.bone).sph(.12,.03,.08,.02,.02,.02,M.dark).sph(.12,-.03,.08,.02,.02,.02,M.dark);for(let i=0;i<4;i++)g.push().t(-.1,-.15+i*.1,.03).rz(i+v).ry(1.57).cyl(0,0,-.12,.015,.015,.24,M.bone).pop()},
- cogumelos:(g,v)=>{const m=[M.mush,M.gGreen,M.purple][v];for(const[x,y,s]of[[0,0,1],[.18,.1,.7],[-.14,.14,.55]])g.cyl(x,y,0,.035*s,.03*s,.2*s,M.white).sph(x,y,.2*s,.12*s,.12*s,.07*s,m)},
- toco:(g,v)=>{g.cyl(0,0,0,.2,.15,.24,M.trunk).cyl(0,0,.24,.13,.13,.012,M.thatch);if(v)g.box(0,0,.2,.05,.03,.2,M.iron)},
- coluna:(g,v)=>{const h=v===2?.45:1.25;g.box(0,0,0,.46,.46,.1,M.stoneD).cyl(0,0,.1,.17,.15,h,M.stone);if(v!==2)g.box(0,0,h+.1,.4,.4,.1,M.stoneD);else g.sph(.3,.2,.05,.1,.12,.08,M.stone)},
- caixao:(g,v)=>{g.rz(v?0:1.57).box(0,0,0,.42,.85,.24,M.stoneD).box(v===2?.12:0,0,.24,.46,.9,.07,M.stone)},
- vela:g=>{g.cyl(0,0,0,.09,.05,.04,M.ironD).cyl(0,0,.04,.022,.022,.55,M.ironD);for(const y of[-.12,0,.12])g.cyl(0,y,.6,.02,.02,.1,M.white).sph(0,y,.74,.02,.02,.04,M.gFire);g.box(0,0,.58,.03,.3,.03,M.ironD)},
- barril:(g,v)=>{g.cyl(-.08,0,0,.15,.15,.34,M.wood).cyl(-.08,0,.08,.158,.158,.03,M.ironD).cyl(-.08,0,.24,.158,.158,.03,M.ironD);if(v)g.box(.22,.08,0,.24,.24,.24,M.woodH)},
- estatua:(g,v)=>{g.box(0,0,0,.44,.44,.22,M.stoneD).push().t(0,0,.22);const s=M.stone;biped(g,{s:.95,skin:s,body:s,arm:s,leg:s,boot:s,robe:v===1?s:0,hat:v===2?0:'hood',hm:s,w:''},'i');g.pop()},
- vasos:(g,v)=>{for(const[x,y,s]of[[0,0,1],[.22,.1,.7]])g.cyl(x,y,0,.09*s,.14*s,.16*s,fm('#b0683a')).cyl(x,y,.16*s,.14*s,.06*s,.12*s,fm('#b0683a')).cyl(x,y,.28*s,.07*s,.08*s,.03*s,M.dark)},
- ouro:g=>{g.sph(0,0,0,.34,.3,.3,M.goldrock).sph(.2,.15,0,.18,.16,.16,M.goldrock)},
- cristal:(g,v)=>{for(const[x,y,h,r]of[[0,0,.7,.1],[.16,.08,.42,-.35],[-.14,.1,.36,.4]])g.push().t(x,y,0).ry(r).cyl(0,0,0,.07,.08,h*.7,v?M.gPurp:gm('#a07aff')).cyl(0,0,h*.7,.08,.005,h*.3,M.gPurp).pop()},
- cristalG:(g,v)=>{for(const[x,y,h,r]of[[0,0,.6,.15],[.16,.08,.4,-.4]])g.push().t(x,y,0).ry(r).cyl(0,0,0,.08,.09,h*.7,fm('#a8dcf4',.15)).cyl(0,0,h*.7,.09,.005,h*.3,M.gIce).pop()},
- cristalF:(g,v)=>{g.sph(0,0,0,.26,.24,.16,M.basalt);for(const[x,y,h,r]of[[0,0,.55,.1],[.14,.08,.34,-.4]])g.push().t(x,y,.05).ry(r).cyl(0,0,0,.07,.005,h,M.gFire).pop()}});
-const RW={rocha:'#8d8478',rochaE:'#6f543a',arenito:'#b8935a',basalto:'#3f383c',vazio:'#4a3470'};
-function wallFn(k,tall,v,b){return g=>{const r=rng(v*77+5),R=(a,c)=>a+r()*(c-a);
- if(k==='tijolo'){const wc=b.wc||'#8b8a90',m=bm(wc),c=hex(wc).map(x=>Math.min(255,x*1.12|0)),t=fm('#'+c.map(x=>x.toString(16).padStart(2,'0')).join(''),.12);if(tall){g.box(0,0,0,1,1,1.12+(v===3?.0:0),m).box(0,0,1.12,1.04,1.04,.07,t);if(v===0)g.box(0,.5,.35,.3,.02,.55,M.crimson).box(.5,0,.35,.02,.3,.55,M.crimson)}else g.box(0,0,0,1,1,.2,m).box(0,0,.2,1.04,1.04,.05,t);return}
- if(RW[k]){const m=rm(RW[k]);if(tall){g.sph(R(-.1,.1),R(-.1,.1),.1,.68,.66,R(.85,1.2),m).sph(R(-.3,.3),R(-.3,.3),0,.5,.5,R(.5,.8),m);if(k==='basalto'&&v>1)g.sph(.3,.3,.3,.12,.12,.2,M.gFire);if(k==='vazio'&&v>1)g.push().t(.2,.2,.5).ry(.3).cyl(0,0,0,.1,.01,.7,M.gPurp).pop();if(k==='rochaE'&&v===1)g.sph(.35,.3,.35,.14,.14,.12,M.goldrock)}else g.sph(0,0,0,.52,.5,R(.2,.32),m).sph(.25,.2,0,.25,.25,.16,m);return}
- if(k==='neve'){if(v<2&&tall)DECO.pinheiroN(g,v+1);else if(tall)g.sph(0,0,0,.66,.64,R(.7,1),M.snowR).sph(.2,.1,0,.45,.45,.5,M.rock);else g.sph(0,0,0,.5,.5,.24,M.snowR);return}
- if(!tall){g.sph(0,0,.05,.4,.38,.22,k==='morta'?M.leafD:M.leafB).sph(.2,.15,.03,.24,.24,.18,k==='selva'?M.leafA:M.leafB);return}
- if(k==='arvore'){v%2?DECO.pinheiro(g,2):DECO.carvalho(g,2);return}if(k==='selva'){v===0?DECO.palmeira(g,2):(DECO.carvalho(g,2),g.sph(.3,.2,.0,.5,.5,.3,M.palm));return}
- if(k==='morta'){DECO.morta(g,v);g.sph(-.25,.2,0,.35,.3,.18,M.leafD)}}}
+let wallFn; // está em cenario.js
 const OBM={bau:(g,o)=>{g.box(0,0,0,.5,.34,.2,M.woodH).box(0,0,.05,.52,.36,.04,M.gold);if(o)g.push().t(0,-.17,.2).rx(1.1).box(0,.17,0,.5,.34,.12,M.wood).pop().box(0,0,.2,.42,.26,.03,M.gold);else g.box(0,0,.2,.52,.36,.12,M.wood).box(0,.18,.14,.1,.03,.12,M.gold)},
  cofre:(g,o)=>{g.box(0,0,0,.56,.4,.3,M.ironD).box(0,0,.08,.58,.42,.05,M.crimson).box(0,0,.3,.6,.44,o?.02:.14,o?M.gold:M.ironD);if(!o)g.box(0,.22,.2,.14,.03,.16,M.gRed)},
  santuario:(g,o)=>{g.cyl(0,0,0,.36,.32,.12,M.stoneD).cyl(0,0,.12,.14,.1,.5,M.stone).cyl(0,0,.62,.1,.24,.1,M.stoneD);if(!o)g.sph(0,0,.9,.12,.12,.16,M.gWin)},
