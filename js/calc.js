@@ -72,7 +72,7 @@ function addAff(it,t,F){const b=BASE[it.b],p=it.m.filter(m=>AF[m[0]].t==='p').le
 let UIDN=1;const newId=()=>Date.now().toString(36)+(UIDN++).toString(36)+ri(0,1295).toString(36);
 function mkItem(bid,il,r=0){const it={id:newId(),b:bid,il,r,m:[]};if(isFl(BASE[bid]))it.r=r=Math.min(r,1);if(r===1){addAff(it);if(Math.random()<.55)addAff(it)}else if(r===2){const n=wpick([3,4,5,6],x=>[0,0,0,3,5,3,1][x]);for(let i=0;i<n;i++)addAff(it)}
  if(!isFl(BASE[bid])&&Math.random()<.08)it.so=1;return it}
-function mkUniq(u,il){const so=u.so?{so:u.so}:{};return{...so,id:newId(),b:u.b,il:Math.max(il,u.il),r:3,u:u.id,m:u.m.map(m=>[m[0],0,FL1.has(m[0])||m[2]%1?Math.round(rnd(m[1],m[2])*10)/10:ri(m[1],m[2])])}}
+function mkUniq(u,il){const so=u.so?{so:u.so}:{};return{...so,v2:1,id:newId(),b:u.b,il:Math.max(il,u.il),r:3,u:u.id,m:u.m.map(m=>[m[0],0,FL1.has(m[0])||m[2]%1?Math.round(rnd(m[1],m[2])*10)/10:ri(m[1],m[2])])}}
 const SW={arma:15,mao:8,elmo:10,peito:10,luvas:10,botas:10,cinto:8,amuleto:6,anel:11,fvida:3,fmana:3,elixir:6,joia:5};
 function rollBase(il,c,sl){sl=sl||wpick(Object.keys(SW),k=>k==='joia'&&il<12?0:SW[k]);let L=Object.values(BASE).filter(b=>b.sl===sl&&b.l<=il);
  if(c&&Math.random()<.65){const{g,d,k,f}=CLR[c],wf=f&&Math.random()<.6;const Q=L.filter(b=>b.w?wf?b.f===f:b.w.g===g:b.k?b.k===k:b.d?b.d===d:true);if(Q.length)L=Q}

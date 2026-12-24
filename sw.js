@@ -1,11 +1,11 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "0f0557382133e47572fcfaabf4334e5868952a81ba4d730c36ac649bb60ce6d1",
+ "index.html": "458bb9c891eed9b4e0a5eb2a340bfebd9970008d2962701b9ff4bb87c370d60e",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "f005b09facb113c02a5d4a1d2bfd944e612dedc163b9f4d45f14bbf31f1e7360",
  "js/atlas.js": "7202fe96da97c2d05cb257614fb8521a5cef2c492bfdb1e8fd057e2e85f108cf",
- "js/calc.js": "cedd17d1095245c400360934f05debf49b74ae31a9ff3b479d0d302f4f93db8d",
+ "js/calc.js": "991dc69e756ae025ae5b06a6ccef624deff8375c1d126c2d0f54fd75ac7474e1",
  "js/data.js": "d0140424eb24ddb71a1d5d949d7fff50ec0944a5a188a73e85d37c6bd41a20fb",
  "js/draw.js": "195b49ca1f1ad3767bd74f5f69b078aee2f36cce08f4170775df9e86cc8998d6",
  "js/extra.js": "069e61f1a797c97fe46636a35e3a0e36897797935603be2c2bc50e630e75985b",
@@ -17,10 +17,11 @@
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/models.js": "1cd10a9cc01da1cb335eada108ecd649944faf35d584a3d0924cd94bb5692109",
  "js/render.js": "5362726cf6a4de5aa91c771ee61def462893eee4cc6c7d1aec3f78ea75a9b286",
- "js/save.js": "8802efc63f642d1db5355225048fef7dbdbf6ff2864fa84c00270c6df9133c09",
+ "js/save.js": "d15a59c628626bf197a8c1565b609b633732a8f1d3f9589ea90f8ee1a36d3c62",
  "js/sim.js": "a5eb2f91692507c290cf408e1c45754ba6d16d9d0484b8ca8fbb6346d4802d6b",
- "js/ui.js": "8f7762f405d3282484fca69065f8e0b1c09973bca15dfa58a1b9f037629cbe64",
- "js/ui3.js": "2683cd7ca43edb7f7962f4b6236d1e064b50042e3aa37b48545c5afd78a8b655",
+ "js/ui.js": "822a6a619490b342bd953c49b0fe2c825cc047a2b169c366d6c988e6abec2982",
+ "js/ui3.js": "54426065d6a13db2902ebbbfb0bf5bbb2bc985e35d42ddb3bdf8238335cabae3",
+ "js/unicos2.js": "da5dac1641adedab8fd9a2820e8a2f53e411a92649a75974c42d12b4ed4ead3a",
  "js/uniques.js": "12ec6313a2ab34301286dc9a23343923770628084d6863a2143d9c852cfdd806",
  "icones/icone-192.png": "5195c834837af21d5b88971c79c57d571097fba9d0b24dff19d45df50bdacc3b",
  "icones/icone-512.png": "6ef2569d1dc21da585485350038c897e3ec573420c3c8874e13940ec727b508c",
