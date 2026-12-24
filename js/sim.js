@@ -18,6 +18,8 @@ function genMap(def,seed,trial){const R=rng(seed),r=()=>R(),C=13,K=5,N=C*K,t=new
  for(const o of rooms){ // poças e objetos, nunca a tapar passagens
   if(!o.start&&!o.boss&&r()<.45){const x=o.cx+ii(-2,1),y=o.cy+ii(-2,1);let ok=true;for(let a=-1;a<3;a++)for(let b=-1;b<3;b++)if(at(x+a,y+b)!==FL)ok=false;if(ok&&!(x<=o.cx&&x+1>=o.cx&&y<=o.cy&&y+1>=o.cy))for(let a=0;a<2;a++)for(let b=0;b<2;b++)t[(y+b)*N+x+a]=LQ}
   for(let i=0;i<(o.boss?9:7);i++){const x=o.cx+ii(-o.w,o.w),y=o.cy+ii(-o.h,o.h);if(Math.abs(x-o.cx)+Math.abs(y-o.cy)<3||!free8(x,y))continue;t[y*N+x]=OB;deco.push({x:x+.5,y:y+.5,k:bio.deco[ii(0,bio.deco.length-1)],v:ii(0,2)})}}
+ /* chão sem ligação ao início vira obstáculo: nada nasce nem cai onde o herói não chega */
+ {const ok=new Uint8Array(N*N),Q=[rooms[0].cy*N+rooms[0].cx];ok[Q[0]]=1;while(Q.length){const i=Q.pop();for(const j of[i-1,i+1,i-N,i+N])if(!ok[j]&&t[j]===FL){ok[j]=1;Q.push(j)}}for(let i=0;i<N*N;i++)if(t[i]===FL&&!ok[i])t[i]=0}
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!at(x,y)){let n=false;for(let a=-1;a<2&&!n;a++)for(let b=-1;b<2;b++)if([FL,LQ,OB].includes(at(x+a,y+b))){n=true;break}if(n)t[y*N+x]=WA}
  return{N,t,rooms,deco,bio,b:def.b,start:rooms[0],bossR:rooms[want-1],see:new Uint8Array(N*N)}}
 const noise0=(x,y,s)=>{const f=(a,b)=>hash(a+s%997,b-s%991),i=Math.floor(x/2),j=Math.floor(y/2),u=x/2-i,v=y/2-j;return lerp(lerp(f(i,j),f(i+1,j),u),lerp(f(i,j+1),f(i+1,j+1),u),v)};
