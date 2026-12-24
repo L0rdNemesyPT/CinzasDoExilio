@@ -50,6 +50,8 @@ const TREE=[],TSTART={};
  const sp=TREE.filter(n=>Math.abs(Math.hypot(n.x,n.y)-330)<1);
  for(let s=1;s<12;s+=2){const p=sp.find(n=>Math.hypot(n.x-Math.cos(an(s))*330,n.y-Math.sin(an(s))*330)<2),n=add(372,s+.16,{m:{},n:'Encaixe de Joia',t:4,c:cls(s)});link(p,n)}
  for(let g=0;g<12;g+=2){const n=add(826,g+.5,{m:{},n:'Encaixe de Joia',t:4,c:cls(g+.5)});link(mids[3][g],n)}
+ /* classes da terceira leva: sempre no fim, para não mexer nos saves */
+ [['duelista',1],['cacadora',5],['sombra',7],['druida',11]].forEach(([c,s])=>{const n=add(152,s,{m:{},n:CLS[c].n,t:3,c});TSTART[c]=n.i;link(n,hub[0][s]);link(n,hub[0][s-1]);link(n,hub[0][(s+1)%12])});
 })();
 const allocOK=(H,i)=>!H.tree.includes(i)&&TREE[i].t!==3&&TREE[i].e.some(j=>H.tree.includes(j)||j===TSTART[H.c]);
 function treePath(H,to){const own=new Set(H.tree);own.add(TSTART[H.c]);if(own.has(to))return[];const pv=new Map(),q=[...own];for(const o of own)pv.set(o,-1);
@@ -134,27 +136,34 @@ function stats(H,ov,tmp,fw){const{m,wp,it}=gather(H,ov,tmp,fw),g=k=>m[k]||0,S={m
  S.res=[0,g('resF')+g('resA'),g('resC')+g('resA'),g('resL')+g('resA'),g('resX')];const pen=H.pen||0;S.res=S.res.map((v,i)=>i&&i<4?v-pen:v);S.resC=S.res.map(v=>Math.min(75,v));
  if(g('fxAttr'))m.dmgP=g('dmgP')+Math.floor((S.str+S.dex+S.int)/g('fxAttr'));if(g('fxLifeDmg'))m.dmgP=g('dmgP')+Math.floor(S.life/Math.max(40,g('fxLifeDmg')));if(g('fxSpAtk'))m.atkP=g('atkP')+g('spP');if(g('fxEvMs'))m.ms=g('ms')+Math.min(40,Math.floor(S.ev/Math.max(200,g('fxEvMs'))));
  S.block=Math.min(60,g('block'));S.ms=Math.min(1.75,1+g('ms')/100);S.regen=S.life*(.006+g('regenP')/100)+g('regen');S.manaR=(3+S.mana*.045)*(1+g('manaR')/100);
- S.sp=30+(H.c==='bruxa'?20:0)+Math.floor(H.lv/2)+(H.spq||0)+g('spirit');S.spU=H.aur.reduce((a,x)=>a+AU[x].sp,0);S.wp=wp;S.wg=wp?BASE[(ov||H.eq).arma.b].w.g:'m';S.wf=wp?BASE[(ov||H.eq).arma.b].f:'';S.sh=BASE[(ov||H.eq).mao?.b]?.k==='escudo';
- S.evC=Math.min(.75,S.ev/(S.ev+60+24*H.lv));S.arR=Math.min(.8,S.ar/(S.ar+4.2*MDM(H.lv)*1.4));S.dr=Math.min(40,g('dr')+(H.c==='guerreiro'?9:H.c==='monge'?5:0));S.dodge=Math.min(40,g('fxDodge'));
+ S.sp=30+(H.c==='bruxa'?20:0)+Math.floor(H.lv/2)+(H.spq||0)+g('spirit');S.spU=H.aur.reduce((a,x)=>a+AU[x].sp,0);S.pets=H.aur.filter(a=>AU[a].pet).map(a=>({k:AU[a].pet,l:H.au[a]||1}));S.wp=wp;S.wg=wp?BASE[(ov||H.eq).arma.b].w.g:'m';S.wf=wp?BASE[(ov||H.eq).arma.b].f:'';S.sh=BASE[(ov||H.eq).mao?.b]?.k==='escudo';
+ S.evC=Math.min(.75,S.ev/(S.ev+60+24*H.lv));S.arR=Math.min(.8,S.ar/(S.ar+4.2*MDM(H.lv)*1.4));S.dr=Math.min(40,g('dr')+(CLDR[H.c]||0));S.dodge=Math.min(40,g('fxDodge'));
  const rAvg=(S.resC[1]+S.resC[2]+S.resC[3])/300;const pT=Math.min(60,g('physT'))/100;S.ehp=(S.life+S.es+Math.min(S.life*Math.min(60,g('fxMoM'))/100*1.3,S.mana))/((.5*((1-S.arR)*(1-pT)+pT*(1-S.resC[3]/100))*(1-S.evC)+.5*(1-rAvg)*(1-S.evC*.6))*(1-S.block/200)*(1-S.dr/100)*(1-S.dodge/100));
  S.minN=H.aur.includes('guardioes')?3+g('minN'):0;S.minD=WD(H.lv)*.43*(1+(g('minP')+g('dmgP'))/100);return S}
 /* ---------- habilidades ---------- */
-const canUse=(S,k)=>(!k.wf||S.wf===k.wf)&&k.tp==='s'||(k.tp==='b'?S.wg==='b':S.wg==='m'&&(!k.sh||S.sh));
+/* só as armas novas são obrigatórias: bordão e besta sempre aceitaram outras do mesmo género, e há saves que contam com isso */
+const WFX=new Set(['lanca','adaga','talisma','espada']);
+const canUse=(S,k)=>k.tp==='s'?true:(!k.wf||!WFX.has(k.wf)||S.wf===k.wf)&&(k.tp==='b'?S.wg==='b':S.wg==='m'&&(!k.sh||S.sh));
+/* segundo conjunto de armas: as defesas vêm sempre do primeiro; as habilidades usam o que lhes servir melhor */
+const ws2=(H,ov,tmp,fw)=>H.ws&&H.ws.arma?stats(H,{...(ov||H.eq),arma:H.ws.arma,mao:H.ws.mao},tmp,fw):null;
+function skOn(H,S,S2,id,su){let b=null;const k=SK[id];for(const[q,w]of[[S,0],[S2,1]])if(q&&canUse(q,k)){const c=skCalc(H,q,id,su);c.w2=w;if(!b||c.dps>b.dps*1.001)b=c}return b}
 function skCalc(H,S,id,sups=[]){const k=SK[id],g=S.g,su={};let nS=0;for(const x of sups)if(x&&supOK(x,id)){nS++;for(const e in SU[x].e)su[e]=(su[e]||0)+SU[x].e[e]}const z=e=>su[e]||0;
  const base=k.hid?gemLv(H.lv):(H.sk[id]||1),gl=base+g('gem')+g(k.tp==='m'?'gemM':k.tp==='b'?'gemB':'gemS');let d=[0,0,0,0,0];
  if(k.c){if(k.tp==='s'){d[k.el]=WD(1+(gl-1)*3.8)*1.18*k.c}else{const w=S.wp?S.wp.d:[4,0,0,0,0],f=k.c*(1+.045*(gl-1)),ad=[g('addPh'),g('addF'),g('addC'),g('addL'),g('addX')];d=w.map((v,i)=>(v+ad[i])*f)}
   if(g('k_fogo')){d[1]+=d[0];d[0]=0}else if(g('k_gelo')){d[2]+=d[0];d[0]=0}else if(g('k_raio')){d[3]+=d[0];d[0]=0}if(k.conv){const p=d[0];let s=0;k.conv.forEach((c,i)=>{d[i+1]+=p*c;s+=c});d[0]=p*(1-s)}
-  const T=d.reduce((a,c)=>a+c);d[1]+=T*z('exF')/100;d[2]+=T*z('exC')/100;d[3]+=T*z('exL')/100;for(const[i,q]of[[1,'gF'],[2,'gC'],[3,'gL'],[4,'gX']])d[i]+=T*g(q)/100;
+  const T=d.reduce((a,c)=>a+c);d[1]+=T*z('exF')/100;d[2]+=T*z('exC')/100;d[3]+=T*z('exL')/100;d[4]+=T*z('exX')/100;for(const[i,q]of[[1,'gF'],[2,'gC'],[3,'gL'],[4,'gX']])d[i]+=T*g(q)/100;
   const area=k.r||k.ex||k.area,proj=k.k==='proj';let inc=g('dmgP')+(area?g('areaP'):0)+(proj?g('projP'):0)+(k.tp==='s'?g('spP')+S.int*.3:g('atkP')+(k.tp==='m'?g('meleeP')+S.str*.3:(proj?0:g('projP'))+S.dex*.3));
   const ty=[g('physP'),g('fireP')+g('eleP'),g('coldP')+g('eleP'),g('lightP')+g('eleP'),g('chaosP')];const more=(1+z('more')/100)*(1+(k.tp==='s'?g('moreS'):g('moreA'))/100)*(k.tp==='m'?1+g('moreM')/100:1);d=d.map((v,i)=>v*(1+(inc+ty[i])/100)*more)}
  const spd=1+(z('spd')+(k.tp==='s'?g('cs'):g('as')))/100,time=k.t/(k.tp==='s'?1.25:S.wp?S.wp.aps:1.2)/Math.max(.3,spd),ar=Math.sqrt(1+(z('aoe')+g('aoe'))/100);
- let crit=g('fxNoCrit')?0:Math.min(95,(k.tp==='s'?8:S.wp?S.wp.cr:5)*(1+(g('crit')+z('crit'))/100));if(g('fxLuck'))crit=100*(1-(1-crit/100)**2);const cm=2+(g('critM')+z('critM'))/100-0.4;
- const o={id,k,gl,d,time,crit,cm,ar,r:(k.r||0)*ar,ex:(k.ex||0)*ar,area:(k.area||0)*ar,cloud:(k.cloud||0)*ar,n:k.k==='proj'?k.n0+z('proj')+g('proj'):k.n0||1,pierce:(k.pierce||0)+z('pierce')+g('pierce'),chain:z('chain')+g('chain'),ch:(k.ch||0)+z('chain')+g('chain'),leech:g('leech')+z('leech'),exec:z('exec'),full:z('full'),pois:(k.pois||0)+z('pois')+g('poisC'),bleed:(k.bleed||0)+z('bleed')+g('bleedC'),ign:(k.ign||0)+g('ignC'),echo:z('echo')+g('fxEcho'),ail:1+(z('ail')+g('ail'))/100,shock:1+g('shockE')/100,dot:1+g('dot')/100,stun:(k.stun||1)*(1+(z('stun')+g('stun'))/100),pen:g('pen'),cd:(k.cd||0)/(1+(g('cdr')+z('cdr')*1.5)/100),dbl:g('fxDouble'),
+ let crit=g('fxNoCrit')?0:Math.min(95,(k.tp==='s'?8:S.wp?S.wp.cr:5)*(1+(g('crit')+z('crit')+(k.cr||0))/100));if(g('fxLuck'))crit=100*(1-(1-crit/100)**2);const cm=2+(g('critM')+z('critM'))/100-0.4;
+ const o={id,k,gl,d,time,crit,cm,ar,r:(k.r||0)*ar,ex:(k.ex||0)*ar,area:(k.area||0)*ar,cloud:(k.cloud||0)*ar,n:k.k==='proj'?k.n0+z('proj')+g('proj'):k.n0||1,pierce:(k.pierce||0)+z('pierce')+g('pierce'),chain:z('chain')+g('chain'),ch:(k.ch||0)+z('chain')+g('chain'),leech:g('leech')+z('leech'),exec:z('exec'),full:z('full'),pois:(k.pois||0)+z('pois')+g('poisC'),bleed:(k.bleed||0)+z('bleed')+g('bleedC'),ign:(k.ign||0)+z('ign')+g('ignC'),shat:z('shat'),vsb:z('vsb'),dur:(k.dur||0)*(1+z('dur')/100),echo:z('echo')+g('fxEcho'),ail:1+(z('ail')+g('ail'))/100,shock:1+g('shockE')/100,dot:1+g('dot')/100,stun:(k.stun||1)*(1+(z('stun')+g('stun'))/100),pen:g('pen'),cd:(k.cd||0)/(1+(g('cdr')+z('cdr')*1.5)/100),dbl:g('fxDouble'),
   mana:Math.max(1,Math.round((k.mana||0)*(1+.1*(gl-1))*(1+.12*nS)*(1+z('mana')/100)))};
- const T=d.reduce((a,c)=>a+c),mu=(1+o.crit/100*(o.cm-1))*(1+o.dbl/100)*(1+o.echo/100)*(1+(o.exec+o.full)/300);o.hit=T;
- const hits=k.k==='spin'?k.hits:k.k==='zone'?k.dur*1.6:k.k==='orb'?k.dur*2.5:k.k==='rain'?3:k.k==='proj'&&k.spr?Math.min(o.n,k.spr<.3?o.n*.85:k.pj==='faisca'?2.2:1.8):k.after?1+k.after:k.k==='proj'&&o.n>1?1+(o.n-1)*.25:1;
+ const T=d.reduce((a,c)=>a+c),mu=(1+o.crit/100*(o.cm-1))*(1+o.dbl/100)*(1+o.echo/100)*(1+(o.exec+o.full+o.shat*.6+o.vsb*1.5)/300);o.hit=T;
+ const hits=k.k==='spin'?k.hits:k.k==='zone'?o.dur*(k.lav?2:1.6):k.k==='orb'?o.dur*(k.vis==='tw'?2:2.5):k.k==='rain'?3:k.k==='proj'&&k.spr?Math.min(o.n,k.spr<.3?o.n*.85:k.pj==='faisca'?2.2:1.8):k.after?1+k.after:k.k==='proj'&&o.n>1?1+(o.n-1)*.25:1;
  o.dps=T*mu*hits/Math.max(time,o.cd||0);if(k.c)o.dps*=1+(g('fxHitArc')*.6+Math.min(100,g('fxCritNova'))*o.crit/100*.8+g('fxLow')*.35+g('fxFrenzy')*4+g('fxCull')*1.1)/100;o.dps+=T*(o.pois/100*.9*Math.min(1,1)+o.bleed/100*.5)*o.dot*o.ail/Math.max(time,o.cd)*.6;return o}
-function heroPow(H,ov,fw){const S=stats(H,ov,null,fw);let best=null;for(const b of H.bar)if(b&&H.sk[b.id]&&!SK[b.id].buff&&canUse(S,SK[b.id])){const c=skCalc(H,S,b.id,b.su);if(!best||c.dps>best.dps)best=c}const md=S.minN*S.minD*1.1;return{S,dps:(best?best.dps:0)+md,best,ehp:S.ehp,pw:Math.pow((best?best.dps:1)+md+1,.55)*Math.pow(S.ehp,.45)}}
+function heroPow(H,ov,fw){const S=stats(H,ov,null,fw),S2=ws2(H,ov,null,fw);let best=null;for(const b of H.bar)if(b&&H.sk[b.id]&&!SK[b.id].buff){const c=skOn(H,S,S2,b.id,b.su);if(c&&(!best||c.dps>best.dps))best=c}const md=S.minN*S.minD*1.1+S.pets.reduce((a,p)=>a+petD(S,p)/PET[p.k].cd,0);return{S,dps:(best?best.dps:0)+md,best,ehp:S.ehp,pw:Math.pow((best?best.dps:1)+md+1,.55)*Math.pow(S.ehp,.45)}}
+/* dano de um companheiro: escala como os Guardiões e com o nível da gema */
+const petD=(S,p)=>S.minD*PET[p.k].dm*(1+p.l*.05);
 const fits=(H,it)=>BASE[it.b].l<=H.lv;
 /* equipar com regras de duas mãos; devolve peças que voltam ao baú */
 function eqWith(eq,it,slot){const n=Object.assign({},eq),b=BASE[it.b],out=[];if(n[slot])out.push(n[slot]);n[slot]=it;
@@ -162,7 +171,7 @@ function eqWith(eq,it,slot){const n=Object.assign({},eq),b=BASE[it.b],out=[];if(
 function bestSlot(H,it){const b=BASE[it.b],L=equipSlots(b);if(L.length===1)return L[0];const[x,y]=L;if(b.ek){const k=i=>i&&(i.u||BASE[i.b].ek),n=it.u||b.ek;if(k(H.eq[x])===n)return x;if(k(H.eq[y])===n)return y}if(!H.eq[x])return x;if(!H.eq[y])return y;const a=heroPow(H,eqWith(H.eq,it,x).eq,1).pw,c=heroPow(H,eqWith(H.eq,it,y).eq,1).pw;return a>=c?x:y}
 const flV=i=>{const c=icalc(i),l=c.lo;return c.heal*(1+Math.min(100,l.f_ins||0)/100*.35)*(.6+.4*c.chg/(c.cost/20))*(l.f_full?1.6:1)*(1+Object.values(modsU(i)).length*.12*(i.u?1.6:1))};
 const modsU=i=>icalc(i).us;
-const heroKey=H=>H.id+H.lv+'|'+H.tree.length+'|'+H.ascn.length+'|'+SLOTS.map(s=>H.eq[s]?H.eq[s].id+H.eq[s].m.length+(H.eq[s].q||0)+(H.eq[s].ru||'')+(H.eq[s].an||'')+H.eq[s].m.reduce((a,m)=>a+m[2],0):'').join()+'|'+H.aur+'|'+H.bar.map(b=>b?b.id+(H.sk[b.id]||0)+b.su:'')+'|'+Object.entries(H.jw).map(([k,j])=>k+j.id+j.m.length).join()+H.tree[H.tree.length-1];
+const heroKey=H=>H.id+H.lv+'|'+H.tree.length+'|'+H.ascn.length+'|'+SLOTS.map(s=>H.eq[s]?H.eq[s].id+H.eq[s].m.length+(H.eq[s].q||0)+(H.eq[s].ru||'')+(H.eq[s].an||'')+H.eq[s].m.reduce((a,m)=>a+m[2],0):'').join()+'|'+H.aur+'|'+H.bar.map(b=>b?b.id+(H.sk[b.id]||0)+b.su:'')+'|'+(H.ws&&H.ws.arma?H.ws.arma.id+H.ws.arma.m.length+(H.ws.mao?H.ws.mao.id:''):'')+'|'+Object.entries(H.jw).map(([k,j])=>k+j.id+j.m.length).join()+H.tree[H.tree.length-1];
 const CMC=new WeakMap();let CMA={k:'',v:null};
 function cmpItem(H,it){const k=heroKey(H),ik=k+it.m.length+it.m.reduce((a,m)=>a+m[2]+m[0],0)+(it.q||0)+(it.ru||'')+(it.an||'')+(it.ci||'');const c=CMC.get(it);if(c&&c.k===ik)return c.v;if(CMA.k!==k)CMA={k,v:heroPow(H,null,1)};const v=cmpRaw(H,it,CMA.v);CMC.set(it,{k:ik,v});return v}
 const freeSock=H=>H.tree.find(n=>TREE[n].t===4&&!H.jw[n]);
@@ -175,10 +184,10 @@ function fixAur(H){let n=0;while(H.aur.length){const S=stats(H);if(S.spU<=S.sp)b
 function suggest(H){const base=heroPow(H).pw,free=ptsFree(H);let best=null;for(const n of TREE)if(n.t===1&&!H.tree.includes(n.i)){const p=treePath(H,n.i);if(!p||p.length>9)continue;const o=H.tree;H.tree=o.concat(p);const v=(heroPow(H).pw/base-1)/p.length;H.tree=o;if(!best||v>best.v)best={v,p}}return best&&best.p.slice(0,free)}
 
 /* ---------- herói novo ---------- */
-function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],bp:0,asc:null,ascn:[],ap:0,sk:{},su:[],au:{},aur:[],bar:[null,null,null,null],jw:{},prog:{},spq:0,t:0,kills:0,deaths:0,pen:0};
+function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],bp:0,asc:null,ascn:[],ap:0,sk:{},su:[],au:{},aur:[],bar:[null,null,null,null],jw:{},prog:{},spq:0,t:0,kills:0,deaths:0,pen:0,ws:{},mt:{}};
  H.eq.arma=mkItem(C.w+'0',1,0);H.eq.fvida=mkItem('fv0',1);H.eq.fmana=mkItem('fm0',1);H.eq.peito=mkItem('pe'+CLR[c].d+'0',1,0);
  C.sk.forEach((s,i)=>{H.sk[s]=1;H.bar[i]={id:s,su:[]}});if(c==='bruxa'){H.au.guardioes=1;H.aur.push('guardioes')}return H}
-const newAcc=()=>({v:1,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,at:[],mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,heroes:[],uq:{},cur:0,theme:'bosque',shop:null,best:0,
+const newAcc=()=>({v:1,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,at:[],mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,ex:newEx(),art:{},exo:null,heroes:[],uq:{},cur:0,theme:'bosque',shop:null,best:0,
  cfg:{som:1,sp:1,expl:1,hp:50,mp:25,rep:0,num:1,sg:1},filt:{r0:'vende',r1:'desf',r2:'guarda',r3:'guarda',up:1,min:0}});
 function gainXp(H,x){let up=0;H.xp+=x;while(H.lv<MAXL&&H.xp>=XPN(H.lv)){H.xp-=XPN(H.lv);H.lv++;up++}if(H.lv>=MAXL)H.xp=0;return up}
 const gemLv=l=>clamp(1+Math.floor(l/3.8),1,20);

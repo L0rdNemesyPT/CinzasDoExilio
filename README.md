@@ -6,10 +6,13 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 
 ## O que tem
 
-- 6 classes com 2 Ascendências cada: Guerreiro, Arqueira, Feiticeira, Mercenário, Monge e Bruxa
-- 16 dungeons em 4 atos, 4 Provações, Mapas de nível 1 a 15 e 5 chefes de topo
-- Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas e Exilados Rivais
-- 129 Únicos, árvore de passivas com encaixes de Joias, árvore do Atlas e 29 Desafios
+- 10 classes com 2 Ascendências cada: Guerreiro, Arqueira, Feiticeira, Mercenário, Monge, Bruxa, Caçadora, Druida, Duelista e Sombra
+- 24 dungeons em 6 atos, Mapas de nível 1 a 15 e 5 chefes de topo
+- Exército com 6 tipos de tropas e cercos a 10 castelos
+- 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
+- Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
+- Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
+- 154 Únicos, árvore de passivas com encaixes de Joias, árvore do Atlas e 37 Desafios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
 
 ## Ficheiros
@@ -18,12 +21,12 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 |---|---|
 | `index.html` | Página, estilos e estrutura dos menus |
 | `js/render.js` | Motor que transforma modelos 3D em píxel isométrico |
-| `js/models.js`, `js/look.js` | Modelos de heróis, monstros, chefes, cenário, itens e ícones |
-| `js/data.js`, `js/uniques.js`, `js/extra.js` | Conteúdo: habilidades, itens, dungeons, Únicos, classes, mecânicas |
+| `js/models.js`, `js/look.js`, `js/look3.js` | Modelos de heróis, monstros, chefes, cenário, itens e ícones |
+| `js/data.js`, `js/uniques.js`, `js/extra.js`, `js/leva3.js` | Conteúdo: habilidades, itens, dungeons, Únicos, classes, mecânicas |
 | `js/calc.js` | Contas: atributos, dano, artesanato, árvore |
 | `js/sim.js` | A dungeon: mapa, combate, decisões do herói, loot |
 | `js/draw.js` | Câmara e desenho |
-| `js/ui.js` | Menus e ciclo do jogo |
+| `js/ui.js`, `js/ui3.js` | Menus e ciclo do jogo |
 | `js/save.js` | Gravação automática no aparelho e código de save |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/versao.js` | Atualiza a lista de ficheiros em `sw.js` |
@@ -37,7 +40,7 @@ Os afixos dos itens são guardados pela posição na lista. **Junta sempre os no
 node testes/simular.js guerreiro 60
 ```
 
-Classes: `guerreiro`, `arqueira`, `feiticeira`, `mercenario`, `monge`, `bruxa`. O número é a quantidade de dungeons.
+Classes: `guerreiro`, `arqueira`, `feiticeira`, `mercenario`, `monge`, `bruxa`, `cacadora`, `druida`, `duelista`, `sombra`. O número é a quantidade de dungeons.
 
 ## Antes de enviar uma versão nova
 
