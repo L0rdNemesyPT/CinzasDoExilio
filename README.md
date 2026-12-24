@@ -23,12 +23,14 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/render.js` | Motor que transforma modelos 3D em píxel isométrico |
 | `js/models.js`, `js/look.js`, `js/look3.js` | Modelos de heróis, monstros, chefes, cenário, itens e ícones |
 | `js/data.js`, `js/uniques.js`, `js/extra.js`, `js/leva3.js` | Conteúdo: habilidades, itens, dungeons, Únicos, classes, mecânicas |
+| `js/itens.js`, `js/atlas.js`, `icones/itens.png` | Desenho dos ícones de itens e a imagem com todos já pintados |
 | `js/calc.js` | Contas: atributos, dano, artesanato, árvore |
 | `js/sim.js` | A dungeon: mapa, combate, decisões do herói, loot |
 | `js/draw.js` | Câmara e desenho |
 | `js/ui.js`, `js/ui3.js` | Menus e ciclo do jogo |
 | `js/save.js` | Gravação automática no aparelho e código de save |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
+| `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
 | `testes/versao.js` | Atualiza a lista de ficheiros em `sw.js` |
 | `testes/simular.js` | Joga a campanha sozinho para testar bugs e equilíbrio |
 
