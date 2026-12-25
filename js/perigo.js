@@ -11,7 +11,7 @@ const pgMax=()=>(A.best||0)>=6?Math.min(PGMX,(A.pgm||0)+1):0,pgAt=()=>clamp(A.pg
 const pgTx=p=>[`+${Math.round(p*PGH*100)}% de Vida e +${Math.round(p*PGD*100)}% de dano dos monstros`,p>=3?'Os Raros trazem mais um modificador':0,p>=5?`O chefe tem ${p>=8?'2 modificadores':'1 modificador'}`:0].filter(Boolean);
 const pgPr=p=>[`+${pgRar(p)}% de loot`,`+${pgXp(p)}% de XP`,`Monstros e itens +${pgLv(p)} de nível`,`${1+Math.floor(p/2)} ${p>1?'Orbes':'Orbe'} no fim`,p>=5?'Podem cair Únicos do Perigo':0].filter(Boolean);
 /* no arranque da dungeon */
-function pgMonta(def,map,o){const p=def.pg||0;if(!map&&!p)return;const t=map?map.t:15;o.hp*=map?pgHp(t,p):1+PGH*p;o.dm*=map?pgDm(t,p):1+PGD*p;if(p){o.rar+=pgRar(p);if(p>=3)o.mm=(o.mm||0)+1}}
+function pgMonta(def,map,o){const p=def.pg||0;if(!map&&!p)return;const t=map?map.t:15;o.hp*=map?pgHp(t,p):1+PGH*p;o.dm*=map?pgDm(t,p):1+PGD*p;{const q=pdDur(map);o.hp*=q.hp;o.dm*=q.dm}if(p){o.rar+=pgRar(p);if(p>=3)o.mm=(o.mm||0)+1}}
 /* modificadores do chefe: os que mudam o combate sem o tornarem impossível */
 const PGB=['rapido','fogo','gelo','raio','caosE','enrS','emp','critR'];
 function pgChefe(e){const p=G.def.pg||0,n=p>=8?2:p>=5?1:0;if(!n)return;for(const q of PGB.filter(k=>RMOD[k]).sort(()=>Math.random()-.5).slice(0,n))daMod(e,q);e.hp=e.mhp}

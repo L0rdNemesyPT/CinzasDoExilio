@@ -33,7 +33,7 @@ const OBP=[1,5],AVP=[1,3,6,10,16,25],obN=k=>A.obj&&A.obj[k]||0,obPt=k=>OBP.filte
 const avLigaN=k=>obN(k)+(k==='fenda'?obN('colmeia'):k==='exped'?obN('verisio'):0),avLigaPt=k=>AVP.filter(n=>avLigaN(k)>=n).length;
 /* ---------- pontos ---------- */
 const avUs=l=>A.av.filter(id=>AVN[id].liga===l).length;
-const atlPts=()=>Object.keys(A.mt).length+Object.keys(A.mb).length+Object.keys(A.pk).length*2+OBJ.reduce((a,o)=>a+obPt(o[0]),0),atlFree=(l='')=>(l?avLigaPt(l):Math.min(75,atlPts()))-avUs(l),avTotal=()=>atlFree()+Object.keys(AVL).reduce((a,k)=>a+atlFree(k),0);
+const atlPts=()=>Object.keys(A.mt).length+Object.keys(A.mb).length+Object.keys(A.pk).length*2+OBJ.reduce((a,o)=>a+obPt(o[0]),0)+foPts(),atlFree=(l='')=>(l?avLigaPt(l):Math.min(75,atlPts()))-avUs(l),avTotal=()=>atlFree()+Object.keys(AVL).reduce((a,k)=>a+atlFree(k),0);
 const avPode=id=>{const n=AVN[id];return!!n&&!A.av.includes(id)&&atlFree(n.liga)>0&&(!n.pai||A.av.includes(n.pai))};
 const avEf=id=>{const n=AVN[id];return n.op?(n.op[A.ao[id]||0]||n.op[0])[1]:n.m};
 /* soma dos bónus; com d (a definição do sítio) contam também os que dependem do lugar */
