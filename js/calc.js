@@ -200,7 +200,7 @@ function suggest(H){const base=heroPow(H).pw,free=ptsFree(H);let best=null;for(c
 function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],bp:0,asc:null,ascn:[],ap:0,sk:{},su:[],au:{},aur:[],bar:[null,null,null,null],jw:{},tw:{},sul:{},skq:{},rf:0,prog:{},spq:0,t:0,kills:0,deaths:0,pen:0,ws:{},mt:{},q:{},qe:{},cn:{}};
  H.eq.arma=mkItem(C.w+'0',1,0);H.eq.fvida=mkItem('fv0',1);H.eq.fmana=mkItem('fm0',1);H.eq.peito=mkItem('pe'+CLR[c].d+'0',1,0);
  C.sk.forEach((s,i)=>{H.sk[s]=1;H.bar[i]={id:s,su:[]}});if(c==='bruxa'){H.au.guardioes=1;H.aur.push('guardioes')}return H}
-const newAcc=()=>({v:1,pg:0,pgm:0,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0,q:0,l:{}},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,at:[],mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,ex:newEx(),art:{},exo:null,heroes:[],uq:{},cur:0,theme:'bosque',shop:null,best:0,
+const newAcc=()=>({v:1,pg:0,pgm:0,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0,q:0,l:{}},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,at:[],av:[],ao:{},obj:{},mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,ex:newEx(),art:{},exo:null,heroes:[],uq:{},cur:0,theme:'bosque',shop:null,best:0,
  wd:null,tab:[],cfg:{vm:2,vs:2,sp:1,expl:1,hp:50,mp:25,rep:0,num:1,sg:1},filt:{r0:'vende',r1:'desf',r2:'guarda',r3:'guarda',up:1,min:0,at:newFat()}});
 function gainXp(H,x){let up=0;H.xp+=x;while(H.lv<MAXL&&H.xp>=XPN(H.lv)){H.xp-=XPN(H.lv);H.lv++;up++}if(H.lv>=MAXL)H.xp=0;return up}
 const gemLv=l=>clamp(1+Math.floor(l/3.8),1,20);

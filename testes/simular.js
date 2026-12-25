@@ -1,5 +1,5 @@
 const fs=require('fs');global.document={createElement:()=>({getContext:()=>({})})};global.window={};
-const src=['render','data','uniques','extra','leva3','gemas','mecanica','afixos','perigo','finais','filtro','historia','templo','calc','arvore','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
+const src=['render','data','uniques','extra','leva3','gemas','mecanica','afixos','perigo','finais','filtro','historia','templo','calc','arvore','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
 const dirOfSrc="const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;";
 new Function('process','require',src+'\n'+dirOfSrc+`
 const cls=process.argv[2]||'guerreiro',MAXR=+(process.argv[3]||80),VZ=process.argv[4];

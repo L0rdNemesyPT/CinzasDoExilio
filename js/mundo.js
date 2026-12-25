@@ -41,7 +41,7 @@ function wIni(){if(A.wd&&A.wd.f&&A.wd.s){if(!A.wd.mi){A.wd.mi={};A.wd.es=A.wd.es
 function wCalc(){if(wVC&&wVC.v===wVer&&wVC.s===A.wd.s)return wVC;const vis=new Set(),ab=new Set(),F=['0,0',...Object.keys(A.wd.f)];for(const k of F){const n=wDe(k),r=n.tp==='torre'?5:2.3,q=Math.ceil(r);for(let a=-q;a<=q;a++)for(let b=-q;b<=q;b++)if(a*a+b*b<=r*r)vis.add(wK(n.i+a,n.j+b));for(const z of wViz(n.i,n.j))if(!wFeito(z))ab.add(z)}return wVC={v:wVer,s:A.wd.s,vis,ab,F}}
 const wAb=()=>wCalc().ab,wPode=k=>wAb().has(k),wMin=()=>Math.min(15,...[...wAb()].map(k=>wDe(k).min));
 /* efeitos das Torres sobre um sítio */
-function wEf(n){const o={},mec=[],T=[];for(const k in A.wd.tw){const t=wDe(k);if(Math.hypot(t.x-n.x,t.y-n.y)>TRAIO)continue;for(const b of A.wd.tw[k])for(const[q,v]of b.e){if(TBK[q][5]){if(b.on&&b.on[q]&&b.on[q].includes(n.k)&&!mec.includes(q))mec.push(q)}else o[q]=(o[q]||0)+v;}T.push(k)}return{o,mec,T}}
+function wEf(n){const o={},mec=[],T=[],E=1+(atlSum().tabE||0)/100;for(const k in A.wd.tw){const t=wDe(k);if(Math.hypot(t.x-n.x,t.y-n.y)>TRAIO)continue;for(const b of A.wd.tw[k])for(const[q,v]of b.e){if(TBK[q][5]){if(b.on&&b.on[q]&&b.on[q].includes(n.k)&&!mec.includes(q))mec.push(q)}else o[q]=(o[q]||0)+(v>1?Math.round(v*E):v);}T.push(k)}return{o,mec,T}}
 const wMec=n=>{const e=wEf(n);return[...n.mec,...e.mec.filter(m=>!n.mec.includes(m))]};
 const wMais=n=>n.tp==='cid'?{hp:.7,dm:.3,boss:.6,rar:60}:n.tp==='corr'?{hp:.45,dm:.2,pk:.15,rar:70}:n.tp==='tes'?{rar:25}:n.tp==='uni'?{hp:.25,dm:.1,rar:{farol:90,ampulheta:120}[n.un]||30,...(n.un==='farol'?{sp:.22}:{})}:{};
 /* definição da dungeon para um sítio com uma Pedra-Guia */
@@ -57,11 +57,11 @@ const dTab=t=>{if(A.tab.length>=TABMAX)return false;A.tab.push(t);return true};
 function wPoe(k,id){const n=wDe(k),L=A.wd.tw[k]||[],i=A.tab.findIndex(t=>t.id===id);if(n.tp!=='torre'||!wFeito(k)||L.length>=TMAX||i<0)return false;const t=A.tab.splice(i,1)[0];t.on={};for(const[q,v]of t.e)if(TBK[q][5]){const C=[];for(let a=-4;a<5;a++)for(let b=-4;b<5;b++){const m=wN(n.i+a,n.j+b);if(!wFeito(m.k)&&!['merc','cid','ref'].includes(m.tp)&&Math.hypot(m.x-n.x,m.y-n.y)<=TRAIO&&!wMec(m).includes(q))C.push(m.k)}t.on[q]=C.sort(()=>Math.random()-.5).slice(0,v)}L.push(t);A.wd.tw[k]=L;wVer++;return t}
 /* ---------- fim de um sítio ---------- */
 function wVence(k,R){const n=wDe(k);if(wFeito(k))return;A.wd.f[k]=1;A.wd.u=k;wVer++;const g=[];cnt('w');A.st.wd=Math.max(A.st.wd||0,Math.floor(n.d));
- if(n.tp==='torre'){cnt('wt');g.push('Torre conquistada: vês mais longe e podes pôr Tábuas');const t=mkTab(1);if(dTab(t))g.push(tabN(t))}
+ if(n.tp==='torre'){cnt('wt');g.push('Torre conquistada: vês mais longe e podes pôr Tábuas');for(let i=0;i<1+(G.at.tabN||0);i++){const t=mkTab(1);if(dTab(t))g.push(tabN(t))}}
  else if(n.tp==='cid'){cnt('wc');A.key++;g.push('+1 Fragmento do Vazio','Cidadela tomada');const t=mkTab(2);if(dTab(t))g.push(tabN(t))}
- else if(n.tp==='tes'){A.orb.exal=(A.orb.exal||0)+1;g.push('+1 '+ORB.exal.n)}else if(n.tp==='corr'){A.orb.corr=(A.orb.corr||0)+2;g.push('+2 '+ORB.corr.n);if(Math.random()<.5){const t=mkTab();if(dTab(t))g.push(tabN(t))}}
+ else if(n.tp==='tes'){A.orb.exal=(A.orb.exal||0)+1;g.push('+1 '+ORB.exal.n)}else if(n.tp==='corr'){{const n=2+(G.at.corrO||0);A.orb.corr=(A.orb.corr||0)+n;g.push('+'+n+' '+ORB.corr.n)};if(Math.random()<.5){const t=mkTab();if(dTab(t))g.push(tabN(t))}}
  else if(n.tp==='uni'){cnt('wu');A.wd.un[n.un]=(A.wd.un[n.un]||0)+1;g.push('Sítio Único vencido');if(n.un==='saber'){A.unc.s++;g.push('+1 Gema de Suporte')}}else if(n.tp==='esc'){if(A.wd.es[n.es]){A.orb.exal=(A.orb.exal||0)+2;g.push('+2 '+ORB.exal.n)}else{A.wd.es[n.es]=1;cnt('we');g.push('Esconderijo novo: '+ESN[n.es])}}
- else if(Math.random()<.2){const t=mkTab();if(dTab(t))g.push(tabN(t))}
+ else if(Math.random()<.2*aM('tab')){const t=mkTab();if(dTab(t))g.push(tabN(t))}
  miConta(n,R.nivel||0,g);
  R.gift.push(...g)}
 /* próximo sítio quando o jogo repete sozinho: o mais perto do último, sem Cidadelas nem Corrompidos */

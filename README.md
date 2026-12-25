@@ -14,7 +14,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 180 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas e 62 Desafios
+- 180 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 65 Desafios
 - 14 tipos de evento nas dungeons, 12 santuários, 14 cofres e 77 modificadores de monstros
 - 98 habilidades, 89 suportes com 3 níveis (12 de Linhagem, só de chefes), cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
@@ -45,6 +45,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/afixos.js` | Atributos que saem nos itens: peças, escalões, níveis e valores do Path of Exile 2 |
 | `js/mercado.js` | Mercado dos Exilados: oferta, vendas, encomendas, câmbio e avaliação de peças |
 | `js/perigo.js` | Dificuldade do Atlas: curva das Pedras-Guia, níveis de Perigo, prémios e Únicos do Perigo |
+| `js/atlarv.js`, `js/atlarvui.js` | Árvore do Atlas, árvores de liga e objetivos: dados, pontos, efeitos e ecrã |
 | `js/finais.js` | Os Finais: selos, chefes, Únicos e Desafios |
 | `js/finaisg.js` | Golpes dos Finais e mudanças de fase |
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |

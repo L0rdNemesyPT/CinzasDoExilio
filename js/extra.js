@@ -77,18 +77,6 @@ for(const u of UQ)UQM[u.id]=u;
 UQ.forEach(u=>{if(u.src==null&&u.il<=50&&!u.vz&&!u.pb){let b=0;DUNG.forEach((d,i)=>{if(d.l<=u.il+2)b=i});u.src=b}});
 const uSrc2=u=>u.pg?'Chefes do Atlas com Perigo '+u.pg+' ou mais':u.tp?'Templo Soterrado: '+BOSS.rainhaR.n:u.un?'Atlas: '+SUN[u.un][0]:u.pb?BOSS[FRX[u.pb].b].n+' ('+FRX[u.pb].t+')':u.sg?'Cercos a castelos, a partir do nível '+Math.max(20,u.il-3):u.pv?'O Guardião no fim das Provações, a partir do nível '+Math.max(16,u.il-3):uSrc(u),uWild=u=>!u.pg&&!u.tp&&!u.un&&!u.vz&&!u.pb&&!u.sg&&!u.pv;
 
-/* ---------- árvore do Atlas ---------- */
-const ATL=[
- {n:'Cartografia',c:'#e8c890',i:'map',l:[['+15% de Pedras-Guia encontradas',{mapa:15}],['+20% de Pedras-Guia encontradas',{mapa:20}],['+10% de grupos de monstros',{pk:10}],['+30% de Pedras-Guia encontradas',{mapa:30}],['As pedras podem vir 1 nível acima mais vezes',{sobe:25}]]},
- {n:'Fortuna',c:'#ffd24a',i:'gold',l:[['+15% de Raridade',{rar:15}],['+30% de Ouro',{ouro:30}],['+25% de Raridade',{rar:25}],['+25% de Orbes',{orbe:25}],['+40% de Raridade',{rar:40}]]},
- {n:'Horda',c:'#ff7a5a',i:'skull',l:[['+8% de grupos',{pk:8}],['+25% de monstros Raros',{rr:25}],['+10% de XP',{xp:10}],['+12% de grupos',{pk:12}],['+15% de XP',{xp:15}]]},
- {n:'Tiranos',c:'#ff9a4a',i:'boss',l:[['Chefes largam +1 item',{boss:1}],['+30% de Únicos dos chefes',{uni:30}],['Chefes largam +1 item',{boss:1}],['+30% de fragmentos dos chefes',{key:30}],['+60% de Únicos dos chefes',{uni:60}]]},
- {n:'Fenda',c:'#c57aff',i:'fenda',l:[['+30% de Fendas',{fenda:30}],['Fendas duram mais 3 segundos',{fendaT:3}],['+40% de Fendas',{fenda:40}],['+1 Estilhaço por Fenda',{fendaF:1}],['+2 Estilhaços por Fenda',{fendaF:2}]]},
- {n:'Ritual',c:'#ff5a5a',i:'ritual',l:[['+30% de Rituais',{ritual:30}],['+30% de Tributo',{tri:30}],['+40% de Rituais',{ritual:40}],['+1 Selo por Ritual',{ritualF:1}],['+60% de Tributo',{tri:60}]]},
- {n:'Delírio',c:'#d8e0f0',i:'delirio',l:[['+30% de Espelhos',{delirio:30}],['O Delírio dura mais 10 segundos',{delT:10}],['+40% de Espelhos',{delirio:40}],['+1 Emoção por Espelho',{emo:1}],['+1 Caco por Espelho',{delirioF:1}]]},
- {n:'Abismo',c:'#8cff8a',i:'abismo',l:[['+30% de Abismos',{abismo:30}],['+30% de Essências presas',{essencia:30}],['+40% de Abismos',{abismo:40}],['+1 Osso por Abismo',{osso:1}],['+1 Vértebra por Abismo',{abismoF:1}]]}];
-const atlPts=()=>Object.keys(A.mt).length+Object.keys(A.mb).length+Object.keys(A.pk).length*2,atlFree=()=>atlPts()-A.at.length;
-const atlSum=()=>{const o={};for(const i of A.at){const m=ATL[i/5|0].l[i%5][1];for(const k in m)o[k]=(o[k]||0)+m[k]}return o};
 
 /* ---------- desafios ---------- */
 const best=f=>Math.max(0,...A.heroes.map(f));
