@@ -19,14 +19,14 @@ function instHTML(){if(!instPode)return'';const nv=swNovo?'<div class="acts"><bu
  if(APPI)return'<h3>Aplicação</h3><p>Estás a jogar na versão instalada. Também abre sem internet.</p>'+nv;
  const pas=L=>'<ol class="inst">'+L.map(t=>'<li>'+t+'</li>').join('')+'</ol>';
  let b='<h3>Instalar no telemóvel</h3>'+(instOK?'<p>O jogo já está instalado. Abre-o pelo ícone <b>Cinzas</b>.</p>':'<p>Fica com ícone próprio, abre em ecrã inteiro e funciona sem internet.</p><button class="btn gold big wide" style="margin-top:2px" data-a="inst">Instalar o jogo</button>');
- if(instAj&&!instOK)b+=instIOS?pas(['Abre esta página no <b>Safari</b>.','Toca em <b>Copiar código</b>, mais abaixo: no iPhone, a aplicação começa sem o teu save.','Toca no botão <b>Partilhar</b> do Safari e escolhe <b>Adicionar ao ecrã principal</b>.','Abre o jogo pelo ícone, cria um herói qualquer e cola o código em <b>Usar um código</b>.'])
+ if(instAj&&!instOK)b+=instIOS?pas(['Abre esta página no <b>Safari</b>.','Toca no botão <b>Partilhar</b> do Safari e escolhe <b>Adicionar ao ecrã principal</b>.','Abre o jogo pelo ícone e entra na tua conta. O teu jogo vem da nuvem.'])
   :pas(['Abre esta página no <b>Chrome</b>. Dentro de outra aplicação não dá para instalar.','Toca no menu <b>⋮</b>, no canto de cima.','Escolhe <b>Instalar aplicação</b> ou <b>Adicionar ao ecrã principal</b>.'])+'<p>O teu save continua lá, porque a aplicação usa os dados do mesmo navegador.</p>';
  return b+nv}
 Object.assign(ACT,{fs(d){sfx('clique');if(APPI){A.cfg.fs=+d.v;save()}if(+d.v)fsPede().then(instRe);else if(fsOn())document.exitFullscreen().catch(()=>{});instRe()},async inst(){sfx('clique');save();if(!instEv){instAj=!instAj;instRe();return}const e=instEv;instEv=null;e.prompt();const r=await e.userChoice.catch(()=>null);if(!r||r.outcome!=='accepted')instRe()},
  atual(){sfx('clique');if(!swNovo)return;save();swRec=true;swNovo.postMessage('atualizar')}});
 if(instPode){
  const novo=w=>{if(!w||!navigator.serviceWorker.controller)return;swNovo=w;/* acabou de abrir e está no Esconderijo: atualiza já; senão espera por ele */
-  if(performance.now()<15000&&mode==='home'&&!sheet&&!popK&&!starting&&A.heroes.length)ACT.atual();else{if(mode==='home')toast('Há uma versão nova','Atualiza nas Definições');instRe()}};
+  if(performance.now()<15000&&(nvFim?nvVazio():boot.ok&&mode==='home'&&!sheet&&!popK&&!starting&&A.heroes.length))ACT.atual();else{if(mode==='home')toast('Há uma versão nova','Atualiza nas Definições');instRe()}};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swRec){swRec=false;location.reload()}});
  navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting)novo(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')novo(w)})});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});

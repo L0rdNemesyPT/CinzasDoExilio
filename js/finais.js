@@ -11,7 +11,7 @@ const FRX={...FRG,...FRF},pinQ=k=>k==='vazio'?3:FRF[k]?FRF[k].q:FRN,pinTem=k=>k=
 Object.assign(BOSS,{
  forjaF:{n:'Orvath, a Forja Viva',el:1,mv:['smash','chama','carga'],ad:'diabrete',sp:1.5,pin:1,ph:560,pd:4.7},
  mareF:{n:'Nhalia, a Maré Parada',el:2,mv:['nova','leque','chuva'],ad:'afogado',sp:1.8,pin:1,ph:580,pd:5.4},
- juizF:{n:'O Juiz Sem Rosto',el:3,mv:['leque','nova','carga'],ad:'templario',sp:2,pin:1,ph:560,pd:4.9},
+ juizF:{n:'O Juiz Sem Rosto',el:3,mv:['leque','nova','carga'],ad:'templario',sp:2,pin:1,ph:540,pd:4.6},
  cinzaF:{n:'A Primeira Cinza',el:1,mv:['chama','smash','leque'],ad:'cultista',sp:1.9,pin:1,ph:760,pd:4.4,
   fs:[{p:.66,el:3,s:'A Primeira Cinza · Trovão',t:'“Isto? Isto é só o princípio.”',sig:['balanca','sentencaF','passosC']},{p:.33,el:4,s:'A Primeira Cinza · Fim',t:'“Ardi antes de haver fogo.”',sig:['cinzeiro','relogio','fimTudo']}]}});
 const uf=(id,n,b,c,m,f,pb,w)=>uq(id,n,b,82,c,m,f,{pb,w:w||10});
@@ -30,5 +30,8 @@ CHL.push(['fi1','Diante do Fim','Vence um dos Finais',()=>Object.keys(FRF).filte
 function finChaves(d,R){const p=d.pg||0,G1=(k,n)=>{if(!n)return;A.frag[k]=(A.frag[k]||0)+n;R.gift.push(`+${n} ${n>1?FRF[k].n.replace('Selo','Selos').replace('Brasa','Brasas'):FRF[k].n}`)},ex=Math.random()<p*.06?1:0;
  if(d.pin){const k=d.pk;if(k==='vazio')G1('juizo',1+ex);else if(FRG[k])G1('mare',1+ex);else if(FRF[k]&&k!=='cinza')G1('cinza',1+ex)}
  else if(d.cid)G1('forja',1+ex);else if(G.mp&&p>=2&&Math.random()<.12+.02*p)G1('forja',1)}
+/* cada classe aguenta e bate de forma diferente nestas lutas longas: acerta a força do Final à classe do herói, medido com heróis de nível 92 a 95 */
+const FCL={guerreiro:1,monge:.7,bruxa:.84,cacadora:1.1,duelista:1.12,feiticeira:.93,druida:.86,sombra:1,arqueira:.92,mercenario:.68};
+const finCl=k=>{const h=Hc();return FRF[k]&&h&&FCL[h.c]||1};
 /* para o cartão de entrada dizer a verdade sobre a dificuldade */
-const finDf=(k,p)=>({hp:(FRF[k]?2:1)*(1+PGH*p),dm:(FRF[k]?1.7:1)*(1+PGD*p)});
+const finDf=(k,p)=>({hp:(FRF[k]?2:1)*finCl(k)*(1+PGH*p),dm:(FRF[k]?1.7:1)*finCl(k)*(1+PGD*p)});

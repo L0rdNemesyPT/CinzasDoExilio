@@ -60,6 +60,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/barras.js` | Barras e informação durante a dungeon |
 | `js/ui.js`, `js/ui3.js` | Menus e ciclo do jogo |
 | `js/save.js` | Gravação automática no aparelho e código de save |
+| `js/nuvem.js` | Menu inicial, conta (nome e password) e gravação na nuvem |
+| `nuvem/base.sql` | Base de dados na Supabase: tabelas, funções e regras |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
 | `testes/habil.py` | Volta a pintar os ícones das habilidades (`pintor.js` é o motor, `pintor-lista.js` os desenhos); corre depois de juntar habilidades, auras, suportes ou salas |
@@ -83,3 +85,12 @@ node testes/versao.js
 ```
 
 Sem isto, quem tem o jogo instalado continua na versão antiga.
+
+## Contas e nuvem
+
+Cada jogador cria uma conta com nome e password, sem email. O jogo grava no aparelho e, logo a seguir, na nuvem (Supabase, projeto "Cinzas do Exilio"). A gravação da nuvem prevalece; a do aparelho só segue para lá se for a continuação direta dela, por exemplo depois de jogar sem internet.
+
+- As passwords não ficam guardadas, só o resumo bcrypt delas. As tabelas estão num esquema privado e o jogo só lá chega pelas funções `cinzas_*`.
+- A chave em `js/nuvem.js` é a pública (`sb_publishable_`). Nunca pôr aqui a chave secreta.
+- Se um jogador se esquecer da password, o dono pode dar-lhe outra no editor de SQL da Supabase: `select privado.mudar_password('Nome','password nova');`
+- `privado.copias` guarda as últimas 4 cópias antigas de cada jogo, com pelo menos 12 horas entre elas.
