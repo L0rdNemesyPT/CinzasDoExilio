@@ -2,6 +2,7 @@
 /* ===== VILAS: cenário, habitantes e conversas ===== */
 const VM=(o,w,c)=>mh({s:1.06,sk:'#d8a078',t:'couro',tr:'#c89a4a',lv:'#5a3a24',bt:'#3a2a20',ol:'#2a1a14',...o,w:w||'',wC:ARC(c||'#8a5c34','#ffd84a',1,'#6a5a48')});
 const GENM={
+ helga:VM({s:1.12,fat:1.1,sk:'#c08a64',t:'trapos',c:'#6a4a2a',c2:'#3a2818',cabelo:'#c8642a',longo:1,capa:'#7a5a3a',gola:1,om:'espigao',oc:'#d8c8a0',esp:'#f0e6d0'},'longo','#6a4422'),zaco:VM({fat:.92,sk:'#8a5a3a',t:'manto',c:'#24382e',c2:'#141f1a',tr:'#8cffb0',ch:'capuz',cc:'#1c2c24',ol:'#8cffb0',capa:'#16241e'},'adaga','#c0d0c8'),doriano:VM({s:1.06,sk:'#b88a68',t:'manto',c:'#d8c8a0',c2:'#2a4a6a',tr:'#8fd0ff',barba:'#e8e4dc',capa:'#2a4a6a',gola:1,gema:'#8fd0ff'},'cajado','#8a7a5a'),
  iris:VM({s:1.08,fat:.94,sk:'#f0cdb0',t:'manto',c:'#3a5aa0',c2:'#20305c',tr:'#e0c070',cabelo:'#dfe4f0',longo:1,capa:'#c8d0e8',gola:1,gema:'#9ac8ff'}),
  tome:VM({c:'#4a7a8c',c2:'#2c4a58',barba:'#d8d4cc',ch:'capuz',cc:'#d8b040'},'lanca'),berta:VM({s:1.12,fat:1.26,sk:'#b87850',c:'#6a4630',c2:'#3c2a20',pano:'#8a3a24',cabelo:'#4a2418'},'martelo','#8a90a0'),osorio:VM({t:'manto',c:'#5a4a3a',c2:'#3a2e24',tr:'#e0c878',barba:'#c8c0b0',ch:'capuz',cc:'#5a4a3a'},'cajado'),
  zaida:VM({fat:.95,sk:'#8a5636',t:'manto',c:'#2f8a9a',c2:'#e0c080',ch:'capuz',cc:'#e8dcc0'}),cobre:VM({fat:1.2,sk:'#c08a5a',c:'#8a5a30',c2:'#4a3424',barba:'#b8602a',ch:'capacete',cc:'#b8864a'},'clava'),nefer:VM({fat:.94,sk:'#a06a42',c:'#d8c090',c2:'#8a6a3a',cabelo:'#1c1410',longo:1,capa:'#a83a2a'}),
