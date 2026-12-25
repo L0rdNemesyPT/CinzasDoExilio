@@ -46,7 +46,7 @@ const ACT3={exer(){sheetExer()},eT(d){eT=d.v;sheetExer();$('shB').scrollTop=0},c
 /* ---------- atributos possíveis de uma peça (Bancada) ---------- */
 let poT='p',poO=-1;
 /* escalões que podem mesmo sair: o jogo sorteia entre os 4 melhores que o nível do item permite */
-const afTop4=(a,il)=>{const L=[];a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=il)L.push(i)});const t=L.slice(-4),w=t.map((_,i)=>[5,4,3,1.8][i+4-t.length]),s=w.reduce((x,y)=>x+y,0);return new Map(t.map((x,i)=>[x,w[i]/s]))};
+const afTop4=(a,il)=>{const L=afPes(a,il),s=L.reduce((x,y)=>x+y[1],0);return new Map(L.map(([x,w])=>[x,w/s]))};
 const rgT=v=>v[0]===v[1]?nf2(v[0]):nf2(v[0])+'–'+nf2(v[1]),nf2=v=>String(Math.round(v*100)/100).replace('.',',');
 function afTxt(a,i,it){if(a.r){const x=a.vx[i];return ST[a.k].replace('{r}',`(${rgT(x[0])}) a (${rgT(x[1])})`)}const X=a.nw?a.vx[i]:[a.v[i]];return X.map((v,j)=>{const k=a.nw?a.ks[j]:a.k,u=k.startsWith('u:'),q=FLT.has(k)?v.map(z=>fltV(k,z,it)):v;return(ST[u?k.slice(2):k]||k).replace(/\{r?\}/,rgT(q))+(u?' durante o efeito':'')}).join(' · ')}
 function sheetPool(id){const f=findIt(id);if(!f)return;const it=f.it,b=BASE[it.b],R=it.r,mx=R===2?b.jk?2:3:1,cnt=t=>it.m.filter(m=>AF[m[0]].t===t).length,np=cnt('p'),ns=cnt('s'),hv=new Map(it.m.map(m=>[grp(AF[m[0]]),m])),osso=!isFl(b)&&!b.jk;if(poT==='o'&&!osso)poT='p';

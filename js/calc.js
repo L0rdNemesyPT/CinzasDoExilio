@@ -28,7 +28,7 @@ const TC={ // 16 grupos por classe: [atributo pequeno, nome do notável, bónus 
   [{critM:6},'Palavra Final',{critM:24,spP:15}],[{chaosP:10},'Pacto Sombrio',{chaosP:32,resX:8}],[{cdr:4},'Tempo Dobrado',{cdr:15,cs:5}],[{aoe:4},'Voz que Ecoa',{aoe:12,spP:20}]]};
 const KEY=[['Avatar do Fogo','Todo o teu dano Físico passa a Fogo. +20% de Dano de Fogo.',{k_fogo:1,fireP:20}],['Sangue por Poder','As habilidades gastam Vida em vez de Mana. +25% de Vida.',{fxLife:1,lifeP:25}],['Corpo de Ferro','+100% de Armadura. Não consegues evitar golpes.',{arP:100,k_noEv:1}],
  ['Mão Firme','25% mais dano de Ataque. Nunca fazes críticos.',{moreA:25,fxNoCrit:1}],['Acrobata','18% de hipótese de evitar todo o dano. 40% menos Armadura.',{fxDodge:18,arP:-40}],['Tiro Duplo','+1 Projétil. 12% menos dano.',{proj:1,moreA:-12,moreS:-12}],
- ['Peçonha','+60% de dano ao longo do tempo e +25% de envenenar. 15% menos dano direto.',{dot:60,poisC:25,moreA:-15,moreS:-15}],['Inoculação do Caos','O Escudo de Energia protege do Caos. +60% de Escudo, 35% menos Vida.',{fxFull:1,esP:60,fxHalfLife:35}],['Foco Absoluto','+90% de crítico. 12% menos Vida.',{crit:90,fxHalfLife:12}],
+ ['Peçonha','+60% de dano ao longo do tempo e +25% de envenenar. 15% menos dano direto.',{dot:60,poisC:25,moreA:-15,moreS:-15}],['Inoculação do Caos','O Caos não gasta o Escudo de Energia a dobrar. +60% de Escudo, 35% menos Vida.',{fxFull:1,esP:60,fxHalfLife:35}],['Foco Absoluto','+90% de crítico. 12% menos Vida.',{crit:90,fxHalfLife:12}],
  ['Mestre dos Mortos','+2 Guardiões e +50% do seu dano. 20% menos dano teu.',{minN:2,minP:50,moreA:-20,moreS:-20}],['Mente sobre Matéria','+35% de Mana e +60% de regeneração de Mana.',{manaP:35,manaR:60}],['Resolução Eterna','Sofres 8% menos dano. 10% menos velocidade.',{dr:8,as:-10,cs:-10}]];
 const TREE=[],TSTART={};
 (()=>{const C=['guerreiro','arqueira','feiticeira'],AT={guerreiro:'str',arqueira:'dex',feiticeira:'int'},an=s=>(150+s*30)*Math.PI/180;
@@ -71,11 +71,14 @@ function affOK(a,b){if(a.nw){const k=slotKey(b);return!a.old&&(a.sl.has(k)||b.d&
  if(o==='ar'||o==='ev'||o==='es')return b.d?b.d===o:true;if(o==='wb')return b.k==='aljava';if(o==='wm'||o==='wl')return b.k!=='foco'&&!(a.k==='wAs'||a.k==='wCr');return true}
 const isFl=b=>b.sl==='fvida'||b.sl==='fmana'||b.sl==='elixir';
 const roll1=(v,k)=>FL1.has(k)||v[1]<3&&v[1]%1?Math.round(rnd(v[0],v[1])*10)/10:ri(v[0],v[1]);
-function addAff(it,t,F){const b=BASE[it.b],p=it.m.filter(m=>AF[m[0]].t==='p').length,s=it.m.length-p,mx=it.r===1?1:b.jk?2:3,has=new Set(it.m.map(m=>grp(AF[m[0]])));
+/* escalões que podem sair e o peso de cada um. Na Bancada só saem os 4 melhores que o nível do item permite;
+   no que cai do chão há cerca de 10% de hipótese de sair um dos 3 logo abaixo (no PoE2 podem sair todos). */
+function afPes(a,il,ch){const L=[];a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=il)L.push(i)});const t=L.slice(ch?-7:-4),n=t.length;return t.map((x,i)=>[x,[.35,.5,.75,5,4,3,1.8][i+7-n]])}
+function addAff(it,t,F,ch){const b=BASE[it.b],p=it.m.filter(m=>AF[m[0]].t==='p').length,s=it.m.length-p,mx=it.r===1?1:b.jk?2:3,has=new Set(it.m.map(m=>grp(AF[m[0]])));
  const pool=AF.filter(a=>(F?F(a):!a.des)&&(!t||a.t===t)&&(a.t==='p'?p<mx:s<mx)&&!has.has(grp(a))&&affOK(a,b)&&afTop(a,it.il)>=0);if(!pool.length)return false;
- const a=wpick(pool,x=>x.w),ts=[];a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=it.il)ts.push(i)});const top=ts.slice(-4),ti=top[wpick(top.map((_,i)=>i),i=>[5,4,3,1.8][i+4-top.length])];it.m.push([a.i,ti,...rollAf(a,ti)]);return true}
+ const a=wpick(pool,x=>x.w),ti=wpick(afPes(a,it.il,ch),x=>x[1])[0];it.m.push([a.i,ti,...rollAf(a,ti)]);return true}
 let UIDN=1;const newId=()=>Date.now().toString(36)+(UIDN++).toString(36)+ri(0,1295).toString(36);
-function mkItem(bid,il,r=0){const it={id:newId(),b:bid,il,r,m:[]};if(isFl(BASE[bid]))it.r=r=Math.min(r,1);if(r===1){addAff(it);if(Math.random()<.55)addAff(it)}else if(r===2){const n=wpick([3,4,5,6],x=>[0,0,0,3,5,3,1][x]);for(let i=0;i<n;i++)addAff(it)}
+function mkItem(bid,il,r=0){const it={id:newId(),b:bid,il,r,m:[]};if(isFl(BASE[bid]))it.r=r=Math.min(r,1);if(r===1){addAff(it,null,null,1);if(Math.random()<.55)addAff(it,null,null,1)}else if(r===2){const n=wpick([3,4,5,6],x=>[0,0,0,3,5,3,1][x]);for(let i=0;i<n;i++)addAff(it,null,null,1)}
  if(!isFl(BASE[bid])&&Math.random()<.08)it.so=1;return it}
 function mkUniq(u,il){const so=u.so?{so:u.so}:{};return{...so,v2:1,id:newId(),b:u.b,il:Math.max(il,u.il),r:3,u:u.id,m:u.m.map(m=>[m[0],0,FL1.has(m[0])||m[2]%1?Math.round(rnd(m[1],m[2])*10)/10:ri(m[1],m[2])])}}
 const SW={arma:15,mao:8,elmo:10,peito:10,luvas:10,botas:10,cinto:8,amuleto:6,anel:11,fvida:3,fmana:3,elixir:6,joia:5};
@@ -130,7 +133,7 @@ function salvage(it){const o={};const g=(k,n=1)=>o[k]=(o[k]||0)+n;if(it.r===0){i
 
 /* ---------- atributos do herói ---------- */
 function gather(H,ov,tmp,fw,ws=1){const m={};const add=(k,v)=>m[k]=(m[k]||0)+v,am=o=>{for(const k in o)add(k,o[k])};
- const eq=ov||H.eq,C=CLS[H.c];add('str',C.at[0]+H.lv*(C.at[0]>9?1.2:.5));add('dex',C.at[1]+H.lv*(C.at[1]>9?1.2:.5));add('int',C.at[2]+H.lv*(C.at[2]>9?1.2:.5));
+ const eq=ov||H.eq,C=CLS[H.c];add('str',C.at[0]+H.lv*(C.at[0]>9?1.2:.5));add('dex',C.at[1]+H.lv*(C.at[1]>9?1.2:.5));add('int',C.at[2]+H.lv*(C.at[2]>9?1.2:.5));if(H.c==='feiticeira')add('fxMoM',15);
  const tw=H.tw||{};for(const i of H.tree)if(!tw[i]||tw[i]===ws)am(TREE[i].m);if(H.asc)for(const i of H.ascn)am(ASC[H.asc].b[i>>1][1+(i&1)]);qBon(H,add);
  if(!ov||ov.jw!==0){const J=ov&&ov.jw||H.jw;for(const n in J)if(H.tree.includes(+n)&&(!tw[n]||tw[n]===ws)){const ra=BASE[J[n].b].ra,q=ra?raioN(H,+n,ws):1;for(const[k,v]of icalc(J[n]).gl)add(k,v*q)}}
  let wp=null;const it={};for(const s of SLOTS){const x=eq[s];if(!x)continue;const c=icalc(x);it[s]=c;if(s==='arma')wp=c;for(const[k,v]of c.gl)add(k,v)}
