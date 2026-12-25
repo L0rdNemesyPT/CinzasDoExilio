@@ -97,7 +97,7 @@ function modTxt(k,v){if(k.startsWith('u:'))return modTxt(k.slice(2),v)+' durante
 const LOC=new Set(['wP','wPh','wF','wC','wL','wAs','wCr','dP','nPh','nF','nC','nL','lar','lev','les','blP']);
 /* texto de um atributo de um item: os danos antigos e dos Únicos aparecem já na escala nova */
 const fltV=(k,v,it)=>FLT.has(k)?v/DK(['wPh','wF','wC','wL'].includes(k)?BASE[it.b].l:Math.min(80,it.il)):v;
-function modIt(it,m){const a=it.u?null:AF[m[0]];if(a&&a.r)return ST[a.k].replace('{r}',nf(m[3][0])+'–'+nf(m[3][1]));return modL(it,m).map(([k,v])=>modTxt(k,fltV(k,v,it))).join(' · ')}
+function modIt(it,m){const a=it.u?null:AF[m[0]];if(a&&a.r)return ST[a.k].replace('{r}',nf(m[3][0])+'–'+nf(m[3][1]));return modL(it,m).map(([k,v])=>modTxt(k,fltV(k,v,it))).join(' e ')}
 const modT=(it,m)=>it.u?'':'T'+(AF[m[0]].v.length-m[1]);
 function itemCalc(it){const b=BASE[it.b],lo={},gl=[],us={};const add=(k,v)=>{if(k.startsWith('u:'))us[k.slice(2)]=(us[k.slice(2)]||0)+v;else if(LOC.has(k)||k.startsWith('f_'))lo[k]=(lo[k]||0)+v;else gl.push([k,v])};
  for(const m of it.m)for(const[k,v]of modL(it,m))add(k,v);if(it.ci)add(it.ci[0],it.ci[1]);if(it.ci2)add(it.ci2[0],it.ci2[1]);if(it.an!=null&&TREE[it.an])for(const k in TREE[it.an].m)add(k,TREE[it.an].m[k]);
