@@ -368,4 +368,4 @@ function finish(){const H=G.H,d=G.def,R=G.run;R.win=G.win;R.time=G.t;H.t+=G.t;R.
  if(d.siege){for(const k in G.lost)A.ex.n[k]=Math.max(0,(A.ex.n[k]||0)-G.lost[k]);R.lost=G.lost;if(G.win){const n=3+d.siege+(d.siege>(A.ex.k||0)?4:0);A.ex.b+=n;R.gift.push('+'+n+' Estandartes');if(d.siege>(A.ex.k||0)){A.ex.k=d.siege;R.first=true;R.gift.push('Castelo conquistado: +2 lugares no Exército')}}}
  else if(G.win&&A.ex.k>0){const g=CAST.slice(0,A.ex.k).reduce((a,c)=>a+Math.round(c.l*1.6),0);A.gold+=g;R.gift.push('Impostos dos teus castelos: +'+g+' de ouro')}
  if(R.tab)R.gift.push(...R.tab.map(t=>tabN(t)));
- A.shop=null;A.rit=null;A.exo=null;return R}
+ {const S=mkRonda();if(S.length)R.gift.push(...S.map(t=>'Mercado: '+t));A.mk.t=Date.now()}A.shop=null;A.rit=null;A.exo=null;return R}

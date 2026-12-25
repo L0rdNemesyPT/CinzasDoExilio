@@ -84,7 +84,7 @@ const RMOD={rapido:{n:'Veloz',c:'#8cff6a'},vigor:{n:'Vigoroso',c:'#ff7a6a'},blin
 /* ---------- classes ---------- */
 const CLS={
  guerreiro:{n:'Guerreiro',at:[16,8,7],d:'Corpo a corpo. Muita vida e armadura, sofre 9% menos dano e tem golpes que fazem tremer o chão.',sk:['pesado','terramoto'],w:'maca',sec:0},
- arqueira:{n:'Arqueira',at:[8,16,7],d:'Arco e destreza. Mantém a distância e enche o ecrã de flechas.',sk:['tiro','salva'],w:'arco',sec:4},
+ arqueira:{n:'Arqueira',at:[8,16,7],d:'Arco e destreza. Mantém a distância, enche o ecrã de flechas e sofre 7% menos dano.',sk:['tiro','salva'],w:'arco',sec:4},
  feiticeira:{n:'Feiticeira',at:[7,8,16],d:'Fogo, gelo e raio. Frágil, mas limpa salas inteiras, e 15% do dano que sofre sai primeiro da Mana.',sk:['bolafogo','faisca'],w:'varinha',sec:8}};
 /* ascendências: 6 ramos de pequeno + notável */
 const ASC={

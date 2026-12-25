@@ -19,7 +19,7 @@ Object.assign(SK,{
  contagio:{n:'Contágio',tp:'s',k:'zone',vis:'nuvem',c:.7,el:4,t:.8,mana:11,cd:2.5,rng:6.5,r:2,dur:4.5,pois:35,ic:['curse','#7ae04a'],lv:6,d:'Uma nuvem de peste que come quem lá passa.'},
  oferenda:{n:'Oferenda de Sangue',tp:'s',k:'cry',ofe:1,t:.6,mana:14,cd:10,dur:7,ic:['skull','#ff4a6a'],lv:10,buff:1,d:'Durante 7 segundos os teus Guardiões batem muito mais depressa e com mais força.'}});
 Object.assign(CLS,{
- mercenario:{n:'Mercenário',at:[12,12,7],d:'Besta e pólvora. Rajadas, granadas e distância curta.',sk:['rajada','granada'],w:'besta',sec:2},
+ mercenario:{n:'Mercenário',at:[12,12,7],d:'Besta e pólvora. Rajadas, granadas e distância curta. Sofre 9% menos dano.',sk:['rajada','granada'],w:'besta',sec:2},
  monge:{n:'Monge',at:[7,12,12],d:'Bordão, gelo e raio. O mais rápido de todos.',sk:['palma','onda'],w:'bordao',sec:6},
  bruxa:{n:'Bruxa',at:[9,7,14],d:'Comanda mortos e rebenta os que caem. Começa com Guardiões.',sk:['lancaosso','cadaver'],w:'varinha',sec:10}});
 Object.assign(ASC,{

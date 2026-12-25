@@ -40,7 +40,7 @@ Object.assign(CLS,{
  duelista:{n:'Duelista',at:[12,13,6],d:'Espada e duas posturas: Sangue com muita Vida (+15% de dano), Aço quando aperta (-18% de dano sofrido).',sk:['cortecruz','passod'],w:'espada',sec:1},
  sombra:{n:'Sombra',at:[6,14,12],d:'Adagas, veneno e armadilhas. Críticos enormes e um engodo para fugir.',sk:['punhalada','facas'],w:'adaga',sec:7}});
 Object.assign(CLR,{cacadora:{g:'m',d:'ev',k:'escudo',f:'lanca'},druida:{g:'m',d:'ar',k:'escudo',f:'talisma'},duelista:{g:'m',d:'ar',k:'escudo',f:'espada'},sombra:{g:'m',d:'ev',k:'escudo',f:'adaga'}});
-const CLDR={guerreiro:9,monge:5,cacadora:6,druida:7,duelista:7,sombra:5};
+const CLDR={arqueira:7,mercenario:9,guerreiro:9,monge:5,cacadora:6,druida:7,duelista:7,sombra:5};
 Object.assign(ASC,{
  amazona:{c:'cacadora',n:'Amazona',d:'Pontaria perfeita e o céu do seu lado',b:[['Ponta Certeira',{crit:20},{crit:60,critM:20}],['Braço de Funda',{projP:15},{proj:1}],['Passada Larga',{ms:4},{ms:14,evP:35}],['Tempestade no Punho',{lightP:15},{gL:16}],['Sem Desperdício',{atkP:15},{moreA:17}],['Corpo de Caça',{lifeP:4},{lifeP:13,resA:6}]]},
  ritualista:{c:'cacadora',n:'Ritualista',d:'Sangue derramado que volta em força',b:[['Primeira Gota',{physP:15},{bleedC:35,dot:40}],['Oferta',{lok:5},{lok:30,leech:.6}],['Dedos Emprestados',{as:4},{as:14}],['Marcas Antigas',{atr:6},{atr:25,resA:8}],['Jura Escura',{chaosP:15},{gX:15}],['Pele Riscada',{evP:15},{fxDodge:11}]]},
