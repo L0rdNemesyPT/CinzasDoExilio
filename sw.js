@@ -1,7 +1,7 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "ec3e9b8816ffe7e21529b1756ee39f17fa695682654d987d5b3a47c1bed68b60",
+ "index.html": "ad79119998c0e08791a924508634be07e4f64f9b4a86c2bb3c1b0552d64a758c",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "d5c0d12020341f9b7e29c0cccf3baa363967d474862d6005c06b299704b22c64",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
@@ -16,7 +16,7 @@
  "js/efeitos.js": "bde80392ebd92777e0c6b3aea727b6628323a91266440bc9b2e11ec07992d62f",
  "js/efeitos2.js": "67b1c537017c931f32c7e10edb11ca0470083bd3bf06b997c586c91f83fb98d1",
  "js/eventos.js": "dcdfece6171784b98c069311f7697f0f5073ceb27cfc209a49e08299e2164ed7",
- "js/eventosd.js": "005e03be09274b2fb8a48994154282f934f7b3870a4c20993c492eaf5d76820f",
+ "js/eventosd.js": "26a11beffffb54d1bbd9456f04a1b414b64370b95c98c4fec42226c53b4e492e",
  "js/extra.js": "9ca92ccf1fda2a88c729e54126dc7a3865665ccdf73607fe858437a8bc797463",
  "js/filtro.js": "6635570c6dc0ffb2e9c09db65700a61d2ddf867c51980b7f16c2c328aeb4c30e",
  "js/gemas.js": "29782f2685d911434ce8c15bf2b15f91417cae5edc83e7f54b5bfc3841f185de",
@@ -39,8 +39,8 @@
  "js/som.js": "77b665f041034d1ca2c65bb6cc06149f3569c3c6b2e21b2c9cc998b059a5fa5f",
  "js/templo.js": "900b703fb5a76e9ffbbe747085dfc2a0dded61d7a9f9b9e697b8a86669b10566",
  "js/temploui.js": "a0ce975a2f2e784e19935ebff577e7078b412e9cdcd2d6872836ff329b88ef1e",
- "js/ui.js": "5e59144db91acd736d03e26a55a921384b73ce7651c0faeb61aabbb030313b84",
- "js/ui3.js": "2b9f3a65447ef4a9fbe21fd7c11c84b7fa04ff5f03186c8cd066b8aadc1faab6",
+ "js/ui.js": "ca05ac8c088868eeac55998559c5b9e4561f40b57de1c3f4c6a598b05214f099",
+ "js/ui3.js": "7fef563464aa3f24488b475426b96e3a01a18c7325b90851e8d64151b9d57efd",
  "js/unicos2.js": "da5dac1641adedab8fd9a2820e8a2f53e411a92649a75974c42d12b4ed4ead3a",
  "js/uniques.js": "f1a7dadf007d6f9c4c8b4d6c6a85f6f03052d6671f44e191025c9401490c1876",
  "js/vila.js": "12bd2187a399ec2026f913b3564d5f92fea7b0708d1fdffe1b70a1ec73e7a8aa",
