@@ -14,7 +14,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 166 Únicos, árvore de passivas com encaixes de Joias, árvore do Atlas e 50 Desafios
+- 166 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas e 50 Desafios
+- 96 habilidades, 86 suportes com 3 níveis (12 de Linhagem, só de chefes), cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
 
 ## Ficheiros
@@ -42,6 +43,9 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/afixos.js` | Atributos que saem nos itens: peças, escalões, níveis e valores do Path of Exile 2 |
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |
+| `js/gemas.js` | Cargas, combos, qualidade, suportes, Linhagem, habilidades e lacaios |
+| `js/arvore.js` | Anéis de fora da árvore, fundamentais, Joia do Tempo e repor passivas |
+| `js/efeitos2.js` | Totens, feixes, chuvas, marcas nos inimigos e modelos dos lacaios |
 | `js/calc.js` | Contas: atributos, dano, artesanato, árvore |
 | `js/sim.js` | A dungeon: mapa, combate, decisões do herói, loot |
 | `js/draw.js` | Câmara e desenho |

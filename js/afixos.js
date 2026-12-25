@@ -120,4 +120,4 @@ const afIL=a=>a.il||IL,grp=a=>a.g||a.k,afTop=(a,il)=>{let t=-1;a.v.forEach((v,i)
 function modL(it,m){if(it.u)return[[m[0],m[2]]];const a=AF[m[0]],o=[[a.k,m[2]]];if(a.ks&&!a.r)for(let i=1;i<a.ks.length;i++)if(m[3])o.push([a.ks[i],m[3][i-1]]);return o}
 const rl2=(v,k)=>FL2.has(k)?Math.round(rnd(v[0],v[1])*100)/100:v[0]===v[1]?v[0]:FL1.has(k)?Math.round(rnd(v[0],v[1])*10)/10:ri(v[0],v[1]);
 /* sorteia os valores de um escalão: [valor principal, outros] */
-function rollAf(a,ti,hi){if(!a.nw){const v=a.v[ti];return[hi?v[1]:roll1(v,a.k)]}const X=a.vx[ti].map((v,i)=>hi?v[1]:rl2(v,a.r?'x':a.ks[i]));if(a.r){const l=[X[0],Math.max(X[0],X[1])];return[(l[0]+l[1])/2,l]}return X.length>1?[X[0],X.slice(1)]:[X[0]]}
+function rollAf(a,ti,hi){if(!a.nw){const v=a.v[ti];if(a.dec)return[hi?v[1]:Math.round(rnd(v[0],v[1])*10)/10];return[hi?v[1]:roll1(v,a.k)]}const X=a.vx[ti].map((v,i)=>hi?v[1]:rl2(v,a.r?'x':a.ks[i]));if(a.r){const l=[X[0],Math.max(X[0],X[1])];return[(l[0]+l[1])/2,l]}return X.length>1?[X[0],X.slice(1)]:[X[0]]}

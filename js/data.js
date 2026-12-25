@@ -158,7 +158,6 @@ const SU={
  tormen:{n:'Tormento',c:'#ffb86a',d:'+70% ao efeito de incêndio, choque, gelo e veneno',e:{ail:70}},
  recarga:{n:'Recarga Rápida',cd:1,c:'#b0f0ff',d:'-35% de tempo de recarga',e:{cdr:35}},
  atord:{n:'Impacto',tg:'m',c:'#d8b87a',d:'+100% de atordoar, +12% de dano',e:{stun:100,more:12}}};
-const supOK=(su,sk)=>{const s=SU[su],k=SK[sk];if(!s||!k||k.buff)return su==='recarga'&&k&&!!k.cd||su==='efic'&&!!k;if(s.tg&&!s.tg.includes(k.tp))return false;if(s.cd&&!k.cd)return false;if(s.tk){const l=s.tk.split(' ');return l.includes(k.k)||(l.includes('area')&&!!k.ex)}return true};
 const supSlots=l=>l>=16?5:l>=11?4:l>=6?3:2;
 
 /* ---------- nomes dos atributos ---------- */
