@@ -45,7 +45,7 @@ function wEf(n){const o={},mec=[],T=[];for(const k in A.wd.tw){const t=wDe(k);if
 const wMec=n=>{const e=wEf(n);return[...n.mec,...e.mec.filter(m=>!n.mec.includes(m))]};
 const wMais=n=>n.tp==='cid'?{hp:.7,dm:.3,boss:.6,rar:60}:n.tp==='corr'?{hp:.45,dm:.2,pk:.15,rar:70}:n.tp==='tes'?{rar:25}:n.tp==='uni'?{hp:.25,dm:.1,rar:{farol:90,ampulheta:120}[n.un]||30,...(n.un==='farol'?{sp:.22}:{})}:{};
 /* definição da dungeon para um sítio com uma Pedra-Guia */
-function wDef(n,m){const e=wEf(n),o={...wMais(n)},at={...e.o};if(n.ex){o.hp=(o.hp||0)+n.ex;o.dm=(o.dm||0)+n.ex*.6;o.rar=(o.rar||0)+Math.round(n.ex*60)}if(n.tp==='tes')at.ouro=(at.ouro||0)+100;if(n.un==='ampulheta')at.orbe=(at.orbe||0)+100;const mb=miBonus(n.r);for(const k in mb)at[k]=(at[k]||0)+mb[k];return{rg:n.un||'',lim:n.un==='ampulheta'?150:0,boss2:n.un==='espelho'?'querubim':'',id:null,no:n.k,n:n.n+' · Nv. '+m.t,l:mapLvl(m.t),b:n.b,m:n.ms,boss:n.boss,mec:wMec(n),at,o,cid:n.tp==='cid'?1:0}}
+function wDef(n,m){const e=wEf(n),o={...wMais(n)},at={...e.o};if(n.ex){o.hp=(o.hp||0)+n.ex;o.dm=(o.dm||0)+n.ex*.6;o.rar=(o.rar||0)+Math.round(n.ex*60)}if(n.tp==='tes')at.ouro=(at.ouro||0)+100;if(n.un==='ampulheta')at.orbe=(at.orbe||0)+100;const mb=miBonus(n.r);for(const k in mb)at[k]=(at[k]||0)+mb[k];return{rg:n.un||'',lim:n.un==='ampulheta'?150:0,boss2:n.un==='espelho'?'querubim':'',id:null,no:n.k,n:n.n+' · Nv. '+m.t,pg:pgAt(),l:mapLvl(m.t)+pgLv(pgAt()),b:n.b,m:n.ms,boss:n.boss,mec:wMec(n),at,o,cid:n.tp==='cid'?1:0}}
 const wPedras=n=>A.maps.filter(m=>m.t>=n.min);
 /* a melhor sugestão: a mais fraca que chega, para não gastar as boas; com nível alvo, a mais próxima dele */
 const wEscolhe=(n,t)=>wPedras(n).sort((a,b)=>t?Math.abs(a.t-t)-Math.abs(b.t-t)||b.r-a.r:a.t-b.t||b.r-a.r)[0]||null;

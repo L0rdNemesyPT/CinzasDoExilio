@@ -29,7 +29,7 @@ function hud(){const g=G,h=g.h,S=g.S,H=g.H,R=g.run,cf=A.cfg.hud!==0,esc1=S.es>=2
  if(cf)hHt('efe',efeitos(g).slice(0,5).map(e=>`<span style="--c:${e[1]}">${e[0]} <b>${Math.ceil(e[2])}</b></span>`).join(''));
  /* topo */
  const rs=g.map.rooms.filter(r=>!r.start),v=rs.filter(r=>r.vis||r.boss&&g.bossDead).length,lm=g.def.lim,ar=g.arena,tr=g.def.siege?g.gd.filter(u=>u.k==='tropa'&&!u.dead).length:0;
- hTx('hP',`Nível ${g.L} · ${ar&&ar.st&&!ar.ok?(ar.k==='tempo'?'Faltam '+Math.ceil(ar.t)+' s':ar.wv?'Vagas: '+ar.wv:'Última vaga'):g.def.siege?'Tropas: '+tr:lm&&!g.over?'Faltam '+Math.max(0,Math.ceil(lm-g.t))+' s':'Salas '+v+'/'+rs.length} · ${mmss(g.t)}`);
+ hTx("hP",`${g.def.pg?"Nv.":"Nível"} ${g.L}${g.def.pg?' · Perigo '+g.def.pg:''} · ${ar&&ar.st&&!ar.ok?(ar.k==='tempo'?'Faltam '+Math.ceil(ar.t)+' s':ar.wv?'Vagas: '+ar.wv:'Última vaga'):g.def.siege?'Tropas: '+tr:lm&&!g.over?'Faltam '+Math.max(0,Math.ceil(lm-g.t))+' s':'Salas '+v+'/'+rs.length} · ${mmss(g.t)}`);
  hHi('hR',!cf);if(cf)hTx('hR',`${R.kills} ${R.kills===1?'morto':'mortos'} · ${(e=>e.t?`${e.f}/${e.t} ${e.t===1?'evento':'eventos'}`:big(R.gold+R.soldG)+' ouro')(evConta())}`);
  /* chefe ou monstro Raro */
  const B=g.mobs.filter(e=>e.boss&&e.aw&&!e.dead),t=B[0]||(h.tg&&!h.tg.dead&&h.tg.rar===2?h.tg:null),t2=B[1];hHi('boss',!t);
