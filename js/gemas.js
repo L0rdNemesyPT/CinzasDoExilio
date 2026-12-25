@@ -104,6 +104,9 @@ Object.assign(SU,{
  urgen:{n:'Urgência',cd:1,c:'#90e8d8',d:'-20% de tempo de recarga, +10% de velocidade',e:{cdr:20,spd:10}},
  frugal:{n:'Frugal',c:'#80b8e8',d:'-60% de custo, +7% de velocidade',e:{mana:-60,spd:7}},
  sorte:{n:'Sorte Cega',c:'#ffe070',d:'13% de hipótese de causar o dobro do dano',e:{dbl:13}},
+ furia:{n:'Fúria Crescente',tg:'mb',c:'#ff4a3a',d:'Junta 3 de Fúria ao acertar, até duas vezes por segundo. Cada ponto dá 1% mais dano aos ataques',e:{rgS:3}},
+ expos:{n:'Exposição',c:'#ffa0e8',d:'60% de aplicar Exposição, que baixa as resistências elementais, +8% de dano',e:{xpo:60,more:8}},
+ sifao:{n:'Sifão dos Elementos',tg:'s',c:'#9ad8ff',d:'30% de deixar uma Infusão ao acertar em quem arde, congela ou tem choque, +8% de dano',e:{infS:30,more:8}},
  gemeo:{n:'Engenho',tk:'totem trap zone orb',c:'#d0a870',d:'+24% de dano e +25% de duração',e:{more:24,dur:25}}});
 /* ---------- Linhagem: só caem de chefes; uma por habilidade ---------- */
 Object.assign(SU,{

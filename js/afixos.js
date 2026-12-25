@@ -130,6 +130,11 @@ afx('Partilhado','p','f_min','fvida','10:51-56 28:57-62 46:63-68 64:69-74 82:75-
 afx('Duradouro','p','f_dur','elixir','1:16-20 20:21-25 42:26-30 61:31-35');afx('Curativo','p','f_life','elixir','1:8-12 14:35-52 26:63-92 36:96-130 47:134-180 58:185-230 67:235-280');afx('Lúcido','p','f_man','elixir','1:16-24 14:33-50 26:55-75 36:80-110 47:115-145 58:150-180 67:185-225');
 afx('da Fartura','s','f_chg','elixir','1:23-30 13:31-38 33:39-46 48:47-54 63:55-62 82:63-70');afx('do Fundo','s','f_max','elixir','1:23-30 12:31-38 32:39-46 47:47-54 62:55-62 81:63-70',{w:8});afx('da Poupança','s','f_cost','elixir','1:15-17 14:18-20 34:21-23 49:24-26 64:27-29 83:30-32');afx('da Caça','s','f_kill','elixir','8:21-25 26:26-30 45:31-35',{w:7});afx('da Nascente','s','f_sec','elixir','8:.15 26:.2 45:.25',{w:7});
 Object.assign(ST,{f_min:'{}% da recuperação vai também para os teus lacaios',ecoA:'{}% de hipótese de os Impactos causarem mais um abalo',cgXf:'{}% de hipótese de ganhar mais uma Carga de Frenesi',cgXr:'{}% de hipótese de ganhar mais uma Carga de Resistência',cgXp:'{}% de hipótese de ganhar mais uma Carga de Poder',witG:'+{}% de Magnitude do Definhar',grU:'Granadas seguidas antes de recarregar: +{}',f_sacV:'+{}% de Recuperação, mas gasta 15% disso em Vida',f_life:'Recupera {} de Vida ao ser usado',f_man:'Recupera {} de Mana ao ser usado'});
+/* --- mecânicas da 1.0: Fúria, Glória, gritos, fissuras, Exposição, Decomposição, Infusões e Guarda --- */
+afx('da Fúria','s','rgM','maca espada','55:5-8 75:9-12',{w:4});afx('da Fúria','s','rgM','martelo talisma','55:8-12 75:13-18',{w:4});afx('do Campeão','s','gloK','maca martelo espada talisma','45:1 75:2',{w:4});
+afx('do Rugido','s','gritA','maca martelo','45:1',{w:4});afx('do Terramoto','s','fisX','maca martelo','55:40-60',{w:4});
+afx('das Tempestades','s','expE','varinha cajado','40:25-40 70:41-55',{w:4});afx('da Putrefação','s','decE','varinha cajado','45:31-37 75:41-57',{w:4});afx('do Acumulador','s','infM','varinha cajado','65:1 79:2',{w:4});
+afx('Protetor','p','f_guar','elixir','10:44-66 21:85-128 36:148-200 48:205-260 60:265-350');
 /* --- leitura --- */
 const afIL=a=>a.il||IL,grp=a=>a.g||a.k,afTop=(a,il)=>{let t=-1;a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=il)t=i});return t};
 /* pares [chave, valor] que um atributo de um item dá */
