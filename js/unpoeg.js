@@ -1,7 +1,7 @@
 'use strict';
 /* ===== ÚNICOS À MANEIRA DO POE2: MOTOR ===== */
 /* chaves que não se multiplicam (contam-se em inteiros ou são regras) */
-const uInt=k=>/^(fx|k_|kv_|tg|gem|es[VRD]$)/.test(k)||['proj','chain','pierce','minN','petN','cbG','infM'].includes(k);
+const uInt=k=>/^(fx|k_|kv_|tg|gem|es[VZD]$)/.test(k)||['proj','chain','pierce','minN','petN','cbG','infM'].includes(k);
 /* efeitos ligados e habilidades próprias, vistos uma vez por mudança de atributos */
 function uqLiga(H,S){const g=S.g,U={};for(const k in UFX)if(g(k))U[k]=g(k);G.uqD=Object.keys(U).length?U:null;const L=[];for(const k of TGK)if(g(k)>0){const d=TGD[k],c=uqC(H,S,d.s);c.uq=1;L.push({k,...d,c,v:d.e==='andar'?100:g(k)})}G.uqT=L;const q=G.h.uqT||(G.h.uqT={});for(const t of L)if(!(t.k in q))q[t.k]=0}
 /* a habilidade de um Único acompanha o nível do herói */

@@ -4,7 +4,12 @@
    monstros mais fortes em troca de melhor loot, mais XP, itens de nível mais alto e Únicos que só caem ali. */
 const PGMX=10;
 /* def.pg existe em tudo o que é do Atlas (sítios e chefes de topo); t é o nível da pedra */
-const PGH=.25,PGD=.12,pgHp=(t,p)=>(1+.045*(t-1))*(1+PGH*p),pgDm=(t,p)=>(1+.018*(t-1))*(1+PGD*p);
+/* a partir do nível 8 sobe mais depressa: os heróis chegam lá com Únicos, suportes e Joias muito mais fortes */
+const PGH=.28,PGD=.12,pgHp=(t,p)=>(1+.045*(t-1)+.02*Math.max(0,t-7))*(1+PGH*p),pgDm=(t,p)=>(1+.018*(t-1)+.008*Math.max(0,t-7))*(1+PGD*p);
+/* os chefes dos mapas ganham Vida própria: caíam em segundos. Com Perigo a Vida já sobe de outra forma, por isso conta menos */
+const pgBs=(t,p)=>1+.07*Math.max(0,t-3)/(1+.12*p);
+/* chefes de topo dos fragmentos e do Vazio */
+const PGT=2.5,PGTD=1.12,PGFN=1.22;
 const pgLv=p=>Math.ceil(p/3),pgRar=p=>p*20,pgXp=p=>p*8,pgPed=p=>Math.min(15,5+p);
 /* até onde pode escolher: abre com uma vitória de nível 6 e sobe um de cada vez */
 const pgMax=()=>(A.best||0)>=6?Math.min(PGMX,(A.pgm||0)+1):0,pgAt=()=>clamp(A.pg||0,0,pgMax());

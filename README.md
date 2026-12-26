@@ -62,6 +62,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |
 | `js/suppoe.js`, `js/suppoeg.js`, `js/supfich.js` | Suportes à maneira do Path of Exile 2: dados e regras, motor e menus |
 | `js/unpoe.js`, `js/unpoeg.js` | Únicos à maneira do Path of Exile 2: efeitos, habilidades próprias, peças novas e motor |
+| `js/runas.js`, `js/runaui.js` | 98 runas (4 escalões, Antigas, Nobres, Núcleos e Ídolos): dados, origem e Bancada |
 | `js/gemas.js` | Cargas, combos, qualidade, suportes, Linhagem, habilidades e lacaios |
 | `js/arvore.js` | Anéis de fora da árvore, fundamentais, Joia do Tempo e repor passivas |
 | `js/modmob.js` | Modificadores dos monstros e estados no herói |

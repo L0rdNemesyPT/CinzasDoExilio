@@ -28,7 +28,7 @@ Object.assign(ST,{fxStrD:'+1% de Dano por cada {} de Força',fxDexD:'+1% de Dano
  fxKcd:'Cada morte tira {} segundos às esperas das habilidades',fxKcg:'{}% de hipótese de cada morte te dar uma carga ao acaso',fxCrCg:'{}% de hipótese de os críticos darem 1 carga de Poder',fxIgS:'Quem morre a arder pega fogo a quem está perto',fxPsS:'Quem morre envenenado passa o veneno a quem está perto',fxCuS:'Quando um amaldiçoado morre, a maldição passa a quem está perto',fxCuN:'Os inimigos podem ter duas maldições tuas ao mesmo tempo',
  fxTotN:'+{} totem de cada tipo ao mesmo tempo',fxCmX:'{}% de hipótese de juntares mais 1 de Combo por golpe',fxInR:'As tuas habilidades deixam mais 1 Infusão',fxRet:'Os teus projéteis voltam para ti',fxRagH:'Ganhas {} de Fúria quando te batem',fxRagC:'Ganhas {} de Fúria ao dares um crítico',
  fxFrio:'Os inimigos perto de ti ficam com frio',fxArde:'Os inimigos perto de ti ardem, com {}% de força',fxExpA:'Os inimigos perto de ti ficam Expostos',fxMinX:'Os teus lacaios rebentam em fogo quando caem',fxMinS:'Os teus lacaios atacam {}% mais depressa',fxMinF:'Os teus lacaios queimam quem está encostado a eles',fxMinH:'Cada morte dá {}% de Dano aos teus lacaios, até 80%, durante 10 segundos',
- fxNot:'As passivas Notáveis da tua árvore têm {}% mais efeito',fxPeq:'As passivas pequenas da tua árvore têm {}% mais efeito',fxRing:'Os teus Anéis têm {}% mais efeito',esV:'+{}% de Vida por cada Espectro na árvore, até 3',esR:'+{}% de Resistências Elementais por cada Espectro na árvore, até 3',esD:'+{}% de Dano por cada Espectro na árvore, até 3',
+ fxNot:'As passivas Notáveis da tua árvore têm {}% mais efeito',fxPeq:'As passivas pequenas da tua árvore têm {}% mais efeito',fxRing:'Os teus Anéis têm {}% mais efeito',esV:'+{}% de Vida por cada Espectro na árvore, até 3',esZ:'+{}% de Resistências Elementais por cada Espectro na árvore, até 3',esD:'+{}% de Dano por cada Espectro na árvore, até 3',
  fxDren:'Perdes {}% da Vida por segundo durante a luta',fxCust:'As habilidades custam mais {}% de Mana'});
 for(const k of['fxKcd','fxBlkD','fxDren','fxMsD','fxSpiD','fxMinH'])FL1.add(k);
 /* desvantagens: as peças que já existiam nos saves nunca as recebem */
@@ -104,7 +104,7 @@ un('z14','Três Feras','ane7',66,'e0b84a ffb0f0',[['resA',14,20],['fxAilD',14,20
 un('j5','Dono da Razão','jo_dia',58,'e8e8ff ff9af0',[['resA',3,6]],'Já sabia tudo antes de lhe perguntarem.',{nt:2,w:5});
 un('j6','Cor da Fé','jo_dia',50,'fff0c0 ffe45a',[['lifeP',2,4]],'Acredita com força e ele muda de cor.',{rk:1,w:5});
 un('j7','Espectro Rubro','jo_rubi',30,'d83a3a ffa0a0',[['esV',2,3]],'São três. Procura os outros.');
-un('j8','Espectro Celeste','jo_saf',30,'3a7ad8 a0d0ff',[['esR',4,6]],'São três. Um já olhou para ti.');
+un('j8','Espectro Celeste','jo_saf',30,'3a7ad8 a0d0ff',[['esZ',4,6]],'São três. Um já olhou para ti.');
 un('j9','Espectro Verde','jo_esm',30,'3aa85a a0ffb0',[['esD',9,13]],'São três. Nunca se dão bem.');
 un('j10','Raiz Profunda','jo_dia',66,'6a8a4a d8ff9a',[['fxNot',12,18],['resA',-6,-6]],'Bebe onde mais ninguém chega.',{w:4});
 un('j11','Mil Velas','jo_dia',44,'2a2a3a ffe48a',[['fxPeq',18,26]],'Uma só não chegava.',{w:6});

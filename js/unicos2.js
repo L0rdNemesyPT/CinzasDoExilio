@@ -18,6 +18,6 @@ for(const u of UQ){const b=BASE[u.b];u.m0=u.m;const M=u.m.map(m=>[...m]);for(con
   if(u.id==='v63'&&m[1]===0)continue;m[1]=Math.max(m[1],x);m[2]=Math.max(m[2],y)}
  for(const x of(typeof NVLN!=='undefined'&&NVLN[u.id])||[])M.push([...x]);u.m=M}}
 /* sobe um Único guardado para os valores novos, mantendo a sorte com que saiu */
-function upUniq(it){if(!it||!it.u)return;upU2(it);if(!it.v3){it.v3=1;const rd=(k,v)=>FL1.has(k)?Math.round(v*10)/10:Math.round(v);for(const n of NVLN[it.u]||[])if(!uMau(n)&&!it.m.some(m=>m[0]===n[0]))it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)])}}
+function upUniq(it){if(!it||!it.u)return;if(it.u==='j8')for(const m of it.m)if(m[0]==='esR')m[0]='esZ';upU2(it);if(!it.v3){it.v3=1;const rd=(k,v)=>FL1.has(k)?Math.round(v*10)/10:Math.round(v);for(const n of NVLN[it.u]||[])if(!uMau(n)&&!it.m.some(m=>m[0]===n[0]))it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)])}}
 function upU2(it){if(it.v2)return;const u=UQM[it.u];if(!u)return;it.v2=1;const rd=(k,v)=>FL1.has(k)||v%1&&Math.abs(v)<3?Math.round(v*10)/10:Math.round(v);
  for(const n of u.m){const o=u.m0.find(q=>q[0]===n[0]),m=it.m.find(q=>q[0]===n[0]);if(!o){if((NVLN[it.u]||[]).some(x=>x[0]===n[0]))continue;if(!m)it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)]);continue}if(!m||o[1]===n[1]&&o[2]===n[2])continue;const q=o[2]===o[1]?.5:(m[2]-o[1])/(o[2]-o[1]);m[2]=Math.max(m[2],rd(n[0],n[1]+(n[2]-n[1])*Math.min(1.6,q)))}}
