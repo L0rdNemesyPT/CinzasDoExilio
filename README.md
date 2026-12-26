@@ -51,6 +51,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/atlarv.js`, `js/atlarvui.js` | Árvore do Atlas, árvores de liga e objetivos: dados, pontos, efeitos e ecrã |
 | `js/mestres.js`, `js/mestresui.js` | Mestres do Atlas, zonas corrompidas, Nexos e Chefes Poderosos |
 | `js/fortes.js`, `js/fortaleza.js`, `js/fortalezaui.js` | Fortaleza, Tábuas nos mapas, Pedras-Guia corrompidas e vidas |
+| `js/menus.js` | Desenho dos menus: Herói, Baú, Gemas, Bancada, Dungeons, Ascendência e Definições por separadores |
 | `js/finais.js` | Os Finais: selos, chefes, Únicos e Desafios |
 | `js/ascend.js`, `js/ascendg.js`, `js/ascendd.js` | Seis Ascendências novas: dados, efeitos na dungeon e desenho |
 | `js/reforja.js` | Materiais de cerco, atributos presos e atributos Forjados em Sangue |
