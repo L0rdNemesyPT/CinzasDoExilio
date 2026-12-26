@@ -54,6 +54,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/finais.js` | Os Finais: selos, chefes, Únicos e Desafios |
 | `js/ascend.js`, `js/ascendg.js`, `js/ascendd.js` | Seis Ascendências novas: dados, efeitos na dungeon e desenho |
 | `js/reforja.js` | Materiais de cerco, atributos presos e atributos Forjados em Sangue |
+| `js/pares.js` | Comparação de anéis e elixires com os dois que estão equipados |
 | `js/finaisg.js` | Golpes dos Finais e mudanças de fase |
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |

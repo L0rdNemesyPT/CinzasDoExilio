@@ -1,7 +1,7 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "fa74edccab6221eb8f29426aa48aa2300d803be94291d881532c2177d306949f",
+ "index.html": "f72676991ad54a66ee0318ed6a3b88737fe886e13a69bd90b5603773b82df7fa",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
@@ -21,7 +21,7 @@
  "js/efeitos.js": "3db8eed366914d52c489e697c3fb08e1a11b01828844c415d3afc46b2ac5535d",
  "js/efeitos2.js": "7803aaaf0f8852f8bc0ec7eb3f89fe6f58a074c7898a7090e64877c3e778a926",
  "js/eventos.js": "69659fd3188fdea782df55041f46eebb745c9da6904feab8cc628a06dfae165d",
- "js/eventosd.js": "ca5c4ed46153bd11cb203cc355cbd6beff46977b0b8148139fb20424460e41db",
+ "js/eventosd.js": "1944b4a62f5271ccc58d6bfb36547213f2c15bec868eb9b4871b070974ff9df8",
  "js/extra.js": "2b19a1789d544eb96e489bfe031d018fc5de7b4e1073852ec5e75a3f8fa3f6fe",
  "js/filtro.js": "6635570c6dc0ffb2e9c09db65700a61d2ddf867c51980b7f16c2c328aeb4c30e",
  "js/finais.js": "fad0c76f282301ca1fd22c196f9f1729247a916f387f09762354721287ecb84e",
@@ -39,7 +39,7 @@
  "js/look.js": "33a03708aa07f7f9763f5d4db07bdd4d78b59cd7e7d644da5dcf6a7c6504c03d",
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/mecanica.js": "40c4a255f499e960c521b1b0e884cd72d4d14dfdee1f9b4dbe5cdd7df0da0243",
- "js/mercado.js": "7ef01240eb65d6169451858a4808b151bcb23c69dce075b58804607b38da303b",
+ "js/mercado.js": "8568f58653e26242702d113dfb86c127af7c8c515fe63c8982159cd30a04710a",
  "js/mestres.js": "ee5a338995bd3284728dffd707e3be0955937c878041cffe1ceb4fc20fa49e3c",
  "js/mestresui.js": "f62a2a1eb72a9c83c9ffd2b9883fe0c99d3bd3515bf8ea82e5bf57530b4370ed",
  "js/models.js": "1cd10a9cc01da1cb335eada108ecd649944faf35d584a3d0924cd94bb5692109",
@@ -48,6 +48,7 @@
  "js/mundo.js": "f8f81400ba3131b33a9f3f98f466dbdfe30b0c006a3eaa627312e66f0d2e6354",
  "js/mundoui.js": "20a02573a82129ce65b3a70ccdf52c8ecd92c21cbe57812e6815da5d41a91c6f",
  "js/nuvem.js": "68d1be3aee482bd02bd4a809bff837c81fed6174e168f1b3f4f2e226dcbb5afe",
+ "js/pares.js": "1e3120a50e78b0fc8b87463f7fb09587a639206829e838667a0a578c45446527",
  "js/perigo.js": "0b9aa148b1162ef95bb5845161218ed8363638297afa86b4f447a63aec1d5a4f",
  "js/reforja.js": "b9ca0f5e64bc05fc2853ba3063924b1136fce94dd9b24785cc04475036f45516",
  "js/render.js": "5ffc954ad44b772aaf38ed7b87929c7ccaad241f7c06a2bb928396ef71709854",
@@ -56,7 +57,7 @@
  "js/som.js": "77b665f041034d1ca2c65bb6cc06149f3569c3c6b2e21b2c9cc998b059a5fa5f",
  "js/templo.js": "0c6a9e749a90899a1fbeea94cda199ef3ffdd119523fb928fc1aa51765820c17",
  "js/temploui.js": "a0ce975a2f2e784e19935ebff577e7078b412e9cdcd2d6872836ff329b88ef1e",
- "js/ui.js": "1472fbdbb4c06c4f48bf52c516019dfe4cfd1b6d04d97e11b5d6c9a0d92993ef",
+ "js/ui.js": "5a2771a5ade74805f4239d752863c0c2a5e89617af9b43a5e4c29507009f13c2",
  "js/ui3.js": "aaa5263dfbce4522c3c1531d6579ea43d0bfa78bab66b421c25ad687b3e1d4bc",
  "js/unicos2.js": "da5dac1641adedab8fd9a2820e8a2f53e411a92649a75974c42d12b4ed4ead3a",
  "js/uniques.js": "f1a7dadf007d6f9c4c8b4d6c6a85f6f03052d6671f44e191025c9401490c1876",
