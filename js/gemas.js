@@ -125,11 +125,11 @@ Object.assign(SU,{
 const LNS=Object.keys(SU).filter(k=>SU[k].ln);
 const SUI=new Set(['tot','arm','cas','ret','frk','sgm']),SUN1=new Set(['proj','pierce','chain']),ROM=['','I','II','III'];
 /* valor de um suporte no nível t: o que é bom sobe 20% por nível, o que é mau encolhe */
-const suV=(id,k,t)=>{const v=SU[id].e[k];if(t<2||SUI.has(k)||SU[id].ln)return v;if(SUN1.has(k))return v+(t>2?1:0);return v>0&&!(k==='mana')||k==='mana'&&v<0?(x=>Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10)(v*(k==='mana'||k==='cdr'?1+.1*(t-1):1+.2*(t-1))):Math.round(v*(1-.25*(t-1)))};
+const suV=(id,k,t)=>{const v=SU[id].e[k];if(t<2||SUI.has(k)||SU[id].ln)return v;if(SUN1.has(k))return v+(t>=5?1:0);return v>0&&!(k==='mana')||k==='mana'&&v<0?(x=>Math.abs(x)>=10?Math.round(x):Math.round(x*10)/10)(v*(k==='mana'||k==='cdr'?1+.05*(t-1):1+.1*(t-1))):Math.round(v*(1-.125*(t-1)))};
 const suT=(H,id)=>H&&H.sul&&H.sul[id]||1;
-function suD(id,t=1){const s=SU[id];if(t<2||s.ln)return s.d;let d=s.d;for(const k in s.e){const a=Math.abs(s.e[k]),b=Math.abs(suV(id,k,t));if(a!==b)d=d.replace(new RegExp('(^|[^\\d#])'+String(a).replace('.','[,.]')+'(?![\\d#])'),(m,p)=>p+'#'+nf(b)+'#')}return d.replace(/#/g,'')}
-const suUp=t=>t===1?2:t===2?4:0;
-const supOK=(su,sk)=>{const s=SU[su],k=SK[sk];if(!s||!k)return false;if(k.buff)return(s.cd&&!!k.cd&&!s.ln)||su==='efic'||su==='frugal';if(s.tg&&!s.tg.includes(k.tp))return false;if(s.cd&&!k.cd)return false;if(s.gs&&!k.gs)return false;if(s.nt&&s.nt.split(' ').includes(k.k))return false;if(s.tk){const l=s.tk.split(' '),q=k.in?k.in.k:k.k;return l.includes(k.k)||k.k==='totem'&&l.includes('totem')||(s.tk.includes('proj')&&q==='proj')||(l.includes('area')&&!!k.ex)}return true};
+function suD(id,t=1){const s=SU[id];if(t<2||s.ln)return s.d;let d=s.d;for(const k in{...s.e,...s.st}){const ex=!(k in s.e),a=Math.abs(ex?s.st[k]:s.e[k]),b=ex?Math.round(a*(1+.1*(t-1))*100)/100:Math.abs(suV(id,k,t));if(a!==b)d=d.replace(new RegExp('(^|[^\\d#])'+String(a).replace('.','[,.]')+'(?![\\d#])'),(m,p)=>p+'#'+nf(b)+'#')}return d.replace(/#/g,'')}
+const suUp=t=>SUCU[t]||0;
+const supOK=(su,sk)=>{const s=SU[su],k=SK[sk];if(!s||!k||s.au)return false;if(k.buff&&!s.bu)return(s.cd&&!!k.cd&&!s.ln)||su==='efic'||su==='frugal';if(s.bu===1&&!k.buff)return false;if(s.on&&!s.on(k))return false;if(s.tg&&!s.tg.includes(k.tp))return false;if(s.cd&&!k.cd)return false;if(s.gs&&!k.gs)return false;if(s.nt&&s.nt.split(' ').includes(k.k))return false;if(s.tk){const l=s.tk.split(' '),q=k.in?k.in.k:k.k;return l.includes(k.k)||k.k==='totem'&&l.includes('totem')||(s.tk.includes('proj')&&q==='proj')||(l.includes('area')&&!!k.ex)}return true};
 /* ---------- lacaios da Bruxa ---------- */
 Object.assign(AU,{
  lacarq:{n:'Lacaios: Arqueiros',sp:40,pet:'esqArq',ic:['arrow','#e8e0c8'],lv:8,d:'Dois arqueiros de osso disparam de longe.',s:l=>({minP:l*2})},
