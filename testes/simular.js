@@ -17,7 +17,7 @@ function manage(){
  const S0=stats(H),un=PLAN[cls].filter(s=>SK[s].lv<=H.lv);
  for(let g=20;g>0;g--)while(A.unc.h[g]>0){const l=Math.min(g,gemLv(H.lv));const mainN=H.bar.filter(Boolean).map(b=>b.id);const c=[...un].sort((a,b)=>(H.sk[a]||0)-(H.sk[b]||0)).find(s=>(H.sk[s]||0)<l&&!faltaSk(S0,SK[s],l));if(!c){A.unc.h[g]=0;break}H.sk[c]=l;A.unc.h[g]--}
  for(let l=20;l>0;l--)while(A.unc.a[l]>0){const c=AP[cls].filter(s=>AU[s].lv<=H.lv).sort((a,b)=>(H.au[a]||0)-(H.au[b]||0)).find(s=>(H.au[s]||0)<l);A.unc.a[l]--;if(c)H.au[c]=l}
- H.aur=[];for(const a of AP[cls])if(H.au[a]){H.aur.push(a);if(stats(H).spU>stats(H).sp)H.aur.pop()}
+ H.aur=[];for(const a of AP[cls])if(H.au[a]&&livres(H)){H.aur.push(a);if(stats(H).spU>stats(H).sp)H.aur.pop()}
  /* suportes: o que mais dano der à melhor habilidade; com 10 ou mais, sobe os que estão em uso */
  {const S=stats(H),B=H.bar.filter(b=>b&&!SK[b.id].buff);while(A.unc.s>0){const us=H.su.filter(k=>H.bar.some(b=>b&&b.su.includes(k))&&suUp(suT(H,k)));if(H.su.length>=10&&us.some(k=>H.lv>=SULV[suT(H,k)+1])){const k=us.filter(k=>H.lv>=SULV[suT(H,k)+1]).sort((a,b)=>suT(H,a)-suT(H,b))[0],c=suUp(suT(H,k));if(A.unc.s<c)break;A.unc.s-=c;H.sul[k]=suT(H,k)+1;continue}const L=Object.keys(SU).filter(k=>!H.su.includes(k)&&!SU[k].ln);if(!L.length)break;const v=k=>Math.max(0,...B.filter(b=>supOK(k,b.id)).map(b=>skCalc(H,S,b.id,[k]).dps/Math.max(1,skCalc(H,S,b.id,[]).dps)));A.unc.s--;H.su.push(B.length?L.map(k=>[v(k),k]).sort((a,b)=>b[0]-a[0])[0][1]:SP.find(k=>L.includes(k))||L[0])}}
  for(const k in A.unc.l||{}){if(!H.su.includes(k)&&SU[k])H.su.push(k);delete A.unc.l[k]}

@@ -1,0 +1,9 @@
+'use strict';
+/* aviso único a quem tinha mais de 9 coisas ligadas quando os espaços mudaram */
+const _ghV=goHome;goHome=function(){_ghV.apply(this,arguments);const H=Hc();if(H&&H.nvs)setTimeout(()=>{const H=Hc();if(mode!=='home'||popK||sheet||!H||!H.nvs)return;const n=H.nvs;delete H.nvs;save();pop('nvs',`<h3 style="margin-top:0">9 espaços de gema</h3><p>Como no Path of Exile 2, as habilidades e as auras partilham agora 9 espaços.</p><p>${H.n} tinha mais do que isso: ${n===1?'a última habilidade saiu':'as últimas '+n+' habilidades saíram'} da barra. ${n===1?'Continua aprendida':'Continuam aprendidas'} e podes trocar nas Gemas quando quiseres.</p><button class="btn gold wide" data-a="closeP">Percebi</button>`)},900)};
+/* Versão que o jogador vê nas Definições. Em cada envio: sobe `n`, muda a data e escreve as novidades em cima. */
+const VER={n:'1.39',d:'26 de dezembro de 2026',nv:[
+ ['1.39',['9 espaços de gema, partilhados por habilidades e auras','Espírito e custos das auras como no Path of Exile 2','Versão, novidades e procura de atualizações nas Definições']],
+ ['1.38',['98 runas: 4 escalões, Antigas, Nobres, Núcleos e Ídolos','Chefes e mapas altos mais difíceis']],
+ ['1.37',['242 Únicos, com efeitos próprios e habilidades lançadas sozinhas','Bordões Únicos para o Monge']],
+ ['1.36',['149 suportes com 5 níveis','Orbes do Joalheiro para abrir espaços de suporte','Suportes em auras e lacaios']]]};

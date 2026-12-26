@@ -55,15 +55,15 @@ Object.assign(ASC,{
 Object.assign(AU,{
  coldh:{n:'Arauto da Geada',sp:30,ic:['nova','#7fd4ff'],lv:12,d:'Inimigos mortos estilhaçam em gelo.',s:l=>({coldP:10+l*2})},
  veu:{n:'Aura do Véu',sp:30,ic:['orb','#8fd0ff'],lv:10,d:'Muito mais Escudo de Energia.',s:l=>({es:8+l*l*1.1,esP:18+l*2})},
- mira:{n:'Aura da Mira',sp:40,ic:['snipe','#9ad0ff'],lv:16,d:'Mais críticos, e mais fortes.',s:l=>({crit:25+l*2.5,critM:8+l*.8})},
- praga:{n:'Aura da Praga',sp:40,ic:['curse','#8ce04a'],lv:18,d:'Veneno, sangue e fogo doem mais.',s:l=>({dot:20+l*2.5,poisC:8+l*.6})},
- lobo:{n:'Companheiro: Lobo',sp:35,pet:'lobo',ic:['claw','#c8d0d8'],lv:6,d:'Um lobo cinzento que caça contigo. Morde depressa.',s:l=>({minP:l*3})},
- falcao:{n:'Companheiro: Falcão',sp:35,pet:'falcao',ic:['wind','#ffd8a0'],lv:14,d:'Um falcão que ataca do ar e marca o alvo: sofre mais 12% de dano.',s:l=>({minP:l*3})},
- ursa:{n:'Companheiro: Urso',sp:55,pet:'urso',ic:['paw','#a87a4a'],lv:22,d:'Um urso enorme que aguenta golpes por ti e bate em área.',s:l=>({minP:l*3})},
- gcrit:{n:'Gatilho: Crítico',sp:45,mt:'crit',ic:['spark','#ffd84a'],lv:14,d:'Os teus críticos juntam energia. Cheia, lança o feitiço que escolheres.',s:()=>({})},
- gmorte:{n:'Gatilho: Morte',sp:40,mt:'morte',ic:['skull','#ff8a6a'],lv:10,d:'Cada inimigo morto junta energia para lançar o feitiço que escolheres.',s:()=>({})},
- ggelo:{n:'Gatilho: Gelo',sp:40,mt:'gelo',ic:['shard','#a8e8ff'],lv:14,d:'Congelar inimigos junta energia para lançar o feitiço que escolheres.',s:()=>({})},
- ggolpe:{n:'Gatilho: Dor',sp:35,mt:'golpe',ic:['heart','#ff5a6a'],lv:12,d:'Cada golpe que levas junta energia para lançar o feitiço que escolheres.',s:()=>({})}});
+ mira:{n:'Aura da Mira',sp:30,ic:['snipe','#9ad0ff'],lv:16,d:'Mais críticos, e mais fortes.',s:l=>({crit:25+l*2.5,critM:8+l*.8})},
+ praga:{n:'Aura da Praga',sp:30,ic:['curse','#8ce04a'],lv:18,d:'Veneno, sangue e fogo doem mais.',s:l=>({dot:20+l*2.5,poisC:8+l*.6})},
+ lobo:{n:'Companheiro: Lobo',sp:30,pet:'lobo',ic:['claw','#c8d0d8'],lv:6,d:'Um lobo cinzento que caça contigo. Morde depressa.',s:l=>({minP:l*3})},
+ falcao:{n:'Companheiro: Falcão',sp:30,pet:'falcao',ic:['wind','#ffd8a0'],lv:14,d:'Um falcão que ataca do ar e marca o alvo: sofre mais 12% de dano.',s:l=>({minP:l*3})},
+ ursa:{n:'Companheiro: Urso',sp:60,pet:'urso',ic:['paw','#a87a4a'],lv:22,d:'Um urso enorme que aguenta golpes por ti e bate em área.',s:l=>({minP:l*3})},
+ gcrit:{n:'Gatilho: Crítico',sp:60,mt:'crit',ic:['spark','#ffd84a'],lv:14,d:'Os teus críticos juntam energia. Cheia, lança o feitiço que escolheres.',s:()=>({})},
+ gmorte:{n:'Gatilho: Morte',sp:60,mt:'morte',ic:['skull','#ff8a6a'],lv:10,d:'Cada inimigo morto junta energia para lançar o feitiço que escolheres.',s:()=>({})},
+ ggelo:{n:'Gatilho: Gelo',sp:60,mt:'gelo',ic:['shard','#a8e8ff'],lv:14,d:'Congelar inimigos junta energia para lançar o feitiço que escolheres.',s:()=>({})},
+ ggolpe:{n:'Gatilho: Dor',sp:60,mt:'golpe',ic:['heart','#ff5a6a'],lv:12,d:'Cada golpe que levas junta energia para lançar o feitiço que escolheres.',s:()=>({})}});
 const PET={lobo:{m:'petLobo',n:'Lobo',dm:1.5,cd:.7,rg:1,sp:4.6,hp:9},falcao:{m:'petFalcao',n:'Falcão',dm:1.7,cd:1.1,rg:1.2,sp:5.4,hp:6,mark:1},urso:{m:'petUrso',n:'Urso',dm:2.6,cd:1.3,rg:1.4,sp:3.6,hp:22,ar:1.5},alcateia:{m:'petLobo',n:'Lobo',dm:1.1,cd:.75,rg:1,sp:4.6,hp:6}};
 const mtOK=id=>SK[id]&&SK[id].tp==='s'&&!SK[id].buff&&SK[id].k!=='pack'&&!SK[id].hid&&SK[id].k!=='corpse'&&SK[id].k!=='canal'&&SK[id].k!=='curse';
 /* ---------- suportes novos ---------- */

@@ -128,12 +128,12 @@ const SK={
 const AU={
  brasa:{n:'Arauto da Brasa',sp:30,ic:['fire','#ff5a2a'],lv:4,d:'Inimigos mortos explodem em fogo.',s:l=>({fireP:10+l*2})},
  trovoada:{n:'Arauto da Trovoada',sp:30,ic:['arc','#ffe45a'],lv:8,d:'Inimigos mortos soltam raios.',s:l=>({lightP:10+l*2})},
- guardioes:{n:'Guardiões de Osso',sp:40,ic:['skull','#e8e0c8'],lv:4,d:'Três esqueletos lutam ao teu lado.',s:l=>({minP:l*4})},
+ guardioes:{n:'Guardiões de Osso',sp:30,ic:['skull','#e8e0c8'],lv:4,d:'Três esqueletos lutam ao teu lado.',s:l=>({minP:l*4})},
  vital:{n:'Aura de Vitalidade',sp:30,ic:['heart','#ff6a6a'],lv:6,d:'Regeneras Vida sem parar.',s:l=>({regenP:.8+l*.07,lifeP:4+l*.4})},
  ferro:{n:'Aura de Ferro',sp:30,ic:['shield','#c8d0da'],lv:10,d:'Muito mais Armadura.',s:l=>({ar:15+l*l*2.2,arP:20+l*2})},
  vento:{n:'Aura do Vento',sp:30,ic:['wind','#8cffb0'],lv:10,d:'Mais Evasão e velocidade.',s:l=>({ev:15+l*l*2.2,evP:20+l*2,ms:6})},
- clareza:{n:'Aura de Clareza',sp:25,ic:['mana','#5aa8ff'],lv:5,d:'Regeneras Mana muito mais depressa.',s:l=>({manaR:40+l*5,manaP:5+l*.5})},
- odio:{n:'Aura do Ódio',sp:50,ic:['curse','#ff5a4a'],lv:24,d:'Todo o teu dano aumenta.',s:l=>({moreA:8+l*.6,moreS:8+l*.6})}};
+ clareza:{n:'Aura de Clareza',sp:30,ic:['mana','#5aa8ff'],lv:5,d:'Regeneras Mana muito mais depressa.',s:l=>({manaR:40+l*5,manaP:5+l*.5})},
+ odio:{n:'Aura do Ódio',sp:60,ic:['curse','#ff5a4a'],lv:24,d:'Todo o teu dano aumenta.',s:l=>({moreA:8+l*.6,moreS:8+l*.6})}};
 /* gemas de suporte */
 const SU={
  brutal:{n:'Brutalidade',tg:'mb',c:'#ff6a5a',d:'+28% de dano',e:{more:28}},

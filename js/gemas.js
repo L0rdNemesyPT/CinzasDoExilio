@@ -132,8 +132,8 @@ const suUp=t=>SUCU[t]||0;
 const supOK=(su,sk)=>{const s=SU[su],k=SK[sk];if(!s||!k||s.au)return false;if(k.buff&&!s.bu)return(s.cd&&!!k.cd&&!s.ln)||su==='efic'||su==='frugal';if(s.bu===1&&!k.buff)return false;if(s.on&&!s.on(k))return false;if(s.tg&&!s.tg.includes(k.tp))return false;if(s.cd&&!k.cd)return false;if(s.gs&&!k.gs)return false;if(s.nt&&s.nt.split(' ').includes(k.k))return false;if(s.tk){const l=s.tk.split(' '),q=k.in?k.in.k:k.k;return l.includes(k.k)||k.k==='totem'&&l.includes('totem')||(s.tk.includes('proj')&&q==='proj')||(l.includes('area')&&!!k.ex)}return true};
 /* ---------- lacaios da Bruxa ---------- */
 Object.assign(AU,{
- lacarq:{n:'Lacaios: Arqueiros',sp:40,pet:'esqArq',ic:['arrow','#e8e0c8'],lv:8,d:'Dois arqueiros de osso disparam de longe.',s:l=>({minP:l*2})},
- lacmago:{n:'Lacaios: Magos',sp:50,pet:'esqMago',ic:['skull','#8fd0ff'],lv:16,d:'Dois magos de osso lançam gelo que abranda os inimigos.',s:l=>({minP:l*2})},
+ lacarq:{n:'Lacaios: Arqueiros',sp:30,pet:'esqArq',ic:['arrow','#e8e0c8'],lv:8,d:'Dois arqueiros de osso disparam de longe.',s:l=>({minP:l*2})},
+ lacmago:{n:'Lacaios: Magos',sp:60,pet:'esqMago',ic:['skull','#8fd0ff'],lv:16,d:'Dois magos de osso lançam gelo que abranda os inimigos.',s:l=>({minP:l*2})},
  lacgolem:{n:'Lacaio: Golem de Carne',sp:60,pet:'golemC',ic:['paw','#c86a5a'],lv:24,d:'Um golem enorme que atrai os golpes e esmaga em área.',s:l=>({minP:l*2,lifeP:2+l*.2})}});
 Object.assign(PET,{esqArq:{m:'petEsqArq',n:'Arqueiro',dm:.95,cd:1.05,rg:6,sp:3.6,hp:5,q:2,pj:'seta',lc:1},esqMago:{m:'petEsqMago',n:'Mago',dm:1.15,cd:1.35,rg:5.6,sp:3.4,hp:5,q:2,pj:'gelo',el:2,lc:1},golemC:{m:'petGolem',n:'Golem',dm:3,cd:1.5,rg:1.4,sp:3.3,hp:32,ar:1.7,lc:1}});
 /* ---------- atributos novos ---------- */

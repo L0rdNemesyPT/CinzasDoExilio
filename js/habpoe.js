@@ -89,5 +89,5 @@ Object.assign(AU,{
  cacaf:{n:'Caça Frenética',sp:30,ic:['wind','#7ae06a'],lv:14,d:'Congelar, prender ou atordoar um inimigo dá-te 1 carga de Frenesi. Uma vez a cada 3 segundos.',s:l=>({as:2+l*.2,cs:2+l*.2})},
  blasf:{n:'Blasfémia',sp:60,ic:['curse','#d88aff'],lv:20,d:'A primeira maldição da tua barra passa a cair sozinha em quem se aproxima.',s:l=>({curE:4+l})},
  sedef:{n:'Sede de Fúria',sp:30,ic:['fire','#ff4a3a'],lv:24,d:'A Fúria dá mais 40% de dano por ponto, mas perdes 1,5% da Vida por segundo enquanto a tens.',s:l=>({rgM:5+l*.25})},
- trindade:{n:'Trindade',sp:80,ic:['orb','#ffd84a'],lv:40,d:'Muito mais dano Elemental, e parte dele ignora resistências.',s:l=>({eleP:20+l*2,pen:4+l*.3})},
- arquimago:{n:'Arquimago',sp:80,ic:['mana','#8ab8ff'],lv:40,d:'Os teus feitiços custam mais 50% de mana e ganham dano de Raio consoante a tua Mana máxima.',s:l=>({manaP:4+l*.4})}});
+ trindade:{n:'Trindade',sp:100,ic:['orb','#ffd84a'],lv:40,d:'Muito mais dano Elemental, e parte dele ignora resistências.',s:l=>({eleP:20+l*2,pen:4+l*.3})},
+ arquimago:{n:'Arquimago',sp:100,ic:['mana','#8ab8ff'],lv:40,d:'Os teus feitiços custam mais 50% de mana e ganham dano de Raio consoante a tua Mana máxima.',s:l=>({manaP:4+l*.4})}});
