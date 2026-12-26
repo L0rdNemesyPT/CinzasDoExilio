@@ -76,6 +76,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/save.js` | Gravação automática no aparelho e código de save |
 | `js/nuvem.js` | Menu inicial, conta (nome e password) e gravação na nuvem |
 | `nuvem/base.sql` | Base de dados na Supabase: tabelas, funções e regras |
+| `js/bau.js` | Baú: separadores, procura, ordem, escolher várias, limpar, recomprar, materiais e menu rápido |
 | `js/versao.js` | Número da versão, data e novidades (sobe a cada envio) |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
