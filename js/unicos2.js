@@ -16,7 +16,8 @@ const UP={
 for(const u of UQ){const b=BASE[u.b];u.m0=u.m;const M=u.m.map(m=>[...m]);for(const x of UP[u.id]||[]){const o=M.find(m=>m[0]===x[0]);if(o){if(x[1]>o[1])o[1]=x[1];if(x[2]>o[2])o[2]=x[2]}else M.push([...x])}
  if(!isFl(b)&&!b.jk)for(const m of M){if(m[1]<0||m[1]===m[2]&&m[0].startsWith('fx'))continue;const k=FA[m[0]]||m[0],a=AF.find(a=>a.nw&&a.k===k&&a.ks.length===1&&affOK(a,b));if(!a)continue;const t=afTop(a,u.il+2);if(t<0)continue;const lo=a.vx[Math.max(0,t-1)],hi=a.vx[t];let x,y;if(a.r){const K=DK(FA[m[0]][0]==='n'?b.l:Math.min(80,u.il))/(FA[m[0]][0]==='n'&&b.w.two?1.45:1);x=Math.round((lo[0][0]+lo[1][0])/2*K);y=Math.round((hi[0][1]+hi[1][1])/2*K)}else{x=lo[0][0];y=hi[0][1]}
   if(u.id==='v63'&&m[1]===0)continue;m[1]=Math.max(m[1],x);m[2]=Math.max(m[2],y)}
- u.m=M}}
+ for(const x of(typeof NVLN!=='undefined'&&NVLN[u.id])||[])M.push([...x]);u.m=M}}
 /* sobe um Único guardado para os valores novos, mantendo a sorte com que saiu */
-function upUniq(it){if(!it||!it.u||it.v2)return;const u=UQM[it.u];if(!u)return;it.v2=1;const rd=(k,v)=>FL1.has(k)||v%1&&Math.abs(v)<3?Math.round(v*10)/10:Math.round(v);
- for(const n of u.m){const o=u.m0.find(q=>q[0]===n[0]),m=it.m.find(q=>q[0]===n[0]);if(!o){if(!m)it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)]);continue}if(!m||o[1]===n[1]&&o[2]===n[2])continue;const q=o[2]===o[1]?.5:(m[2]-o[1])/(o[2]-o[1]);m[2]=Math.max(m[2],rd(n[0],n[1]+(n[2]-n[1])*Math.min(1.6,q)))}}
+function upUniq(it){if(!it||!it.u)return;upU2(it);if(!it.v3){it.v3=1;const rd=(k,v)=>FL1.has(k)?Math.round(v*10)/10:Math.round(v);for(const n of NVLN[it.u]||[])if(!uMau(n)&&!it.m.some(m=>m[0]===n[0]))it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)])}}
+function upU2(it){if(it.v2)return;const u=UQM[it.u];if(!u)return;it.v2=1;const rd=(k,v)=>FL1.has(k)||v%1&&Math.abs(v)<3?Math.round(v*10)/10:Math.round(v);
+ for(const n of u.m){const o=u.m0.find(q=>q[0]===n[0]),m=it.m.find(q=>q[0]===n[0]);if(!o){if((NVLN[it.u]||[]).some(x=>x[0]===n[0]))continue;if(!m)it.m.push([n[0],0,rd(n[0],(n[1]+n[2])/2)]);continue}if(!m||o[1]===n[1]&&o[2]===n[2])continue;const q=o[2]===o[1]?.5:(m[2]-o[1])/(o[2]-o[1]);m[2]=Math.max(m[2],rd(n[0],n[1]+(n[2]-n[1])*Math.min(1.6,q)))}}

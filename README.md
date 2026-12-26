@@ -16,7 +16,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 183 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 74 Desafios
+- 242 Únicos (23 habilidades próprias, conversões de elemento e desvantagens), árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 74 Desafios
 - 14 tipos de evento nas dungeons, 12 santuários, 14 cofres e 77 modificadores de monstros
 - 126 habilidades com requisitos e ficha, 31 auras, 149 suportes com 5 níveis (32 de Linhagem, só de chefes), também para auras e lacaios, espaços abertos com Orbes do Joalheiro, cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
@@ -61,6 +61,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |
 | `js/suppoe.js`, `js/suppoeg.js`, `js/supfich.js` | Suportes à maneira do Path of Exile 2: dados e regras, motor e menus |
+| `js/unpoe.js`, `js/unpoeg.js` | Únicos à maneira do Path of Exile 2: efeitos, habilidades próprias, peças novas e motor |
 | `js/gemas.js` | Cargas, combos, qualidade, suportes, Linhagem, habilidades e lacaios |
 | `js/arvore.js` | Anéis de fora da árvore, fundamentais, Joia do Tempo e repor passivas |
 | `js/modmob.js` | Modificadores dos monstros e estados no herói |

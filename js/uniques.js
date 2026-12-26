@@ -101,13 +101,13 @@ uq('v72','Aljava Sem Fundo','alj4',38,'5a3a2a ffd8a0',[['proj',1,1],['projP',30,
 uq('v73','Penas de Corvo','alj1',9,'2a2a3a a0a0ff',[['addPh',2,3],['chain',1,1],['ms',4,6]],'As flechas sabem voltar para casa.');
 uq('v74','Espinho Negro','alj6',58,'1a2a1a 6aff4a',[['gX',12,16],['poisC',30,45],['crit',35,50],['as',8,11]],'Mil anos a fermentar no mesmo veneno.',{w:6});
 /* --- frascos de vida e mana --- */
-uq('f1','Sangue dos Primeiros','fv2',17,'c01a1a ff8a7a',[['f_rec',10,20],['f_full',1,1]],'Beberam-no em guerra. Acabaram de pé.');
-uq('f2','Lágrima da Fénix','fv4',36,'ff7a2a ffe48a',[['f_ins',100,100],['f_rec',-15,-15],['u:dr',10,14]],'Chora uma vez em cada morte.');
-uq('f3','Cálice da Carniceira','fv5',46,'7a0a2a ff4a6a',[['f_rec',20,30],['u:leech',1.2,1.8],['u:dmgP',30,45]],'Não perguntes de quem é.');
-uq('f4','Mel de Tasca','fv0',2,'e0a02a ffd86a',[['f_chg',40,60],['f_rec',15,25],['u:ms',8,12]],'Cura tudo menos a ressaca.');
-uq('f5','Sonho Engarrafado','fm3',26,'6a6af0 e0d8ff',[['f_rec',-20,-20],['u:fxFree',1,1]],'Enquanto dormes, nada custa.',{w:6});
-uq('f6','Tinta do Louco','fm5',46,'2a1a5a c86aff',[['f_rec',20,30],['u:moreS',16,22],['u:moreA',16,22],['u:resX',-15,-15]],'Escreve-se bem com isto. Vive-se mal.');
-uq('f7','Orvalho da Manhã','fm1',9,'a0e8d8 ffffff',[['f_chg',30,45],['f_ins',40,60],['u:regenP',1,2]],'Só se apanha acordado.');
+uq('fr1','Sangue dos Primeiros','fv2',17,'c01a1a ff8a7a',[['f_rec',10,20],['f_full',1,1]],'Beberam-no em guerra. Acabaram de pé.');
+uq('fr2','Lágrima da Fénix','fv4',36,'ff7a2a ffe48a',[['f_ins',100,100],['f_rec',-15,-15],['u:dr',10,14]],'Chora uma vez em cada morte.');
+uq('fr3','Cálice da Carniceira','fv5',46,'7a0a2a ff4a6a',[['f_rec',20,30],['u:leech',1.2,1.8],['u:dmgP',30,45]],'Não perguntes de quem é.');
+uq('fr4','Mel de Tasca','fv0',2,'e0a02a ffd86a',[['f_chg',40,60],['f_rec',15,25],['u:ms',8,12]],'Cura tudo menos a ressaca.');
+uq('fr5','Sonho Engarrafado','fm3',26,'6a6af0 e0d8ff',[['f_rec',-20,-20],['u:fxFree',1,1]],'Enquanto dormes, nada custa.',{w:6});
+uq('fr6','Tinta do Louco','fm5',46,'2a1a5a c86aff',[['f_rec',20,30],['u:moreS',16,22],['u:moreA',16,22],['u:resX',-15,-15]],'Escreve-se bem com isto. Vive-se mal.');
+uq('fr7','Orvalho da Manhã','fm1',9,'a0e8d8 ffffff',[['f_chg',30,45],['f_ins',40,60],['u:regenP',1,2]],'Só se apanha acordado.');
 /* --- elixires --- */
 uq('e1','Sol Poente','el_rubi2',58,'ff6a1a ffe06a',[['u:proj',2,2],['u:aoe',15,20]],'O último raio é o que queima mais.',{w:4});
 uq('e2','Rancor de Inverno','el_safira2',58,'4ac8f0 e8fbff',[['u:gC',14,20],['u:physT',20,30]],'Serve-se como a vingança.',{w:4});

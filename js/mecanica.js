@@ -36,7 +36,7 @@ function mecGolpe(e,c,p,T){const h=G.h,k=c.k;if((k.rgi||c.rgS)&&k.tp!=='s'&&!((h
 /* a Decomposição não faz nada sozinha: o Veneno e as nuvens de Caos gastam-na em dano */
 function decTick(e,dt){e.dcT-=dt;if(e.dcT<=0){e.dec=0;return}if(!(e.dcz>G.t)&&!(e.psn&&e.psn.length))return;const v=Math.min(e.dec,Math.max(e.dec/2,e.mhp*.03)*dt);e.dec-=v;dotMob(e,v)}
 /* ---------- a cada passo do herói ---------- */
-function mecStep(dt){const h=G.h;poeStep(dt);supStep(dt);if(h.rag>0&&(h.rgT-=dt)<=0)h.rag=Math.max(0,h.rag-5*dt);if(h.glT>0)h.glT-=dt;else if(h.gl)for(const k in h.gl)h.gl[k]=Math.max(0,h.gl[k]-2*dt);if(h.infT)for(const k in h.infT)if((h.infT[k]-=dt)<=0)h.inf[k]=0;if(h.grd>0&&(h.grT-=dt)<=0)h.grd=0;
+function mecStep(dt){const h=G.h;poeStep(dt);supStep(dt);uqStep(dt);if(h.rag>0&&(h.rgT-=dt)<=0)h.rag=Math.max(0,h.rag-5*dt);if(h.glT>0)h.glT-=dt;else if(h.gl)for(const k in h.gl)h.gl[k]=Math.max(0,h.gl[k]-2*dt);if(h.infT)for(const k in h.infT)if((h.infT[k]-=dt)<=0)h.inf[k]=0;if(h.grd>0&&(h.grT-=dt)<=0)h.grd=0;
  h.ban=G.zn.some(z=>z.k==='estand'&&Math.hypot(z.x-h.x,z.y-h.y)<z.r)?1:0}
 /* peso destas mecânicas na escolha da habilidade e na comparação de itens */
 function valeMec(c,tg){const k=c.k,h=G.h;let v=valePoe(c,tg);if(k.infC&&h.inf)for(const e of k.infC)if(h.inf[e]>0)v+=INFP/100;if(k.infG&&((h.inf||{})[k.infG]||0)<1&&!((h.infN||{})[k.infG]>G.t)&&G.bar.some(b=>b.k.infC&&b.k.infC.includes(k.infG)))v*=1.35;if(k.xp&&!(tg.exT>G.t)&&tg.rar>=2)v*=1.4;if(k.gl&&tg.rar<2&&near(tg.x,tg.y,c.r).length<4)v*=.1;return v}
