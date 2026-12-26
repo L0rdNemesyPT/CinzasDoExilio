@@ -65,7 +65,7 @@ Object.assign(AU,{
  ggelo:{n:'Gatilho: Gelo',sp:40,mt:'gelo',ic:['shard','#a8e8ff'],lv:14,d:'Congelar inimigos junta energia para lançar o feitiço que escolheres.',s:()=>({})},
  ggolpe:{n:'Gatilho: Dor',sp:35,mt:'golpe',ic:['heart','#ff5a6a'],lv:12,d:'Cada golpe que levas junta energia para lançar o feitiço que escolheres.',s:()=>({})}});
 const PET={lobo:{m:'petLobo',n:'Lobo',dm:1.5,cd:.7,rg:1,sp:4.6,hp:9},falcao:{m:'petFalcao',n:'Falcão',dm:1.7,cd:1.1,rg:1.2,sp:5.4,hp:6,mark:1},urso:{m:'petUrso',n:'Urso',dm:2.6,cd:1.3,rg:1.4,sp:3.6,hp:22,ar:1.5},alcateia:{m:'petLobo',n:'Lobo',dm:1.1,cd:.75,rg:1,sp:4.6,hp:6}};
-const mtOK=id=>SK[id]&&SK[id].tp==='s'&&!SK[id].buff&&SK[id].k!=='pack'&&!SK[id].hid&&SK[id].k!=='corpse';
+const mtOK=id=>SK[id]&&SK[id].tp==='s'&&!SK[id].buff&&SK[id].k!=='pack'&&!SK[id].hid&&SK[id].k!=='corpse'&&SK[id].k!=='canal'&&SK[id].k!=='curse';
 /* ---------- suportes novos ---------- */
 SU.area.tk+=' trap';SU.conc.tk+=' trap';
 Object.assign(SU,{

@@ -18,7 +18,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
 - 183 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 74 Desafios
 - 14 tipos de evento nas dungeons, 12 santuários, 14 cofres e 77 modificadores de monstros
-- 98 habilidades, 89 suportes com 3 níveis (12 de Linhagem, só de chefes), cargas, combos, qualidade das gemas e lacaios
+- 126 habilidades com requisitos e ficha, 31 auras, 89 suportes com 3 níveis (12 de Linhagem, só de chefes), cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
 - Reforja com materiais dos castelos: troca um atributo à escolha por outro, que fica preso para sempre
 
@@ -52,6 +52,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/mestres.js`, `js/mestresui.js` | Mestres do Atlas, zonas corrompidas, Nexos e Chefes Poderosos |
 | `js/fortes.js`, `js/fortaleza.js`, `js/fortalezaui.js` | Fortaleza, Tábuas nos mapas, Pedras-Guia corrompidas e vidas |
 | `js/menus.js` | Desenho dos menus: Herói, Baú, Gemas, Bancada, Dungeons, Ascendência e Definições por separadores |
+| `js/habpoe.js`, `js/habpoeg.js`, `js/habpoed.js`, `js/habfich.js` | Habilidades à maneira do Path of Exile 2: requisitos, crescimento, Combo, gás, canalizadas, maldições e auras; motor, desenho e fichas |
 | `js/finais.js` | Os Finais: selos, chefes, Únicos e Desafios |
 | `js/ascend.js`, `js/ascendg.js`, `js/ascendd.js` | Seis Ascendências novas: dados, efeitos na dungeon e desenho |
 | `js/reforja.js` | Materiais de cerco, atributos presos e atributos Forjados em Sangue |

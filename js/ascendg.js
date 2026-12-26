@@ -15,7 +15,7 @@ function ascStep(dt){const h=G.h,g=G.S.g,tg=h.tg;if(!tg||tg.dead||Math.hypot(tg.
 function ascUso(c,tg){const h=G.h,g=G.S.g;if(c.cd&&!c.gu&&g('fxRec')&&Math.random()*100<g('fxRec')){h.cd[c.id]=.15;ftx(h.x,h.y,'Outra vez','#ffe0a0')}
  if(g('fxSino')&&c.k.c&&(h.sino=(h.sino||0)+1)>=5){h.sino=0;const x=tg.x,y=tg.y,p=g('fxSino'),m=ascGolpe();fxp({k:'sino',x,y,d:.7});G.zn.push({k:'eco',t:0,dur:.3,fn:()=>{ascBate(near(x,y,2.4),m,p);fxp({k:'onda',x,y,r:2.4,c:'#ffe9a8',d:.4});say('golpe')}})}}
 /* acerto e morte com a maldição da Dona da Tumba */
-const ascAcerto=e=>{const v=G.S.g('fxCur');if(v&&!(e.cur>v))e.cur=v};
+const ascAcerto=e=>{const v=G.S.g('fxCur');if(v&&!(e.cur>v)){if(!(e.cur>0))e.cuk='ruina';e.cur=v}};
 function ascMorte(e){const v=G.S.g('fxCurX');if(!v||!(e.cur>0)||e.gate||(G.curT||0)>G.t)return;G.curT=G.t+.12;const x=e.x,y=e.y,d=Math.min(e.mhp,XV())*v/100;G.zn.push({k:'eco',t:0,dur:.12,fn:()=>{const c=rawC([0,0,0,0,d]);for(const q of near(x,y,2.1))hurtMob(q,c);fxp({k:'expl',el:4,x,y,r:2.1,d:.4})}})}
 /* um monstro gigante não pode rebentar o sítio inteiro */
 const XV=()=>MHP(G.L)*12*G.o.hp;

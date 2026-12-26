@@ -16,7 +16,7 @@ function drawTotem(z,now){if(z.k==='estand')return drawEstand(z,now);const X=iso
  /* tempo que falta */
  const w=18,q=clamp(fim/z.dur,0,1);ctx.fillStyle='#120b08';ctx.fillRect(X-w/2-1|0,Y+5|0,w+2,3);ctx.fillStyle=c;ctx.fillRect(X-w/2|0,Y+6|0,Math.max(1,w*q|0),1)}
 /* ---------- feixe: sai das mãos e atravessa a linha até à parede ---------- */
-FXD.feixe=1.35;
+FXD.feixe=1.35;FXD.sopro=1;
 FX.feixe=function(f,X,Y,k,now){if(f.L==null){let l=0;while(l<f.l&&walk(f.x+Math.cos(f.a)*l,f.y+Math.sin(f.a)*l))l+=.2;f.L=Math.max(.6,l)}const e=f.el,p=PAL[e],q=Math.min(1,k*5),l=f.L*q,B=isoX(f.x+Math.cos(f.a)*l,f.y+Math.sin(f.a)*l)+OX,C=isoY(f.x+Math.cos(f.a)*l,f.y+Math.sin(f.a)*l)+OY-16,A=X,D=Y-18,a=k<.5?1:2-k*2,w=Math.max(1,f.w||1),nx=-(C-D),ny=B-A,L=Math.hypot(nx,ny)||1,s=now/45|0;
  /* clarão no chão */
  ctx.globalAlpha=a*.22;pl(A,Y,B,C+16,7*w,p[2]);ctx.globalAlpha=a;

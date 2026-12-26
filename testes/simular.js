@@ -1,11 +1,12 @@
 const fs=require('fs');global.document={createElement:()=>({getContext:()=>({})})};global.window={};
-const src=['render','data','uniques','extra','leva3','gemas','mecanica','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
+const src=['render','data','uniques','extra','leva3','gemas','mecanica','habpoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
 const dirOfSrc="const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;";
 new Function('process','require',src+'\n'+dirOfSrc+`
 const cls=process.argv[2]||'guerreiro',MAXR=+(process.argv[3]||80),VZ=process.argv[4];
 const PLAN={cacadora:['lequelanca','gritofalcao','empalar','estocada','arremesso','mergulho','redemoinho','chuvalancas','lancaraio'],druida:['totespinho','avalancha','luacheia','patada','mordida','vulcao','uivo','raizes','esmagar','bafo','tempsel'],duelista:['bumerangue','desafio','tempaco','cortecruz','passod','laminas','riposta','vendavald','final'],sombra:['nevoa','passosombrio','estilhada','punhalada','facas','armfogo','engodo','armgelo','sentenca'],mercenario:['minas','fogodrag','torreta','rajada','granada','estilhacos','voltagem','cerco','flechaex'],monge:['passogelo','setegolpes','dedo','palma','onda','vento','sino','punho'],bruxa:['prisao','almas','sacrificio','lancaosso','cadaver','contagio','lancaC','oferenda','maldicao'],guerreiro:['totguerra','brado','sismo','pesado','terramoto','rodopio','salto','grito','magma','trovao'],arqueira:['espelhada','marcaq','saraiva','tiro','salva','flecharaio','chuva','flechagelo','flechaex','mortal'],feiticeira:['feixeg','combustao','meteoros','bolafogo','faisca','novagelo','arco','orbe','cometa','maldicao']};
 const AP={cacadora:['vento','falcao','trovoada'],druida:['lobo','vital','ursa'],duelista:['ferro','vital','mira'],sombra:['vento','mira','praga'],mercenario:['ferro','vital'],monge:['vento','trovoada'],bruxa:['lacmago','lacarq','guardioes','lacgolem'],guerreiro:['vital','ferro'],arqueira:['vento','trovoada'],feiticeira:['clareza','guardioes','brasa']};
 const SP=['brutal','rapid','conc','fogo','multi','crit','raio','letal','perf','vamp','area','gelo','eco','abre','exec','ricoc','efic','tormen'];
+const NV={guerreiro:['estampida','fendavulc'],arqueira:['vinhas','gasarr','barragem','tornado'],feiticeira:['incinerar','bolaraio','condutor','fraqueza'],mercenario:['gasgran','perfura'],monge:['cascata','milecos','relampasso','sino'],bruxa:['drena','hexa','desespero'],cacadora:['lancexp','cacada'],druida:['garras','devasta'],duelista:['milcortes','lamraio'],sombra:['armgas','vortice']};PLAN[cls]=[...new Set([...PLAN[cls],...NV[cls]])];
 A.heroes=[newHero('Bot',cls)];const H=A.heroes[0];
 function manage(){
  for(let i=0;i<3;i++)for(const it of [...A.stash]){if(!fits(H,it)||!A.stash.includes(it))continue;if(cmpItem(H,it).p>.005){const s=bestSlot(H,it),r=eqWith(H.eq,it,s);H.eq=r.eq;A.stash.splice(A.stash.indexOf(it),1);A.stash.push(...r.out)}}
@@ -13,15 +14,15 @@ function manage(){
  while(atlFree()>0){let i=0;while(A.at.includes(i))i++;if(i>39)break;A.at.push(i)}
  for(const it of A.stash){A.gold+=sellV(it)}A.stash=[];
  while(ptsFree(H)>0){const p=suggest(H);if(!p||!p.length)break;H.tree.push(...p)}
- const un=PLAN[cls].filter(s=>SK[s].lv<=H.lv);
- for(let l=20;l>0;l--)while(A.unc.h[l]>0){const mainN=H.bar.filter(Boolean).map(b=>b.id);const c=[...un].sort((a,b)=>(H.sk[a]||0)-(H.sk[b]||0)).find(s=>(H.sk[s]||0)<l&&(H.sk[s]||mainN.length<4||true));if(!c){A.unc.h[l]=0;break}H.sk[c]=l;A.unc.h[l]--}
+ const S0=stats(H),un=PLAN[cls].filter(s=>SK[s].lv<=H.lv);
+ for(let g=20;g>0;g--)while(A.unc.h[g]>0){const l=Math.min(g,gemLv(H.lv));const mainN=H.bar.filter(Boolean).map(b=>b.id);const c=[...un].sort((a,b)=>(H.sk[a]||0)-(H.sk[b]||0)).find(s=>(H.sk[s]||0)<l&&!faltaSk(S0,SK[s],l));if(!c){A.unc.h[g]=0;break}H.sk[c]=l;A.unc.h[g]--}
  for(let l=20;l>0;l--)while(A.unc.a[l]>0){const c=AP[cls].filter(s=>AU[s].lv<=H.lv).sort((a,b)=>(H.au[a]||0)-(H.au[b]||0)).find(s=>(H.au[s]||0)<l);A.unc.a[l]--;if(c)H.au[c]=l}
  H.aur=[];for(const a of AP[cls])if(H.au[a]){H.aur.push(a);if(stats(H).spU>stats(H).sp)H.aur.pop()}
  /* suportes: o que mais dano der à melhor habilidade; com 10 ou mais, sobe os que estão em uso */
  {const S=stats(H),B=H.bar.filter(b=>b&&!SK[b.id].buff);while(A.unc.s>0){const us=H.su.filter(k=>H.bar.some(b=>b&&b.su.includes(k))&&suUp(suT(H,k)));if(H.su.length>=10&&us.length){const k=us.sort((a,b)=>suT(H,a)-suT(H,b))[0],c=suUp(suT(H,k));if(A.unc.s<c)break;A.unc.s-=c;H.sul[k]=suT(H,k)+1;continue}const L=Object.keys(SU).filter(k=>!H.su.includes(k)&&!SU[k].ln);if(!L.length)break;const v=k=>Math.max(0,...B.filter(b=>supOK(k,b.id)).map(b=>skCalc(H,S,b.id,[k]).dps/Math.max(1,skCalc(H,S,b.id,[]).dps)));A.unc.s--;H.su.push(B.length?L.map(k=>[v(k),k]).sort((a,b)=>b[0]-a[0])[0][1]:SP.find(k=>L.includes(k))||L[0])}}
  for(const k in A.unc.l||{}){if(!H.su.includes(k)&&SU[k])H.su.push(k);delete A.unc.l[k]}
  while((A.unc.q||0)>0){const b=H.bar.find(b=>b&&(H.skq[b.id]||0)<20);if(!b)break;A.unc.q--;H.skq[b.id]=(H.skq[b.id]||0)+5}
- const S=stats(H);const have=un.filter(s=>H.sk[s]).sort((a,b)=>(SK[b].buff?1e9:skCalc(H,S,b).dps)-(SK[a].buff?1e9:skCalc(H,S,a).dps)).slice(0,4);H.bar=have.map(id=>({id,su:[]}));while(H.bar.length<4)H.bar.push(null);
+ const S=stats(H);const have=(L=>[...L.filter(s=>SK[s].buff).slice(0,2),...L.filter(s=>!SK[s].buff)])(un.filter(s=>H.sk[s]&&canUse(S,SK[s])).sort((a,b)=>skCalc(H,S,b).dps-skCalc(H,S,a).dps)).slice(0,6);H.bar=have.map(id=>({id,su:[]}));while(H.bar.length<6)H.bar.push(null);
  const pool=[...H.su];for(const b of H.bar.filter(b=>b&&!SK[b.id].buff))while(b.su.length<supSlots(H.sk[b.id])){const L=pool.filter(k=>supOK(k,b.id)&&!(SU[k].ln&&b.su.some(q=>SU[q].ln)));if(!L.length)break;const k=L.map(k=>[skCalc(H,S,b.id,[...b.su,k]).dps,k]).sort((x,y)=>y[0]-x[0])[0][1];b.su.push(k);pool.splice(pool.indexOf(k),1)}
  if(H.ap>0&&!H.asc)H.asc=Object.keys(ASC).find(a=>ASC[a].c===cls);for(let i=0;i<12&&ascFree(H)>0;i++)H.ascn.push(i);
 }
