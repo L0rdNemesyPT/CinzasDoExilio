@@ -6,7 +6,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 
 ## O que tem
 
-- 10 classes com 2 Ascendências cada: Guerreiro, Arqueira, Feiticeira, Mercenário, Monge, Bruxa, Caçadora, Druida, Duelista e Sombra
+- 10 classes e 26 Ascendências (3 em seis delas, 2 nas outras): Guerreiro, Arqueira, Feiticeira, Mercenário, Monge, Bruxa, Caçadora, Druida, Duelista e Sombra
 - História em 6 vilas, uma por ato, com 19 personagens e 18 missões que dão bónus para sempre
 - Templo Soterrado: constróis as salas num tabuleiro e depois entras nele; no fim está a Rainha Rubra
 - 24 dungeons em 6 atos, Mapas de nível 1 a 16 e 9 chefes de topo (4 são os Finais, com fases e Únicos próprios)
@@ -16,10 +16,11 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 183 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 71 Desafios
+- 183 Únicos, árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 74 Desafios
 - 14 tipos de evento nas dungeons, 12 santuários, 14 cofres e 77 modificadores de monstros
 - 98 habilidades, 89 suportes com 3 níveis (12 de Linhagem, só de chefes), cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
+- Reforja com materiais dos castelos: troca um atributo à escolha por outro, que fica preso para sempre
 
 ## Ficheiros
 
@@ -51,6 +52,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/mestres.js`, `js/mestresui.js` | Mestres do Atlas, zonas corrompidas, Nexos e Chefes Poderosos |
 | `js/fortes.js`, `js/fortaleza.js`, `js/fortalezaui.js` | Fortaleza, Tábuas nos mapas, Pedras-Guia corrompidas e vidas |
 | `js/finais.js` | Os Finais: selos, chefes, Únicos e Desafios |
+| `js/ascend.js`, `js/ascendg.js`, `js/ascendd.js` | Seis Ascendências novas: dados, efeitos na dungeon e desenho |
+| `js/reforja.js` | Materiais de cerco, atributos presos e atributos Forjados em Sangue |
 | `js/finaisg.js` | Golpes dos Finais e mudanças de fase |
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |

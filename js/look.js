@@ -115,7 +115,7 @@ Object.assign(MISC,{ess:c=>g=>{const f=fm(c,.1),e=gm(c);g.sc(2.3);for(const[x,y,
  om:c=>g=>{g.sc(2.4).rz(.785).t(0,0,.2).ry(1.57).cyl(0,0,-.02,.2,.2,.04,M.ironD).cyl(0,0,.02,.15,.15,.02,fm(c,.05));for(let i=0;i<6;i++){const q=i*1.047;g.push().rz(q).t(.19,0,0).ry(1.2).cyl(0,0,0,.03,.004,.09,M.gold).pop()}g.sph(0,0,.05,.045,.09,.02,M.dark).sph(0,0,.06,.02,.04,.02,gm(c))},
  emo:c=>g=>{const e=gm(c);g.sc(2.2).cyl(0,0,0,.09,.13,.06,M.ironD).sph(0,0,.17,.12,.12,.13,e).cyl(0,0,.27,.045,.04,.07,fm('#c8d8d8')).cyl(0,0,.34,.05,.045,.05,M.gold).sph(.07,.07,.2,.03,.03,.05,M.white)},
  frag:c=>g=>{const f=fm(c,.12),e=gm(c);g.sc(2.6).rz(.785);g.push().rx(.25).cvx(0,0,0,.05,.26,.36,[[0,2,-1,.06],[0,-1.4,.9,.23],[0,1.6,1,.33],[1,0,0,.025],[-1,0,0,.025]],f).pop().box(.03,0,.1,.01,.03,.14,e)}});
-const essUrl=k=>misUrl('ess',ESS[k].c),omUrl=k=>misUrl('om',OMN[k].c),emoUrl=k=>misUrl('emo',EMO[k].c),fragUrl=k=>misUrl('frag',FRX[k].c),curUrl=(c,k)=>({ess:essUrl,om:omUrl,emo:emoUrl,frag:fragUrl,art:artUrl})[c](k);
+const essUrl=k=>misUrl('ess',ESS[k].c),omUrl=k=>misUrl('om',OMN[k].c),emoUrl=k=>misUrl('emo',EMO[k].c),fragUrl=k=>misUrl('frag',FRX[k].c),fjUrl=k=>misUrl('fj',FJM[k].c),curUrl=(c,k)=>({ess:essUrl,om:omUrl,emo:emoUrl,frag:fragUrl,art:artUrl,fj:fjUrl})[c](k);
 const ICN=new Map();function icoSpr(key,fn){return spr('ic|'+key,fn,{outline:true,shadow:0})}
 const itSpr=it=>grd('i'+itKey(it),itCv(it));
 function url(key,fn){let u=ICN.get(key);if(!u){u=icoSpr(key,fn).c.toDataURL();ICN.set(key,u);SPR.delete('ic|'+key)}return u}
