@@ -34,6 +34,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/heroi.js` | O herói: corpo, classes e cada peça de equipamento vestida; retrato dos menus |
 | `js/monstros.js` | Desenho dos monstros, aliados, formas e chefes |
 | `js/cenario.js` | Cenários: chão, paredes, objetos e miudezas de cada sítio |
+| `js/graficos.js` | Qualidade dos gráficos de cada aparelho: Baixo, Médio e Alto |
+| `js/relevo.js` | Luz com relevo: normal map, roughness map e a passagem de WebGL |
 | `js/ruido.js` | Ruído procedural: chão, paredes, névoa, líquidos e o escuro à volta do mapa |
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
 | `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |

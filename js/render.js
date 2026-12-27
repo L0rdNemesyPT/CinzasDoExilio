@@ -15,8 +15,10 @@ const lerp=(a,b,k)=>a+(b-a)*k, clamp=(v,a,b)=>v<a?a:v>b?b:v;
 let CR=0,CG=0,CB=0;
 const setc=(c,k)=>{CR=c[0]*k;CG=c[1]*k;CB=c[2]*k};
 const fr=v=>v-Math.floor(v);
-function flat(h,n=.08){const c=hex(h);return(x,y,z)=>setc(c,1-n/2+n*hash(Math.floor(x*30)+Math.floor(z*30)*57,Math.floor(y*30)))}
-function glow(h){const c=hex(h);const f=()=>setc(c,1);f.glow=true;return f}
+/* rugosidade: aço e ouro brilham, vidro e gelo mais ainda, pano quase nada */
+const rug=(f,r)=>{f.ro=r;return f},rugCor=c=>{const a=Math.max(...c),b=Math.min(...c);return c[2]>195&&c[1]>165&&c[2]-c[0]>24?.14:a-b<34&&a>112&&a<222?.3:c[0]>165&&c[1]>112&&c[2]<96&&c[1]<c[0]?.26:.74};
+function flat(h,n=.08){const c=hex(h);return rug((x,y,z)=>setc(c,1-n/2+n*hash(Math.floor(x*30)+Math.floor(z*30)*57,Math.floor(y*30))),rugCor(c))}
+function glow(h){const c=hex(h);const f=()=>setc(c,1);f.glow=true;f.ro=1;return f}
 function brick(h,bw=.2,bh=.105,mort=.66){const c=hex(h);return(x,y,z,nx,ny,nz)=>{let u,v;
   if(Math.abs(nz)>.7){u=x;v=y+7}else if(Math.abs(nx)>.94){u=y;v=z}else if(Math.abs(ny)>.94){u=x;v=z}else{u=Math.atan2(y,x)*Math.hypot(x,y);v=z}
   const r=Math.floor(v/bh),uu=u/bw+(r&1)*.5+40;
@@ -27,7 +29,7 @@ function plank(h,w=.1,vert=true){const c=hex(h);return(x,y,z,nx,ny,nz)=>{let u=M
 function tiles(h){const c=hex(h);return(x,y,z,nx,ny,nz)=>{const u=(Math.abs(nx)>Math.abs(ny)?y:x),r=Math.floor(z/.075),uu=u/.11+(r&1)*.5+40;
   const f=fr(z/.075);setc(c,(f<.36?.7:1)*(.9+.2*hash(Math.floor(uu),r)))}}
 function thatch(h){const c=hex(h);return(x,y,z,nx,ny)=>{const u=Math.abs(nx)>Math.abs(ny)?y:x;setc(c,.74+.36*hash(Math.floor(u*34),Math.floor(z*8)))}}
-function rocky(h){const c=hex(h);return(x,y,z)=>setc(c,.78+.4*hash(Math.floor(x*11)+90*Math.floor(z*11),Math.floor(y*11)))}
+function rocky(h){const c=hex(h);return rug((x,y,z)=>setc(c,.78+.4*hash(Math.floor(x*11)+90*Math.floor(z*11),Math.floor(y*11))),.62)}
 function leaf(h,h2){const c=hex(h),d=hex(h2||h);return(x,y,z)=>{const n=hash(Math.floor(x*24)+77*Math.floor(z*24),Math.floor(y*24));n>.72?setc(d,1.15):setc(c,.72+.45*n)}}
 
 /* ---------- construtor de modelos ---------- */
@@ -88,7 +90,7 @@ function render(g,o={}){
   for(const p of P){a=Math.min(a,p.s[0]);b=Math.max(b,p.s[1]);c=Math.min(c,p.s[2]);d=Math.max(d,p.s[3]);
     if(sh&&!p.mat.glow){a=Math.min(a,p.sh[0]);b=Math.max(b,p.sh[1]);c=Math.min(c,p.sh[2]);d=Math.max(d,p.sh[3])}}
   const ax=Math.ceil(-a)+2,ay=Math.ceil(-c)+2,W=Math.ceil(b)+ax+2,H=Math.ceil(d)+ay+2;
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d'),im=cx.createImageData(W,H),D=im.data;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d'),im=cx.createImageData(W,H),D=im.data;const nm=o.nm?{w:new Float32Array(W*H*3),h:new Float32Array(W*H),q:new Array(W*H),i:cx.createImageData(W,H)}:null;
   /* grelha de 8 em 8 píxeis: cada ponto só testa as peças que lhe passam por perto (e a sombra delas) */
   const GW=(W>>3)+1,GH=(H>>3)+1,none=[],mk=(b,L)=>{const x0=Math.max(0,Math.floor(b[0]-1+ax)>>3),x1=Math.min(GW-1,Math.ceil(b[1]+1+ax)>>3),y0=Math.max(0,Math.floor(b[2]-1+ay)>>3),y1=Math.min(GH-1,Math.ceil(b[3]+1+ay)>>3);return(p,G)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)(G[y*GW+x]||(G[y*GW+x]=[])).push(p)}},GA=new Array(GW*GH),GS=new Array(GW*GH);
   for(const p of P){mk(p.s)(p,GA);if(!p.mat.glow)mk(p.sh)(p,GS)}
@@ -100,7 +102,7 @@ function render(g,o={}){
     if(q&&oz-V[2]*T<-.02)q=null;
     if(!q){if(sh){let s=false;for(const p of GS[(py>>3)*GW+(px>>3)]||none){const e=p.sh;if(sx<e[0]-1||sx>e[1]+1||sy<e[2]-1||sy>e[3]+1)continue;if(hit(p,gx,gy,.002,L[0],L[1],L[2])<1e8){s=true;break}}
         if(s){D[i]=18;D[i+1]=16;D[i+2]=30;D[i+3]=88}}continue}
-    q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;
+    q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;if(nm){const k=py*W+px,m=q.m;let a=m[0]*nx+m[1]*ny+m[2]*nz,b=m[3]*nx+m[4]*ny+m[5]*nz,c=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(a,b,c)||1;nm.w[k*3]=a/l;nm.w[k*3+1]=b/l;nm.w[k*3+2]=c/l;nm.h[k]=r*.3+gg*.59+bb*.11;nm.q[k]=q;const ro=q.mat.ro==null?.72:q.mat.ro;nm.i.data[k*4+2]=(q.mat.glow?15:clamp(Math.round(ro*15),1,14))*16+clamp(Math.round((oz-V[2]*T)/.15),0,15);nm.i.data[k*4+3]=255}
     if(!q.mat.glow){const m=q.m;let wx=m[0]*nx+m[1]*ny+m[2]*nz,wy=m[3]*nx+m[4]*ny+m[5]*nz,wz=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
       let nd=wx*L[0]+wy*L[1]+wz*L[2];
       if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);const gu=Math.floor(u+ax)>>3,gv=Math.floor(v+ay)>>3;for(const p of gu<0||gv<0||gu>=GW||gv>=GH?sh?none:P:GS[gv*GW+gu]||none){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
@@ -109,7 +111,11 @@ function render(g,o={}){
     D[i]=Math.floor(r/qz+by)*qz;D[i+1]=Math.floor(gg/qz+by)*qz;D[i+2]=Math.floor(bb/qz+by)*qz;D[i+3]=255}
   if(o.outline){const S=new Uint8Array(W*H);for(let i=0;i<W*H;i++)S[i]=D[i*4+3]===255?1:0;
     for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!S[i]&&(S[i-1]||S[i+1]||S[i-W]||S[i+W])){const j=i*4;D[j]=26;D[j+1]=16;D[j+2]=12;D[j+3]=185}}}
-  cx.putImageData(im,0,0);return{c:cv,ax,ay,w:W,h:H}}
+  cx.putImageData(im,0,0);const S1={c:cv,ax,ay,w:W,h:H};
+  /* normais: a da forma, mexida pelo desenho do material (juntas, tábuas, folhas) */
+  if(nm){const Z=nm.i.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!Z[i*4+3])continue;const q=nm.q[i],h=nm.h[i],f=j=>nm.q[j]===q?nm.h[j]:h,k=.8/(h+26);const dx=q.mat.glow?0:(f(i+1)-f(i-1))*k,dy=q.mat.glow?0:(f(i+W)-f(i-W))*k;let a=nm.w[i*3]-dx*.707-dy*.354,b=nm.w[i*3+1]+dx*.707-dy*.354,c=nm.w[i*3+2]+dy*.866;const l=Math.hypot(a,b,c)||1;Z[i*4]=128+127*a/l;Z[i*4+1]=128+127*b/l}
+    const nc=document.createElement('canvas');nc.width=W;nc.height=H;nc.getContext('2d').putImageData(nm.i,0,0);S1.n=nc}
+  return S1}
 
 /* ---------- ícones pequenos ---------- */
 const ICON={

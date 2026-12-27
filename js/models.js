@@ -249,6 +249,7 @@ const KMODEL={
 
 /* ---------- cache de sprites ---------- */
 const SPR=new Map();
-function spr(key,fn,opt){let s=SPR.get(key);if(!s){const g=new Grp();fn(g);s=render(g,opt);SPR.set(key,s)}return s}
+function spr(key,fn,opt){let s=SPR.get(key);if(!s){const g=new Grp();fn(g);s=render(g,NMK.test(key)&&nmQuer()?Object.assign({nm:1},opt):opt);SPR.set(key,s)}return s}
+const NMK=/^(u|wl|d|ob|oq|hs|cs)\|/;/* só o que aparece no terreno leva mapa de normais */
 const unitSpr=(key,fn,dir,f)=>spr(`u|${key}|${dir}|${f}`,g=>{g.rz(dir*Math.PI/4);fn(g,f)},{outline:true});
 const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;

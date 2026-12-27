@@ -2,8 +2,8 @@
 /* ===== RUÍDO PROCEDURAL =====
    Várias camadas de ruído (fbm) dão ao terreno manchas grandes, desgaste e materiais misturados,
    às paredes sujidade e musgo, e ao ar névoa, fumo ou poeira que se mexe.
-   cfg.ru: 2 tudo, 1 só terreno e paredes, 0 desligado. */
-const ruN=()=>A&&A.cfg&&A.cfg.ru!=null?A.cfg.ru:2;
+   GR.ru (graficos.js): 2 tudo, 1 só terreno e paredes, 0 desligado. */
+const ruN=()=>GR.ru;
 /* soma de oitavas, cada uma rodada para não se verem alinhamentos */
 function fbm(x,y,o){let s=0,a=.5,t=0;for(let i=0;i<o;i++){s+=a*noise(x,y);t+=a;a*=.5;const X=x*1.6-y*1.2+17.3;y=x*1.2+y*1.6+9.1;x=X}return s/t}
 /* o mesmo, com o espaço torcido por outro ruído: dá formas orgânicas */
