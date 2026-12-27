@@ -53,6 +53,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
 | `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |
 | `js/templo.js`, `js/temploui.js` | Templo Soterrado: tabuleiro, salas, Rainha, corrupção dupla; menus e modelos |
+| `js/arte.js`, `js/artek.js`, `icones/arte-base.bin`, `icones/arte-unicos.bin` | Ilustrações de itens, orbes, runas, materiais, menus e molduras, raridades à vista e efeitos de equipar e recolher. O cabeçalho de `arte.js` explica como juntar uma peça nova |
 | `js/habil.js`, `icones/habil.webp` | Ícones das habilidades, auras, suportes e salas do Templo, já pintados |
 | `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas, Pedras-Guia, Sítios Únicos, missões de cada região e Esconderijos por descobrir |
 | `js/mundoui.js` | Atlas: desenho do mapa, nevoeiro, missões e menus |
@@ -101,6 +102,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/versao.js` | Número da versão, data e novidades (sobe a cada envio) |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
+| `testes/arte/` | A oficina das ilustrações: `pecas.py` (itens), `materiais.py` (orbes, runas, gemas, materiais) e `unicos.py` dizem o que é cada peça, os `.h` têm as formas e `faz.sh` desenha tudo ou só uma parte |
 | `testes/habil.py` | Volta a pintar os ícones das habilidades (`pintor.js` é o motor, `pintor-lista.js` os desenhos); corre depois de juntar habilidades, auras, suportes ou salas |
 | `testes/versao.js` | Atualiza a lista de ficheiros em `sw.js` |
 | `testes/simular.js` | Joga a campanha sozinho para testar bugs e equilíbrio |

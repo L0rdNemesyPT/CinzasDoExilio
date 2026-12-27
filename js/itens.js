@@ -226,5 +226,5 @@ function icv(k,f){let c=ICV.get(k);if(!c){const n=ATLM.get(k);if(ATLI&&n!=null){
 const itKey=it=>it.b+(it.u||''),itCv=it=>icv('i'+itKey(it),()=>paintItem(BASE[it.b],uOf(it)).out(it.u?uOf(it).c[1]:0)),misCv=(k,c)=>icv('m'+k+c,()=>paintFit(MIC[k](c),1.3).out()),orbCv=k=>icv('o'+k,()=>paintFit(MIS[k],1.3).out());
 /* desenho no chão da dungeon: metade do tamanho, com cor média para não cintilar */
 const GRD=new Map();function grd(k,cv){let g=GRD.get(k);if(!g){const n=22,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(cv,0,0,n,n);const im=x.getImageData(0,0,n,n),D=im.data;for(let i=3;i<D.length;i+=4)D[i]=D[i]>110?255:0;x.putImageData(im,0,0);g={c,w:n,h:n,g:1};GRD.set(k,g)}return g}
-const cvU=(k,c)=>{let u=ICN.get('n'+k);if(!u){u=c().toDataURL();ICN.set('n'+k,u)}return u};
+const cvU=(k,c)=>{const z=arChave(k);if(z)return z;let u=ICN.get('n'+k);if(!u){u=c().toDataURL();ICN.set('n'+k,u)}return u};
 const misG=(k,c)=>grd('m'+k+c,misCv(k,c));

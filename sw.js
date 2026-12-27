@@ -1,10 +1,12 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "aadabd616e094ea39d52427d4d01cb0f5b1b90e68a0644a45dd2ee57b0221fa4",
+ "index.html": "c638360414fb6e7ac0de9e432a1d8ccea4c25726665234a0c26642cbc0c10b2c",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
+ "js/arte.js": "17f95911235ddce88371fc9694a063321eb1d349aa082a9e64b7d99a38773fce",
+ "js/artek.js": "0fe54ba77a170f56b6a1e1f386e57d404d268f018830093b7e32cfd9fd549b84",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
  "js/ascend.js": "6a2fc8c154bc8847c494cc4ae09eff3313e3bd1e193279883f8dc007b8f543f8",
  "js/ascendd.js": "11c48503ba529c990ea09be99a2888b6d31ea2f3d7f657874c7531874ec2408b",
@@ -12,7 +14,7 @@
  "js/atlarv.js": "d959fdf8b5cd16ed4bce634d9f1ae014cdbba823662df437e5a1df8fcbe67879",
  "js/atlarvui.js": "1143b15c0fb028f2513b22cc4c408631c97500de5ce0b393dedec01863a9b06a",
  "js/atlas.js": "e6d11807d16c43c44e3d15bdfabfdd0cb452283f95bc9a8ef47ae8b874146450",
- "js/barras.js": "2549a6a9c018095862c5e7b5c3e562b3f07f665ada29c5154963b8c74eedaeb6",
+ "js/barras.js": "238a21f396e76aa850dd3b47f655a9bf460d8007df75903b4fa0c000daf66967",
  "js/bau.js": "fdca0238975136a242293800002923682fd315422ff50a93ef38c23058298161",
  "js/cadeia.js": "627201357eeb53666568798757a4bdae8ee2c034fb177729a8e2f76196de9820",
  "js/cadeiad.js": "b4bdf33b4381e30ad512cdb7ac4e958cc6c6f5fe4f0b0bb1329ceb72177c643d",
@@ -47,9 +49,9 @@
  "js/heroui.js": "6f824377049a63a758c8f2b677e747166bb5d13d9977451124e12570b72536c5",
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
  "js/instalar.js": "719f60c30222db11a1ffa8cae81b040d9e989bceb6c7a57789c765869fbacbb5",
- "js/itens.js": "fb8226267545e9a11060274d6a70a62dfcd92cefebcee4bc74fd40fb5486eea5",
+ "js/itens.js": "0bba8e5b101fb773f7307f53ae7ab278f73cfc13ca9a4dbe8fa6afb6fb5a8fbd",
  "js/leva3.js": "76fffd98840bedfe6557a0d6f686354b3bbd3a671c110e0c508466522935e339",
- "js/look.js": "6dcc747f836d52966c328e38bcf2add7de0e34418052307403bf6cba73f52f07",
+ "js/look.js": "1e35df583ba73ac5d32d1f09b1f70430eb6ed2013015b4f30126926d0709ecb6",
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/mecanica.js": "0882142d4bcdcb284e5fb8d80d0afa775b2c6a6d2c2030d06223061a4fc37e78",
  "js/menus.js": "99157ed9221812b6a25ab951fd41e3664ea4a353c163610fe489bc9f303d764d",
@@ -61,10 +63,10 @@
  "js/modmob.js": "dc4fb452737beaef6a605412d447f8f1c9c440147387722d6cff982585eeaad2",
  "js/monstros.js": "c898e2030ed58f677024670e60567310958230842e511593325433763ddd23c8",
  "js/mundo.js": "f8f81400ba3131b33a9f3f98f466dbdfe30b0c006a3eaa627312e66f0d2e6354",
- "js/mundoui.js": "be99a9ff2d453fe944e0bb74958efc829aa6dc630470ee940fdd9d09176bfe2d",
+ "js/mundoui.js": "3be9e361ccfef6238d3dc4e94cb9837e0a54df2a10d740bbdcdf0bf158241beb",
  "js/nuvem.js": "68d1be3aee482bd02bd4a809bff837c81fed6174e168f1b3f4f2e226dcbb5afe",
  "js/oclusao.js": "5c1629b252bee2b074cc4991037049af9ef82c714edf561e65ab06baf3b25c99",
- "js/paineis.js": "e3e9cd8307a558c7de8b90979e2594ffcd67ba4966aa0e85f5c05a00d515f981",
+ "js/paineis.js": "4f76c18bd17d99140b832d35afe2f1da149fe22594e28405214351f6375c0e76",
  "js/pares.js": "1e3120a50e78b0fc8b87463f7fb09587a639206829e838667a0a578c45446527",
  "js/particulas.js": "435f224cc03d10a77fd592573c8d48f92ff5daa41b2abe6b6a24b07efc4c348d",
  "js/passui.js": "3dc10f47cd91e381780234dc9cd8d8e83848bcb6ea93c8a23b31e2e3b154c3c7",
@@ -89,14 +91,16 @@
  "js/suppoeg.js": "a387bd4066d17b9f937bec6c33f132ae174dbf7646bc87a3f2f7ce670c5c86e5",
  "js/templo.js": "0c6a9e749a90899a1fbeea94cda199ef3ffdd119523fb928fc1aa51765820c17",
  "js/temploui.js": "a0ce975a2f2e784e19935ebff577e7078b412e9cdcd2d6872836ff329b88ef1e",
- "js/ui.js": "87f1dd2c138cfaa9e11bc46780483b8e66581e37384aac338c4bc529afb37df0",
+ "js/ui.js": "15f9cdfc9cadac1dffbaad66f16d5048bb70a7dceef4d49eb518fac3e401a013",
  "js/ui3.js": "1b85582caa30d48f9e666473a71b066a65ad000e232da128c581a36b89be5dba",
  "js/unicos2.js": "d2a687226e0a992927c68bc4fcfb40a3d484619e32436d278b7a8ee47a16a670",
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "2afb7c1881dc8b22a2d2e53fb4b04bd9bbcf30b17784eac564b49af56d6b957b",
+ "js/versao.js": "68094a7cf21491aea1d021f3b0e776ee6a9f0ec14d1e74fa0ff260ac24bc9be2",
  "js/vila.js": "afaded2a7ea2e7ee14a4a3ebb4664cc41b99f968584b386adc2530eaaddcc2cb",
+ "icones/arte-base.bin": "caaaaa64728e71cf795a59f6e163801f9172e371ddeb92ef96925699fb14c1db",
+ "icones/arte-unicos.bin": "797b6dcfe69fac4b58bc7812bf3171b00349d45413d973c13c07f4db20815633",
  "icones/habil.webp": "604fcbff819c70e82fa1389e844735226455b202a253bbce1b5ddac62d10803c",
  "icones/icone-192.png": "5195c834837af21d5b88971c79c57d571097fba9d0b24dff19d45df50bdacc3b",
  "icones/icone-512.png": "6ef2569d1dc21da585485350038c897e3ec573420c3c8874e13940ec727b508c",
@@ -112,7 +116,10 @@ const V='cinzas-'+VERSAO(),FT='cinzas-letras';
 function VERSAO(){let h=5381;for(const c of JSON.stringify(FX))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)}
 const raiz=new URL('./',self.location).href;
 /* só aceita a versão nova se todos os ficheiros chegarem inteiros e certos: nunca mistura versões */
-async function buscar(f){const r=await fetch(new Request(raiz+f+'?v='+FX[f].slice(0,8),{cache:'reload'}));if(!r.ok)throw new Error(f);
+/* o que não mudou desde a versão anterior aproveita-se do telemóvel, para a atualização gastar poucos dados */
+const resumo=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function ja(f){try{for(const k of await caches.keys())if(k.startsWith('cinzas-')&&k!==V&&k!==FT){const r=await(await caches.open(k)).match(raiz+f);if(r&&await resumo(await r.clone().arrayBuffer())===FX[f])return r}}catch(e){}return null}
+async function buscar(f){const o=await ja(f);if(o)return o;const r=await fetch(new Request(raiz+f+'?v='+FX[f].slice(0,8),{cache:'reload'}));if(!r.ok)throw new Error(f);
  const b=await r.arrayBuffer(),d=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(d!==FX[f])throw new Error('ainda não chegou: '+f);
  return new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||''}})}
 self.addEventListener('install',e=>e.waitUntil((async()=>{const L=Object.keys(FX),R=await Promise.all(L.map(buscar)),c=await caches.open(V);await Promise.all(L.map((f,i)=>c.put(raiz+f,R[i])))})()));
