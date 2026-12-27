@@ -35,6 +35,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/monstros.js` | Desenho dos monstros, aliados, formas e chefes |
 | `js/cenario.js` | Cenários: chão, paredes, objetos e miudezas de cada sítio |
 | `js/graficos.js` | Qualidade dos gráficos de cada aparelho: Baixo, Médio e Alto |
+| `js/suave.js` | Bevel e smooth shading das figuras, das paredes e do chão (só desenho) |
 | `js/oclusao.js` | Ambient occlusion das figuras, do chão e de quem se mexe |
 | `js/relevo.js` | Luz com relevo: normal map, roughness map e a passagem de WebGL |
 | `js/particulas.js` | Partículas do ambiente, dos golpes, dos passos e do loot (só desenho) |
