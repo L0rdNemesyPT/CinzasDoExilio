@@ -2,7 +2,7 @@
 import numpy as np,io,sys;from pixel import peca,png
 from PIL import Image
 E=sys.argv[1] if len(sys.argv)>1 else '../..'
-MENU='mheroi mbau mportal mgemas marvore mroda mtrofeu mvila mtemplo mbancada mexer muniq mvolta mouro livro'.split();F=['f%d'%i for i in range(6)]
+MENU='mheroi mbau mportal mgemas marvore mroda mtrofeu mvila mtemplo mbancada mexer muniq mvolta mouro livro'.split();F=['f0','f1','f2','f4'];COMO={'f4':'f3'}# as quatro raridades: a moldura mais trabalhada é a dos Únicos
 def w(a):
     b=io.BytesIO();Image.fromarray(a,'RGBA').save(b,'WEBP',lossless=True,quality=100,method=6);return b.getvalue()
 def limpa(o):o=o.copy();o[o[...,3]<=0]=0;return o
@@ -11,8 +11,8 @@ def nove(a,c=16,m=8):
 def faz(L,arq):
     out,ix=b'',[]
     for n in L:
-        o=limpa(peca(n));b=w(png(o,3));ix.append([n,len(b)]);out+=b
-        if n in F:x=w(png(nove(o),3));ix.append(['c'+n[1],len(x)]);out+=x
+        o=limpa(peca(n));b=w(png(o,3));ix.append([COMO.get(n,n),len(b)]);out+=b
+        if n in F:x=w(png(nove(o),3));ix.append(['c'+COMO.get(n,n)[1],len(x)]);out+=x
     open(f'{E}/icones/{arq}','wb').write(out);print(arq,len(L),len(out));return ix
 if __name__=='__main__':
     le=lambda f:open(f+'.lista').read().split()

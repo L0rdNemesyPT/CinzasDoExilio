@@ -22,13 +22,12 @@ function arUrl(n){n=ARTN[n]||n;let u=ARU.get(n);if(u!==undefined)return u;const 
 const ARK=new Map();
 function arChave(k){let q=ARK.get(k);if(!q){q=[];if(k[0]==='i'){const s=k.slice(1);let b='';for(const n in BASE)if(n.length>b.length&&s.startsWith(n)&&(s.length===n.length||UQM[s.slice(n.length)]))b=n;if(b){if(s.length>b.length)q.push('u_'+s.slice(b.length));q.push(b)}}else q.push(k[0]+'_'+k.slice(1).replace('#',''));ARK.set(k,q)}for(const n of q){const u=arUrl(n);if(u)return u}return null}
 {const g0=glyph;glyph=function(n,c){return arUrl('g_'+n+c)||arUrl('g_'+n)||arUrl('s_'+n)||g0(n,c)}}
-/* ---------- raridade à vista: não muda o item, só o aspeto ----------
-   0 Normal · 1 Mágico · 2 Raro · 3 Épico (Raro completo, com os 6 atributos) · 4 Lendário (Único) · 5 Único de chefe */
-const arR=it=>it.r<2?it.r:it.r===2?(it.m&&it.m.length>=6?3:2):it.u&&UQM[it.u]&&UQM[it.u].src!=null?5:4;
-const ARNM=['Normal','Mágico','Raro','Raro épico','Único lendário','Único de chefe'],ARCR=['#b9b3a6','#7f9fff','#ffd966','#c07bff','#ff9a4a','#ff5a3c'];
+/* ---------- raridade à vista ----------
+   As quatro do PoE2, e mais nenhuma: 0 Normal (cinzento), 1 Mágico (azul), 2 Raro (amarelo), 3 Único (castanho). Nomes e cores estão em data.js (RN, RC) */
+const arR=it=>it.r,ARNM=RN,ARCR=RC;
 function arPele(){const r=document.documentElement,f=(n,u)=>r.style.setProperty(n,`url(${u})`);if(!arUrl('pedra'))return;f('--pd',arUrl('pedra'));f('--mroda',arUrl('mroda'));gI=arUrl('mouro');const gi=$('gI');if(gi)gi.src=gI;
  /* f = moldura da casa quadrada; c = a mesma, com o meio curto, para esticar em caixas compridas */
- for(let i=0;i<6;i++){f('--q'+i,arUrl('f'+i));f('--c'+i,arUrl('c'+i))}
+ for(let i=0;i<4;i++){f('--q'+i,arUrl('f'+i));f('--c'+i,arUrl('c'+i))}
  r.classList.add('arte');if(typeof navUI==='function'&&mode==='home')navUI()}
 /* ---------- efeitos de equipar e de recolher (só aspeto) ---------- */
 const arMexe=()=>document.documentElement.classList.contains('arte')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;

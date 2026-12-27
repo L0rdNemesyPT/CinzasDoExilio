@@ -70,7 +70,7 @@ def pix(n,d='cru',P=P,full=False):
     # halo em dois degraus à volta da luz
     le_=(cel(luz).mean(2)>.55)&A;H=np.zeros((P,P));hc=cv2.GaussianBlur((out*le_[...,None]).astype(np.float32),(0,0),2.0);hs=cv2.GaussianBlur(le_.astype(np.float32),(0,0),2.0);H=np.where(hs>.16,.42,np.where(hs>.06,.2,0))*(a<.5);out=np.where((a<.5)[...,None],hc/np.maximum(hs,1e-3)[...,None],out);a=np.maximum(a,H)
     return np.dstack([out.clip(0,1),a])
-TOM={'f0':(.62,.62,.66),'f1':(.50,.66,1.12),'f2':(1.0,.90,.62),'f3':(.86,.52,1.18),'f4':(1.12,.66,.34),'f5':(1.02,.28,.22)}
+TOM={'f0':(.66,.66,.68),'f1':(.56,.57,1.14),'f2':(1.16,.95,.34),'f4':(.96,.50,.23)}
 def peca(n,d='cru'):
     o=pix(n,d)
     if n[:2]=='s_':o[...,3]=np.where(o[...,3]<.9,0,o[...,3])

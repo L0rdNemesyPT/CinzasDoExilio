@@ -262,7 +262,7 @@ for(const s in AS)for(const d in DT)DT[d].forEach((m,i)=>addB(s[0]+s[1]+d+i,{n:A
 ['Frasco Pequeno','Frasco Médio','Frasco Grande','Frasco Reforçado','Frasco Ancestral','Frasco Rúnico','Frasco Divino','Frasco Eterno'].forEach((n,i)=>{addB('fv'+i,{n:n+' de Vida',sl:'fvida',t:i,l:BL[i],rec:Math.round(45+BL[i]*13+BL[i]*BL[i]*.12)});addB('fm'+i,{n:n+' de Mana',sl:'fmana',t:i,l:BL[i],rec:Math.round(35+BL[i]*6)})});
 const SLOTS=['arma','mao','elmo','peito','luvas','botas','cinto','amuleto','anel1','anel2','fvida','fmana'];
 const SLN={arma:'Arma',mao:'Mão secundária',elmo:'Elmo',peito:'Peito',luvas:'Luvas',botas:'Botas',cinto:'Cinto',amuleto:'Amuleto',anel1:'Anel',anel2:'Anel',anel:'Anel',fvida:'Frasco de Vida',fmana:'Frasco de Mana'};
-const RN=['Normal','Mágico','Raro','Único'],RC=['#d9d2c2','#86a2ff','#ffe45a','#ff9a4a'];
+const RN=['Normal','Mágico','Raro','Único'],RC=['#c8c8c8','#8f8fff','#ffff77','#cd7a3e'];/* as quatro do PoE2: cinzento, azul, amarelo e castanho (um pouco mais claro do que lá, para se ler no fundo escuro) */
 const RNA=['Presságio','Sombra','Corvo','Tormento','Ruína','Véu','Garra','Eco','Vigília','Cólera','Osso','Brasa','Lamento','Víbora','Trovão','Pesar','Juramento','Fúria'],RNB=['do Lobo','da Peste','do Abismo','da Aurora','do Exilado','das Cinzas','da Viúva','do Carniceiro','do Inverno','da Serpente','do Rei Morto','da Forca','da Maré','do Eclipse'];
 /* ---------- únicos ---------- */
 const UQ=[

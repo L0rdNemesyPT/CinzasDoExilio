@@ -71,14 +71,20 @@ function affOK(a,b){if(a.nw){const k=slotKey(b);return!a.old&&(a.sl.has(k)||b.d&
  if(o==='ar'||o==='ev'||o==='es')return b.d?b.d===o:true;if(o==='wb')return b.k==='aljava';if(o==='wm'||o==='wl')return b.k!=='foco'&&!(a.k==='wAs'||a.k==='wCr');return true}
 const isFl=b=>b.sl==='fvida'||b.sl==='fmana'||b.sl==='elixir';
 const roll1=(v,k)=>FL1.has(k)||v[1]<3&&v[1]%1?Math.round(rnd(v[0],v[1])*10)/10:ri(v[0],v[1]);
+/* Escalão do item (2 a 5, como no PoE2): só conta para os atributos com que a peça cai, não para os que se juntam na Bancada.
+   Num Raro saem os que pedem um nível de item abaixo do limite; num Mágico saem os piores de cada atributo. Fica sempre pelo menos um. */
+const ETN=[0,0,20,34,52,65],ETR=[0,0,11,23,35,48],ETM=[0,0,.5,.68,.8,.8];
+const etCorta=(a,L,et)=>{if(!et||L.length<2)return L;const Q=et>0?L.filter(i=>afIL(a)[i]>=ETR[et]):L.slice(Math.min(L.length-1,Math.floor(L.length*ETM[-et])));return Q.length?Q:L.slice(-1)};
+/* a Raridade que o herói e a zona têm dá mais hipóteses de um escalão alto */
+const etSai=(il,rar)=>{let t=0,p=.13*(1+Math.min(3,(rar||0)/150));for(let k=2;k<6&&il>=ETN[k]&&Math.random()<p;k++){t=k;p=Math.min(.62,.36*(1+(rar||0)/600))}return t};
 /* escalões que podem sair e o peso de cada um. Na Bancada só saem os 4 melhores que o nível do item permite;
    no que cai do chão há cerca de 10% de hipótese de sair um dos 3 logo abaixo (no PoE2 podem sair todos). */
-function afPes(a,il,ch){const L=[];a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=il)L.push(i)});const t=L.slice(ch?-7:-4),n=t.length;return t.map((x,i)=>[x,[.35,.5,.75,5,4,3,1.8][i+7-n]])}
-function addAff(it,t,F,ch){const b=BASE[it.b],p=it.m.filter(m=>AF[m[0]].t==='p').length,s=it.m.length-p,mx=it.r===1?1:b.jk?2:3,has=new Set(it.m.map(m=>grp(AF[m[0]])));
+function afPes(a,il,ch,et){let L=[];a.v.forEach((v,i)=>{if(v&&afIL(a)[i]<=il)L.push(i)});L=etCorta(a,L,et);const t=L.slice(ch?-7:-4),n=t.length;return t.map((x,i)=>[x,[.35,.5,.75,5,4,3,1.8][i+7-n]])}
+function addAff(it,t,F,ch,et){const b=BASE[it.b],p=it.m.filter(m=>AF[m[0]].t==='p').length,s=it.m.length-p,mx=it.r===1?1:b.jk?2:3,has=new Set(it.m.map(m=>grp(AF[m[0]])));
  const pool=AF.filter(a=>(F?F(a):!a.des&&!a.bs)&&(!t||a.t===t)&&(a.t==='p'?p<mx:s<mx)&&!has.has(grp(a))&&affOK(a,b)&&afTop(a,it.il)>=0);if(!pool.length)return false;
- const a=wpick(pool,x=>x.w),ti=wpick(afPes(a,it.il,ch),x=>x[1])[0];it.m.push([a.i,ti,...rollAf(a,ti)]);return true}
+ const a=wpick(pool,x=>x.w),ti=wpick(afPes(a,it.il,ch,et),x=>x[1])[0];it.m.push([a.i,ti,...rollAf(a,ti)]);return true}
 let UIDN=1;const newId=()=>Date.now().toString(36)+(UIDN++).toString(36)+ri(0,1295).toString(36);
-function mkItem(bid,il,r=0){const it={id:newId(),b:bid,il,r,m:[]};if(isFl(BASE[bid]))it.r=r=Math.min(r,1);if(r===1){addAff(it,null,null,1);if(Math.random()<.55)addAff(it,null,null,1)}else if(r===2){const n=wpick([3,4,5,6],x=>[0,0,0,3,5,3,1][x]);for(let i=0;i<n;i++)addAff(it,null,null,1)}
+function mkItem(bid,il,r=0,et=0){const it={id:newId(),b:bid,il,r,m:[]};if(isFl(BASE[bid]))it.r=r=Math.min(r,1);if(et&&r>0)it.et=et;else et=0;if(r===1){addAff(it,null,null,1,-et);if(Math.random()<.55)addAff(it,null,null,1,-et)}else if(r===2){/* Raros caem com 4, 5 ou 6 atributos, na proporção 8:3:1; as Joias levam no máximo 4 */const n=BASE[bid].jk?wpick([3,4],x=>x===3?3:5):wpick([4,5,6],x=>[8,3,1][x-4]);for(let i=0;i<n;i++)addAff(it,null,null,1,et)}
  if(!isFl(BASE[bid])&&Math.random()<.08)it.so=1;return it}
 function mkUniq(u,il){const so=u.so?{so:u.so}:{};const it={...so,v2:1,id:newId(),b:u.b,il:Math.max(il,u.il),r:3,u:u.id,m:u.m.map(m=>[m[0],0,FL1.has(m[0])||m[2]%1?Math.round(rnd(m[1],m[2])*10)/10:ri(m[1],m[2])]),v3:1};return u.nt||u.rk?uEsp(u,it):it}
 const SW={arma:15,mao:8,elmo:10,peito:10,luvas:10,botas:10,cinto:8,amuleto:6,anel:11,fvida:3,fmana:3,elixir:6,joia:5};
@@ -88,7 +94,7 @@ function rollBase(il,c,sl){sl=sl||wpick(Object.keys(SW),k=>k==='joia'&&il<12?0:S
 function rollItem(il,o={}){let r=o.r;if(r==null){const q=1+(o.rar||0)/100,u=Math.random();r=u<.0045*q?3:u<.0045*q+.075*q?2:u<.0045*q+.075*q+.33*Math.min(q,2)?1:0}
  if(r===3){const L=UQ.filter(u=>u.il<=il+2&&uWild(u));if(L.length){const Q=o.sl?L.filter(u=>BASE[u.b].sl===o.sl):L;if(Q.length)return mkUniq(uPick(Q),il)}r=2}
  /* como no PoE2: os Mágicos caem 1 nível acima da zona e os Raros 2 */
- il+=r;return mkItem(rollBase(il,o.c,o.sl).id,il,r)}
+ il+=r;return mkItem(rollBase(il,o.c,o.sl).id,il,r,r>0?etSai(il,o.rar):0)}
 const itName=it=>it.u?UQM[it.u].n:it.r===2?(()=>{const h=[...it.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0;return RNA[h%RNA.length]+' '+RNB[(h>>>5)%RNB.length]})():it.r===1&&it.m.length?(()=>{const p=it.m.find(m=>AF[m[0]].t==='p'),s=it.m.find(m=>AF[m[0]].t==='s');return BASE[it.b].n+(s?' '+AF[s[0]].n:'')+(p?' · '+AF[p[0]].n:'')})():BASE[it.b].n;
 const modK=(it,m)=>it.u?m[0]:AF[m[0]].k;
 const nf=v=>{v=Math.round(v*10)/10;return Math.abs(v)>=1000?Math.round(v).toLocaleString('pt-PT'):String(v).replace('.',',')};

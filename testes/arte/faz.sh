@@ -6,7 +6,7 @@
 cd "$(dirname "$0")"; mkdir -p cru simb
 gcc -O3 -march=native -ffast-math -fopenmp -w forja2.c -o forja2 -lm; gcc -O3 -march=native -ffast-math -fopenmp -w pecas.c -o forja -lm
 R="${1:-.}"
-[ "$R" = . ] && ./forja 448 mheroi mbau mportal mgemas marvore mroda mtrofeu mvila mtemplo mbancada mexer muniq mvolta mouro livro f0 f1 f2 f3 f4 f5 pedra
+[ "$R" = . ] && ./forja 448 mheroi mbau mportal mgemas marvore mroda mtrofeu mvila mtemplo mbancada mexer muniq mvolta mouro livro f0 f1 f2 f4 pedra
 R="$R" python3 - <<'P'
 import importlib,oficina,os,re
 r=re.compile(os.environ['R'])
