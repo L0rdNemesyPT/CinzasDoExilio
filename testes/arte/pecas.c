@@ -182,7 +182,7 @@ static void cores(const char*c){
  if(T("caos"))CORG(LUZ,.52,.16,1,2.2);if(T("alma"))CORG(LUZ,.42,1,.42,2.0);if(T("liqvida")){CORG(LIQ,.82,.02,.03,.9);CORG(LUZ,1,.25,.2,1.6);}if(T("liqmana")){CORG(LIQ,.03,.17,.92,.95);CORG(LUZ,.3,.6,1,1.6);CORG(GEMA2,.1,.4,.98,.9);}if(T("liqouro")){CORG(LIQ,.85,.42,.03,.8);CORG(LUZ,1,.8,.3,1.6);}if(T("liqroxo")){CORG(LIQ,.34,.05,.80,.8);CORG(LUZ,.75,.4,1,1.6);}if(T("esm2"))CORG(GEMA2,.08,.8,.35,.8);if(T("azulpano"))MT[PANO].c=v(.022,.045,.17);if(T("escura"))MT[PEDRA].c=v(.055,.052,.060);}
 int main(int c,char**w){int S=atoi(w[1]);KEY=nor(v(-.52f,.74f,.62f));RIM=nor(v(.86f,.18f,-.30f));for(int k=2;k<c;k++){const Peca*P=0;for(unsigned i=0;i<sizeof PC/sizeof*PC;i++)if(!strcmp(PC[i].n,w[k]))P=PC+i;if(!P){fprintf(stderr,"? %s\n",w[k]);continue;}
  mats();cores(P->cor);cena=P->c;vidro=P->c==frasco?fr_vidro:P->c==ampulheta?amp_v:0;A1=P->a1;A2=P->a2;Ya=P->ya;Pi=P->pi;Ro=P->ro;Zo=P->zo;V off=P->of;GLc=P->glc;GLf=P->glf;Of=off;Ts=1;unsigned char*o=malloc(S*S*4),*le=malloc(S*S);
- int a1=P->a1;
+ int a1=P->a1;GBF=calloc(S*S*8,4);
  #pragma omp parallel for schedule(dynamic,2)
  for(int j=0;j<S;j++)for(int i=0;i<S;i++)A1=a1,px(S,i,j,o+(j*S+i)*4,le+j*S+i);
- char n[99];sprintf(n,"cru/%s.rgba",w[k]);FILE*f=fopen(n,"wb");fwrite(o,4,S*S,f);fclose(f);sprintf(n,"cru/%s.luz",w[k]);f=fopen(n,"wb");fwrite(le,1,S*S,f);fclose(f);free(o);free(le);}return 0;}
+ char n[99];sprintf(n,"cru/%s.rgba",w[k]);FILE*f=fopen(n,"wb");fwrite(o,4,S*S,f);fclose(f);sprintf(n,"cru/%s.luz",w[k]);f=fopen(n,"wb");fwrite(le,1,S*S,f);fclose(f);sprintf(n,"cru/%s.gb",w[k]);f=fopen(n,"wb");fwrite(GBF,32,S*S,f);fclose(f);free(GBF);GBF=0;sprintf(n,"cru/%s.mat",w[k]);f=fopen(n,"wb");for(int i=0;i<NMAT;i++)fwrite(&MT[i].c,4,3,f);fclose(f);free(o);free(le);}return 0;}

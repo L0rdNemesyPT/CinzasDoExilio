@@ -1,5 +1,6 @@
-import sys,numpy as np,cv2;from acaba import acaba
-S=int(sys.argv[1]);N=int(sys.argv[2]);L=sys.argv[4:];C=int(sys.argv[3]);R=(len(L)+C-1)//C;o=np.zeros((R*N,C*N,3),np.float32)+np.array([26,21,22])
+# folha de contacto: folha.py COLUNAS nomes... -> folha.png
+import sys,numpy as np;from PIL import Image;from pixel import peca,png
+C=int(sys.argv[1]);L=sys.argv[2:];N=126;o=np.full(((len(L)+C-1)//C*N,C*N,3),(26,21,22),np.uint8)
 for i,n in enumerate(L):
-    p=acaba(n,S,N);y,x=i//C*N,i%C*N;b=o[y:y+N,x:x+N];o[y:y+N,x:x+N]=b*(1-p[...,3:]/255)+p[...,:3]
-cv2.imwrite('folha.png',o.clip(0,255).astype(np.uint8))
+    p=png(peca(n),2);y,x=i//C*N+7,i%C*N+7;b=o[y:y+112,x:x+112];a=p[...,3:]/255.;b[:]=(b*(1-a)+p[...,:3]*a).astype(np.uint8)
+Image.fromarray(o).save('folha.png')

@@ -97,11 +97,13 @@ static V cor(V p,V d,V n,int m,float*al){Mat q=MT[m];*al=1;V P=mul(p,Ts);float e
  if(GLf>0){V g2=sub(Of,p);float dd=dot(g2,g2);o=add(o,mul(had(add(c,v(.05,.05,.05)),GLc),GLf*ma(0,.35f+.65f*dot(n,nor(g2)))/(.12f+dd*5)*ao));}
  return o;}
 static float aces(float x){x*=1.0f;return cl((x*(2.51f*x+.03f))/(x*(2.43f*x+.59f)+.14f),0,1);}
-static float SX=0,SY=0;
+static float SX=0,SY=0;static float*GBF=0;static V albP;
+#pragma omp threadprivate(albP)
+
 static int px(int S,int i,int j,unsigned char*o,unsigned char*le){Em=0;VEm=0;float x=(2*(i+.5f)/S-1)*1.12f/Zo,y=(1-2*(j+.5f)/S)*1.12f/Zo;x+=SX;y+=SY;V ow=v(SX+(x-SX)*.62f,SY+(y-SY)*.62f,5),tw=v(x,y,0),dw=nor(sub(tw,ow));V O=aObj(ow),d=aObj(dw);float t0=2.6f;O=add(O,mul(d,t0));
  float tg=vidro?mar(O,d,5,1,150):-1,t=mar(O,d,5,0,170);V c=v(0,0,0);float a=0;
  if(tg>=0&&(t<0||tg<t)){V p=add(O,mul(d,tg)),n=nrm(p,.0015f,1);V nw=aMun(n),dq=aMun(d);float fr=.04f+.96f*powf(1-cl(-dot(nw,dq),0,1),4);V r=sub(dq,mul(nw,2*dot(dq,nw)));V rf=mul(env(r,.06f),fr*1.25f+.035f);V d2=nor(add(d,mul(n,-.10f)));float t2=mar(p,d2,4,0,150);V c2=v(0,0,0);float a2=0;if(t2>=0){V q=add(p,mul(d2,t2));V m=nrm(q,.0015f,0);mp(q);int mm=M;c2=cor(q,d2,m,mm,&a2);if(mm==LIQ)Em=.22f;}
   float ba=cl(.16f+fr*.7f,0,1);V tin=v(.09,.12,.13);c=add(add(mul(c2,a2*(1-fr*.6f)),mul(tin,(1-a2)*ba*.6f)),rf);a=ma(a2,cl(ba+(rf.x+rf.y+rf.z)*.5f,0,1));}
- else if(t>=0){V p=add(O,mul(d,t)),n=nrm(p,.0014f,0);mp(p);{int mm=M;c=cor(p,d,n,mm,&a);if(mm==LUZ||VEm)Em=1;else if(mm==GEMA||mm==GEMA2)Em=.16f*MT[mm].em;}}
+ else if(t>=0){V p=add(O,mul(d,t)),n=nrm(p,.0014f,0);mp(p);{int mm=M;if(GBF){float*g=GBF+(j*S+i)*8;V nw=aMun(n);V nl=aMun(nrm(p,.012f,0));g[0]=nl.x;g[1]=nl.y;g[2]=nl.z;g[3]=t;g[4]=mm+1;float oc=oclu(p,n);float nk=ma(0,dot(nw,KEY));g[5]=nk>0?somb(add(p,mul(n,.012f)),aObj(KEY)):0;g[6]=oc;g[7]=fb(mul(p,4.f),4);}c=cor(p,d,n,mm,&a);if(mm==LUZ||VEm)Em=1;else if(mm==GEMA||mm==GEMA2)Em=.16f*MT[mm].em;}}
  {float q=mx(.62f,1.12f,cl(((y-SY)-(x-SX)*.45f)*.42f*Zo+.5f,0,1));c=mul(c,q);float l=dot(c,v(.3,.59,.11));c=mv3(v(l,l,l),c,1.12f);c=v(ma(c.x,0),ma(c.y,0),ma(c.z,0));}
  float R=aces(c.x),G=aces(c.y),B=aces(c.z);o[0]=255*powf(R,.4545f)+.5f;o[1]=255*powf(G,.4545f)+.5f;o[2]=255*powf(B,.4545f)+.5f;o[3]=255*a+.5f;*le=255*Em;return 0;}

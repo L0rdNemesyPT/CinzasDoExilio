@@ -1,6 +1,6 @@
 'use strict';
 /* ===== ARTE DOS ÍCONES =====
-   Cada peça é uma ilustração com fundo transparente, feita por testes/arte e guardada em dois pacotes:
+   Cada peça é um desenho em pixel art com fundo transparente, feito por testes/arte e guardado em dois pacotes:
    icones/arte-base.bin (itens, orbes, runas, gemas, materiais, menus e molduras) e icones/arte-unicos.bin (Únicos, chegam logo a seguir).
    js/artek.js diz o nome e o tamanho de cada uma. Só se abre a que aparece no ecrã, para gastar pouca memória.
    Para juntar um item novo: acrescenta-se uma linha em testes/arte (pecas.py, materiais.py ou unicos.py) com a chave do item e corre-se testes/arte/faz.sh.
@@ -10,9 +10,12 @@ const ARP=['arte-base','arte-unicos'],ARB=[null,null],ARM=new Map(),ARU=new Map(
 (typeof ARTK==='undefined'?[]:ARTK).forEach((s,p)=>{const q=s.split(' ');let o=0;for(let i=0;i<q.length;i+=2){const n=+q[i+1];ARM.set(q[i],[p,o,n]);o+=n}ARB['n'+p]=o});
 /* desenhos dos menus que servem mais do que um símbolo */
 const ARTN={g_tHero:'mheroi',g_tBau:'mbau',g_tDun:'mportal',g_tGem:'mgemas',g_tPas:'marvore',g_tTrof:'mtrofeu',g_tCasa:'mvila',g_tVolta:'mvolta',g_tExer:'mexer',g_tLivro:'livro','g_volcano#e08aff':'mtemplo','g_skull#ff9a4a':'muniq'};
-const arPac=async p=>{const r=await fetch(`icones/${ARP[p]}.bin`);if(!r.ok)throw new Error(ARP[p]);const b=await r.blob();if(b.size!==ARB['n'+p])throw new Error('tamanho');ARB[p]=b};
-/* o primeiro pacote é esperado no arranque; o dos Únicos vem por trás e, até chegar, mostra-se a peça de base */
-const arLoad=()=>ARM.size?arPac(0).then(()=>{arPele();arPac(1).then(()=>{if(typeof mode!=='undefined'&&mode==='home'&&sheet&&['heroi','baul','cole','mk','loja'].includes(sheet))refr()}).catch(()=>{})}).catch(()=>{}):Promise.resolve();
+const arPac=async p=>{const r=await fetch(`icones/${ARP[p]}.bin?v=${ARB['n'+p]}`);if(!r.ok)throw new Error(ARP[p]);const b=await r.blob();if(b.size!==ARB['n'+p])throw new Error('tamanho');ARB[p]=b};
+/* o primeiro pacote é esperado no arranque; o dos Únicos vem por trás e, até chegar, mostra-se a peça de base.
+   Se a rede falhar, volta a tentar por trás e troca os ícones quando chegarem */
+const arVe=()=>{if(typeof mode!=='undefined'&&mode==='home'&&!popK&&['heroi','baul','cole','mk','loja'].includes(sheet))refr()};
+async function arTenta(p,ok,ms=2500){for(let i=0;i<6;i++){await new Promise(f=>setTimeout(f,ms*(i+1)));try{await arPac(p);return ok()}catch(e){}}}
+const arLoad=()=>{if(!ARM.size)return Promise.resolve();const un=()=>arPac(1).then(arVe).catch(()=>{arTenta(1,arVe)}),ok=()=>{arPele();un()};return arPac(0).then(ok).catch(()=>{arTenta(0,()=>{ok();arVe()})})};
 /* endereço da ilustração de uma peça, ou null */
 function arUrl(n){n=ARTN[n]||n;let u=ARU.get(n);if(u!==undefined)return u;const k=ARM.get(n);if(k){const b=ARB[k[0]];if(!b)return null;u=URL.createObjectURL(b.slice(k[1],k[1]+k[2],'image/webp'))}else u=null;ARU.set(n,u);return u}
 /* chave dos ícones antigos: i<base><único>, o<orbe>, m<material><cor> */

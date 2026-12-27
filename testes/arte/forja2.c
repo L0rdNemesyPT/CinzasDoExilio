@@ -20,6 +20,7 @@ int main(int c,char**w){int S=atoi(w[1]);KEY=nor(v(-.52f,.74f,.62f));RIM=nor(v(.
 #pragma omp parallel for schedule(dynamic,2)
  for(int j=0;j<s;j++)for(int i=0;i<s;i++)A1=a1,px(s,i,j,m+(j*s+i)*4,l+j*s+i);
  int x0=s,x1=0,y0=s,y1=0;for(int j=0;j<s;j++)for(int i=0;i<s;i++)if(m[(j*s+i)*4+3]>60){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j;}if(x1>=x0){float u=1.12f/Zo*2/s;float w=(x1-x0+1.6f)*u,h=(y1-y0+1.6f)*u,mm=w>h?w:h;SX=((x0+x1+1)*.5f-s*.5f)*u;SY=-((y0+y1+1)*.5f-s*.5f)*u;Zo=2.24f*.925f/mm;}else Zo=z0;}else Zo=-Zo;
+GBF=calloc(S*S*8,4);
  #pragma omp parallel for schedule(dynamic,2)
  for(int j=0;j<S;j++)for(int i=0;i<S;i++)A1=a1,px(S,i,j,o+(j*S+i)*4,le+j*S+i);
- char nn[120];sprintf(nn,"cru/%s.rgba",F[0]);FILE*f=fopen(nn,"wb");fwrite(o,4,S*S,f);fclose(f);sprintf(nn,"cru/%s.luz",F[0]);f=fopen(nn,"wb");fwrite(le,1,S*S,f);fclose(f);free(o);free(le);}return 0;}
+ char nn[120];sprintf(nn,"cru/%s.rgba",F[0]);FILE*f=fopen(nn,"wb");fwrite(o,4,S*S,f);fclose(f);sprintf(nn,"cru/%s.luz",F[0]);f=fopen(nn,"wb");fwrite(le,1,S*S,f);fclose(f);sprintf(nn,"cru/%s.gb",F[0]);f=fopen(nn,"wb");fwrite(GBF,32,S*S,f);fclose(f);free(GBF);GBF=0;f=0;sprintf(nn,"cru/%s.mat",F[0]);f=fopen(nn,"wb");for(int i=0;i<NMAT;i++)fwrite(&MT[i].c,4,3,f);fclose(f);free(o);free(le);}return 0;}
