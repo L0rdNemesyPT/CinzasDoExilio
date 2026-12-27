@@ -17,7 +17,9 @@ const setc=(c,k)=>{CR=c[0]*k;CG=c[1]*k;CB=c[2]*k};
 const fr=v=>v-Math.floor(v);
 /* rugosidade: aço e ouro brilham, vidro e gelo mais ainda, pano quase nada */
 const rug=(f,r)=>{f.ro=r;return f},rugCor=c=>{const a=Math.max(...c),b=Math.min(...c);return c[2]>195&&c[1]>165&&c[2]-c[0]>24?.14:a-b<34&&a>112&&a<222?.3:c[0]>165&&c[1]>112&&c[2]<96&&c[1]<c[0]?.26:.74};
-function flat(h,n=.08){const c=hex(h);return rug((x,y,z)=>setc(c,1-n/2+n*hash(Math.floor(x*30)+Math.floor(z*30)*57,Math.floor(y*30))),rugCor(c))}
+function flat(h,n=.08){const c=hex(h);return ssCor(rug((x,y,z)=>setc(c,1-n/2+n*hash(Math.floor(x*30)+Math.floor(z*30)*57,Math.floor(y*30))),rugCor(c)),c)}
+/* o que deixa passar luz: gelo e cristal (11), pele e cera (12) */
+const ssCor=(f,c)=>{const[r,g,b]=c;if(f.ro===.14)f.ss=11;else if(f.ro===.74&&r>150&&r-g>22&&r-g<86&&g-b>12&&g-b<70&&b>62)f.ss=12;return f};
 function glow(h){const c=hex(h);const f=()=>setc(c,1);f.glow=true;f.ro=1;return f}
 function brick(h,bw=.2,bh=.105,mort=.66){const c=hex(h);return(x,y,z,nx,ny,nz)=>{let u,v;
   if(Math.abs(nz)>.7){u=x;v=y+7}else if(Math.abs(nx)>.94){u=y;v=z}else if(Math.abs(ny)>.94){u=x;v=z}else{u=Math.atan2(y,x)*Math.hypot(x,y);v=z}
@@ -30,7 +32,7 @@ function tiles(h){const c=hex(h);return(x,y,z,nx,ny,nz)=>{const u=(Math.abs(nx)>
   const f=fr(z/.075);setc(c,(f<.36?.7:1)*(.9+.2*hash(Math.floor(uu),r)))}}
 function thatch(h){const c=hex(h);return(x,y,z,nx,ny)=>{const u=Math.abs(nx)>Math.abs(ny)?y:x;setc(c,.74+.36*hash(Math.floor(u*34),Math.floor(z*8)))}}
 function rocky(h){const c=hex(h);return rug((x,y,z)=>setc(c,.78+.4*hash(Math.floor(x*11)+90*Math.floor(z*11),Math.floor(y*11))),.62)}
-function leaf(h,h2){const c=hex(h),d=hex(h2||h);return(x,y,z)=>{const n=hash(Math.floor(x*24)+77*Math.floor(z*24),Math.floor(y*24));n>.72?setc(d,1.15):setc(c,.72+.45*n)}}
+function leaf(h,h2){const c=hex(h),d=hex(h2||h),f=(x,y,z)=>{const n=hash(Math.floor(x*24)+77*Math.floor(z*24),Math.floor(y*24));n>.72?setc(d,1.15):setc(c,.72+.45*n)};f.ss=13;return f}
 
 /* ---------- construtor de modelos ---------- */
 class Grp{
@@ -102,7 +104,7 @@ function render(g,o={}){
     if(q&&oz-V[2]*T<-.02)q=null;
     if(!q){if(sh){let s=false;for(const p of GS[(py>>3)*GW+(px>>3)]||none){const e=p.sh;if(sx<e[0]-1||sx>e[1]+1||sy<e[2]-1||sy>e[3]+1)continue;if(hit(p,gx,gy,.002,L[0],L[1],L[2])<1e8){s=true;break}}
         if(s){D[i]=18;D[i+1]=16;D[i+2]=30;D[i+3]=88}}continue}
-    q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;if(nm){const k=py*W+px,m=q.m;let a=m[0]*nx+m[1]*ny+m[2]*nz,b=m[3]*nx+m[4]*ny+m[5]*nz,c=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(a,b,c)||1;nm.w[k*3]=a/l;nm.w[k*3+1]=b/l;nm.w[k*3+2]=c/l;nm.h[k]=r*.3+gg*.59+bb*.11;nm.q[k]=q;const ro=q.mat.ro==null?.72:q.mat.ro;nm.i.data[k*4+2]=(q.mat.glow?15:clamp(Math.round(ro*15),1,14))*16+clamp(Math.round((oz-V[2]*T)/.15),0,15);nm.i.data[k*4+3]=255}
+    q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;if(nm){const k=py*W+px,m=q.m;let a=m[0]*nx+m[1]*ny+m[2]*nz,b=m[3]*nx+m[4]*ny+m[5]*nz,c=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(a,b,c)||1;nm.w[k*3]=a/l;nm.w[k*3+1]=b/l;nm.w[k*3+2]=c/l;nm.h[k]=r*.3+gg*.59+bb*.11;nm.q[k]=q;const ro=q.mat.ro==null?.72:q.mat.ro;nm.i.data[k*4+2]=(q.mat.glow?15:q.mat.ss||Math.max(1,Math.min(14,roQ(ro))))*16+clamp(Math.round((oz-V[2]*T)/.15),0,15);nm.i.data[k*4+3]=255}
     if(!q.mat.glow){const m=q.m;let wx=m[0]*nx+m[1]*ny+m[2]*nz,wy=m[3]*nx+m[4]*ny+m[5]*nz,wz=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
       let nd=wx*L[0]+wy*L[1]+wz*L[2];
       if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);const gu=Math.floor(u+ax)>>3,gv=Math.floor(v+ay)>>3;for(const p of gu<0||gv<0||gu>=GW||gv>=GH?sh?none:P:GS[gv*GW+gu]||none){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
