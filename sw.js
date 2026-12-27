@@ -1,7 +1,7 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "b8963a19d5cc4afd9cce757171911b59aca0a734b700b0c96d521b703ad7c5d8",
+ "index.html": "bd6a94ee538fe384edef4e22d6384f7f287408776d9f1712da5d6bca5935cb4b",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
@@ -47,7 +47,8 @@
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/mecanica.js": "fb03b742aa1b08baef4b72dc9184c3a64d024e95487fdce0dff7552c966d1d63",
  "js/menus.js": "99157ed9221812b6a25ab951fd41e3664ea4a353c163610fe489bc9f303d764d",
- "js/mercado.js": "8568f58653e26242702d113dfb86c127af7c8c515fe63c8982159cd30a04710a",
+ "js/mercado.js": "9f3ae7b708d0fc3ca344c44f66b7207ad5c7b8e7b5f60388ff5a43126072656a",
+ "js/mercui.js": "f56697d40e9f25efe7a3e5369e9c966d41e6a8fee1972a237a8a53bf35d4f942",
  "js/mestres.js": "ee5a338995bd3284728dffd707e3be0955937c878041cffe1ceb4fc20fa49e3c",
  "js/mestresui.js": "f62a2a1eb72a9c83c9ffd2b9883fe0c99d3bd3515bf8ea82e5bf57530b4370ed",
  "js/models.js": "1cd10a9cc01da1cb335eada108ecd649944faf35d584a3d0924cd94bb5692109",
@@ -77,7 +78,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "ca3d293b6e77840ce958c6bbb3df75a3459d0c4feeb692da78a2dc36a402d1cf",
+ "js/versao.js": "c6e6652fcfb9abc9030498792663c619220d6b3d81d87fd1692fd0f4d879b408",
  "js/vila.js": "afaded2a7ea2e7ee14a4a3ebb4664cc41b99f968584b386adc2530eaaddcc2cb",
  "icones/habil.webp": "4b1842253b2814ae220516281df3ccf8fbfcd29f69e059a7702c3d65404d9c64",
  "icones/icone-192.png": "5195c834837af21d5b88971c79c57d571097fba9d0b24dff19d45df50bdacc3b",

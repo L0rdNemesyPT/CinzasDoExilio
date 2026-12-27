@@ -17,18 +17,47 @@ const mkOf=(i,m=1)=>{const v=mkVal(i)*m;return{i,p:mkPreco(v*(Math.random()<.07?
 /* uma peça à venda: algumas são o melhor de vários achados */
 function mkNova(sl){const H=Hc(),L=Math.max(1,Math.min(82,H.lv+ri(-3,2)));if(!sl&&Math.random()<.13){const U=UQ.filter(u=>uWild(u)&&u.il<=L+2&&BASE[u.b].l<=H.lv+2&&u.il>L-34);if(U.length)return mkOf(mkUniq(uPick(U),L))}
  let b=null,bv=0;for(let k=pick([1,2,3,4,6,9]);k>0;k--){const it=rollItem(L,{c:Math.random()<.55?H.c:pick(Object.keys(CLS)),r:Math.random()<.1?1:2,sl});if(it.u)continue;const v=mkVal(it);if(!b||v>bv){b=it;bv=v}}return b?mkOf(b):mkNova(sl)}
-const mkIni=()=>{if(!A.mk||typeof A.mk!=='object')A.mk={};const m=A.mk;for(const k of['L','V','g'])if(!Array.isArray(m[k]))m[k]=[];const H=Hc();if(H&&(!m.L.length||Math.abs((m.lv||0)-H.lv)>12)){m.L=Array.from({length:MKN},()=>mkNova());m.lv=H.lv}return m};
+const mkIni=()=>{if(!A.mk||typeof A.mk!=='object')A.mk={};const m=A.mk;for(const k of['L','V','g','Q'])if(!Array.isArray(m[k]))m[k]=[];const H=Hc();if(H&&(!m.L.length||Math.abs((m.lv||0)-H.lv)>12)){m.L=Array.from({length:MKN},()=>mkNova());m.lv=H.lv}return m};
 /* hipótese de vender numa ronda, conforme o preço pedido */
 const mkHip=(v,p)=>{const r=mkE(p)/v;return v<.12?.02:(r<=.7?.5:r<=1?.25:r<=1.25?.13:r<=1.6?.05:r<=2?.01:0)*(v<.4?.45:1)};
 const mkLog=(m,t)=>{m.g.unshift(t);m.g.length=Math.min(10,m.g.length)};
 /* uma ronda: a cada dungeon acabada, e a cada 30 minutos fora do jogo (até 12) */
 function mkRonda(){const m=mkIni(),S=[];for(const o of[...m.V])if(Math.random()<mkHip(mkVal(o.i),o.p)){m.V.splice(m.V.indexOf(o),1);A.orb[o.p[0]]=(A.orb[o.p[0]]||0)+o.p[1];const t=`${pick(MKQ)} comprou-te ${itName(o.i)} por ${mkTx(o.p)}`;mkLog(m,t);S.push(t);cnt('mkv')}
- for(let i=0;i<4;i++){const k=m.L.findIndex(o=>!o.e);if(m.L.length>=MKN&&k>=0)m.L.splice(k+ri(0,Math.min(7,m.L.length-1-k)),1);m.L.push(mkNova())}m.lv=Hc().lv;
- if(m.q&&--m.q.n<=0){let b=null,bv=-1;for(let i=0;i<90;i++){const o=mkNova(m.q.s),ks=new Set(o.i.m.flatMap(x=>modL(o.i,x).flatMap(([k])=>FKEY[k]||[]))),h=m.q.k.filter(k=>ks.has(k)).length,H=Hc(),v=h*100+(fits(H,o.i)?30+clamp(cmpItem(H,o.i).p,-1,2)*12:0);if(v>bv){bv=v;b=o}}b={...b,p:mkPreco(mkVal(b.i)*rnd(1.25,1.6)),e:1};m.L=m.L.filter(o=>!o.e);m.L.unshift(b);S.push(`${b.s} arranjou a tua encomenda: ${itName(b.i)}`);m.q=null}
+ /* a oferta roda: saem 4 e entram 4. As que o jogador guardou ficam */
+ for(let i=0;i<4;i++){const F=m.L.filter(o=>!o.e&&!o.g).slice(0,8);if(m.L.length>=MKN&&F.length)m.L.splice(m.L.indexOf(pick(F)),1);m.L.push(mkNova())}m.lv=Hc().lv;
+ /* baixar o preço sozinho: 15% a cada 4 rondas sem vender, até metade do que vale */
+ for(const o of m.V)if(o.ab){o.c=(o.c||0)+1;if(o.c%4===0){const e=Math.max(mkE(o.p)*.85,mkVal(o.i)*.5);if(e<mkE(o.p)){const n=mkPreco(e);if(mkE(n)<mkE(o.p))o.p=n}}}
+ for(const q of m.Q)if(!q.R&&--q.n<=0){q.R=mkPropostas(q);q.v=1;S.push(q.R.length?`Chegaram ${q.R.length===1?'1 proposta':q.R.length+' propostas'} para a tua encomenda: ${mkTit(q)}`:`Ninguém arranjou a tua encomenda por esse preço: ${mkTit(q)}`)}
  return S}
+/* ---------- encomendas ----------
+   A.mk.Q: até 3. {id,s:lugar,f:tipo,k:[[etiqueta,exigência 0-2]],u:Único,mx:[orbe,n] ou null,n:rondas que faltam,t:rondas no total,R:propostas,v:por ver} */
+const MKQN=3,MKQK=4,mkFam=s=>s==='arma'?WFN:s==='mao'?{escudo:'Escudo',aljava:'Aljava',foco:'Foco'}:['elmo','peito','luvas','botas'].includes(s)?{ar:'Armadura',ev:'Evasão',es:'Escudo de Energia'}:null,mkFdb=b=>b.w?b.f:b.sl==='mao'?b.k:b.d;
+const mkTit=q=>q.u&&UQM[q.u]?UQM[q.u].n:(q.f&&(q.s==='arma'||q.s==='mao')?mkFam(q.s)[q.f]:SLN[q.s])+(q.k.length?' com '+q.k.map(k=>FCAT[k[0]][0]).join(', '):'');
+/* bases que servem: as duas melhores que o herói já pode usar */
+function mkBases(q,H){let L=Object.values(BASE).filter(b=>b.sl===q.s&&b.l<=H.lv&&b.id!=='jo_tempo');if(q.f)L=L.filter(b=>mkFdb(b)===q.f);else if(q.s==='arma'||q.s==='mao'||mkFam(q.s)){const Q=L.filter(b=>fatCls(b,H.c));if(Q.length)L=Q}if(!L.length)L=Object.values(BASE).filter(b=>b.sl===q.s&&(!q.f||mkFdb(b)===q.f)).sort((a,b)=>a.l-b.l).slice(0,1);if(['anel','amuleto','joia'].includes(q.s))return L;const mx=Math.max(...L.map(b=>b.l));return L.filter(b=>b.l>=mx-12)}
+const mkIl=H=>Math.max(1,Math.min(82,H.lv+1));
+/* afixos que dão uma etiqueta nesta peça, e o escalão mínimo de cada exigência */
+const mkAfs=(b,il,c)=>AF.filter(a=>!a.old&&!a.des&&!a.bs&&affOK(a,b)&&afTop(a,il)>=0&&(a.ks||[a.k]).some(k=>(FKEY[k]||[]).includes(c)));
+/* etiquetas que cabem mesmo nesta encomenda, com o que já foi pedido */
+const mqCats=(q,H)=>{const il=mkIl(H),B=mkBases(q,H).filter(b=>q.k.every(k=>mkAfs(b,il,k[0]).length));return Object.keys(FCAT).filter(c=>B.some(b=>mkAfs(b,il,c).length)&&(q.k.some(k=>k[0]===c)||(()=>{const n={...q,k:[...q.k,[c,0]]};for(let i=0;i<5;i++)if(mkPedida(n,0))return true;return false})()))};
+const mkMn=(a,il,l)=>{const t=afTop(a,il),i=a.v.findIndex(v=>v);return l===2?Math.max(i,t-1):l===1?Math.max(i,Math.ceil(t*.6)):i};
+/* o que a peça cumpre do pedido */
+const mkBate=(it,q)=>q.k.map(([c,l])=>{let r=0;for(const m of it.m){const a=AF[m[0]];if(!modL(it,m).some(([k])=>(FKEY[k]||[]).includes(c)))continue;r=Math.max(r,m[1]>=mkMn(a,it.il,l)?2:1)}return r});
+function mkPedida(q,ex){const H=Hc(),il=mkIl(H);if(q.u)return mkUniq(UQM[q.u],il);const Bs=mkBases(q,H).filter(b=>q.k.every(k=>mkAfs(b,il,k[0]).length));if(!Bs.length)return null;const it=mkItem(pick(Bs).id,il,0),b=BASE[it.b];it.r=2;it.m=[];const mx=b.jk?2:3;
+ for(const[c,l]of q.k){if(mkBate(it,{k:[[c,l]]})[0]===2)continue;const has=new Set(it.m.map(m=>grp(AF[m[0]]))),n=t=>it.m.filter(m=>AF[m[0]].t===t).length,L=mkAfs(b,il,c).filter(a=>!has.has(grp(a))&&n(a.t)<mx);if(!L.length)return null;const a=wpick(L,x=>(x.w||10)*((x.ks||[1]).length>1?.5:1)),t=afTop(a,il),i=mkMn(a,il,l);let ti=ri(i,t);while(!a.v[ti])ti=ri(i,t);it.m.push([a.i,ti,...rollAf(a,ti)])}
+ for(let i=0;i<ex;i++)addAff(it,null,null,1);return it.m.length?it:null}
+/* quem encomenda paga mais do que quem espera que apareça */
+const mkMais=q=>q.u?rnd(1.35,1.7):rnd(1.2,1.45)+.08*q.k.length+q.k.reduce((a,k)=>a+[0,.12,.3][k[1]],0);
+function mkAmostra(q,n){const L=[];for(let i=0;i<n;i++){const it=mkPedida(q,i%5);if(!it||q.k.length&&!q.u&&mkBate(it,q).some(r=>r<2))continue;const p=mkPreco(mkVal(it)*mkMais(q));L.push({i:it,p,s:pick(MKQ),e:mkE(p)})}return L.sort((a,b)=>a.e-b.e)}
+/* três propostas: a mais barata, a melhor para o herói e a mais completa */
+function mkPropostas(q){const H=Hc(),L=mkAmostra(q,q.u?10:26),mx=q.mx?mkE(q.mx):Infinity,V=L.filter(o=>o.e<=mx+1e-9),R=[],put=(o,t)=>{if(o&&!R.some(r=>r.i===o.i))R.push({i:o.i,p:o.p,s:o.s,t})};delete q.pm;if(!V.length){if(L.length)q.pm=L[0].p;return R}
+ if(q.u){put(V[0],'Mais barata');put(V[V.length>>1],'A meio');put(V.slice().sort((a,b)=>mkVal(b.i)-mkVal(a.i))[0],'Melhores valores');return R}
+ const g=o=>fits(H,o.i)&&!BASE[o.i.b].jk?cmpItem(H,o.i).p:mkVal(o.i)*1e-3;put(V.slice().sort((a,b)=>g(b)-g(a))[0],'Melhor para ti');put(V[0],'Mais barata');put(V.filter(o=>!R.some(r=>r.i===o.i)).sort((a,b)=>mkVal(b.i)-mkVal(a.i))[0],'Mais completa');return R}
+const mkDem=q=>{if(q.u){const w=UQM[q.u].w||10;return w>=10?3:w>5?4:w>2?6:9}return clamp(2+(q.k.length>2?1:0)+q.k.filter(k=>k[1]===2).length+(q.k.filter(k=>k[1]===1).length>1?1:0),2,6)};
 function mkFora(){const m=mkIni(),n=clamp(Math.floor((Date.now()-(m.t||Date.now()))/18e5),0,12);m.t=n||!m.t?Date.now():m.t;const S=[];for(let i=0;i<n;i++)S.push(...mkRonda());return S}
 /* guardar só o que é válido */
-function fixMk(r){const m=r.mk;if(!m||typeof m!=='object'){r.mk=null;return}const ok=o=>o&&o.i&&BASE[o.i.b]&&(!o.i.u||UQM[o.i.u])&&Array.isArray(o.i.m)&&Array.isArray(o.p)&&MV[o.p[0]]&&o.p[1]>0;for(const k of['L','V'])m[k]=(Array.isArray(m[k])?m[k]:[]).filter(ok);m.g=(Array.isArray(m.g)?m.g:[]).filter(t=>typeof t==='string').slice(0,10);if(m.q&&(!SLN[m.q.s]||!Array.isArray(m.q.k)||!(m.q.n>0)))m.q=null}
+function fixMk(r){const m=r.mk;if(!m||typeof m!=='object'){r.mk=null;return}const ok=o=>o&&o.i&&BASE[o.i.b]&&(!o.i.u||UQM[o.i.u])&&Array.isArray(o.i.m)&&Array.isArray(o.p)&&MV[o.p[0]]&&o.p[1]>0;for(const k of['L','V'])m[k]=(Array.isArray(m[k])?m[k]:[]).filter(ok);m.g=(Array.isArray(m.g)?m.g:[]).filter(t=>typeof t==='string').slice(0,10);/* a encomenda antiga (só uma, com 2 atributos) passa para a lista nova */if(m.q&&SLN[m.q.s]&&Array.isArray(m.q.k)&&m.q.n>0&&!Array.isArray(m.Q))m.Q=[{id:'q0',s:m.q.s,f:'',k:m.q.k.map(k=>[k,0]),mx:null,n:m.q.n,t:3}];delete m.q;
+ m.Q=(Array.isArray(m.Q)?m.Q:[]).filter(q=>q&&typeof q==='object'&&q.id&&(q.u?UQM[q.u]:MKSL.includes(q.s))).slice(0,MKQN).map(q=>{q.k=(Array.isArray(q.k)?q.k:[]).filter(k=>Array.isArray(k)&&FCAT[k[0]]).map(k=>[k[0],clamp(k[1]|0,0,2)]).slice(0,MKQK);if(q.u)q.s=BASE[UQM[q.u].b].sl;const F=mkFam(q.s);if(!F||!F[q.f])q.f='';if(!Array.isArray(q.mx)||!MV[q.mx[0]]||!(q.mx[1]>0))q.mx=null;if(!(q.n>=0))q.n=1;if(!(q.t>0))q.t=3;if(q.R)q.R=(Array.isArray(q.R)?q.R:[]).filter(ok);return q})}
 const mkTroca=(a,b)=>{const r=MV[a]*.85/MV[b];return r>=1?[1,Math.floor(r+1e-9)]:[Math.ceil(1/r-1e-9),1]};
 CHL.push(['mk10','Banca Aberta','Vende 10 peças no Mercado',()=>A.st.mkv||0,10,{o:['exal',5]}],['mk60','Magnata do Exílio','Vende 60 peças no Mercado',()=>A.st.mkv||0,60,{o:['divino',4]}]);
 /* ---------- menus ---------- */
@@ -47,7 +76,7 @@ function sheetMk(){const m=mkIni(),H=Hc();if(mode==='home'){const S=mkFora();if(
   b+=`<p style="margin-top:0">Troca uns Orbes por outros. O cambista fica com uma parte.</p><h3>Dou</h3>${G('mkA',mkA)}<h3>Quero</h3>${G('mkB',mkB)}<div class="msg fr" style="text-align:center;font-size:calc(18px*var(--z))">${mkA===mkB?'Escolhe dois Orbes diferentes.':`<b>${x}× ${ORB[mkA].s}</b> por <b>${y}× ${ORB[mkB].s}</b>`}</div><div class="acts">${q(1)}${q(5)}${q(20)}</div>`}
  open('mk','Mercado',b,{back:'loja',x:`<div class="pill mkh">${mkPr(['exal',A.orb.exal||0])}${mkPr(['divino',A.orb.divino||0])}</div>`})}
 /* etiquetas que podem mesmo sair numa peça desse tipo */
-const mkCats=s=>{const S=new Set(),B=Object.values(BASE).filter(b=>b.sl===s);for(const a of AF)if(!a.old&&!a.des&&!a.bs&&B.some(b=>affOK(a,b)))for(const k of a.ks||[a.k])for(const c of FKEY[k]||[])S.add(c);return Object.keys(FCAT).filter(k=>S.has(k))};
+const mkCats=(s,f)=>{const S=new Set(),B=Object.values(BASE).filter(b=>b.sl===s&&b.id!=='jo_tempo'&&(!f||mkFdb(b)===f));for(const a of AF)if(!a.old&&!a.des&&!a.bs&&B.some(b=>affOK(a,b)))for(const k of a.ks||[a.k])for(const c of FKEY[k]||[])S.add(c);return Object.keys(FCAT).filter(k=>S.has(k))};
 const mkCor=o=>{const h=mkHip(mkVal(o.i),o.p);return h>=.45?['Vende-se depressa','#7ae06a']:h>=.1?['Preço justo','#b8e07a']:h>=.05?['Vai demorar','#ffe08a']:h>0?['Quase ninguém paga isto','#ffa04a']:['Ninguém paga isto','#ff6a5a']};
 function popMk(n){const o=mkIni().L[n];if(!o)return sheetMk();const H=Hc(),p=mkSobe(o.i),tx=mkTaxa(o),q=cmpItem(H,o.i),pc=v=>(v>=0?'+':'')+nf(v*100)+'%',no=!mkTem(o.p)?'Não tens Orbes que cheguem':A.gold<tx?'Não tens ouro para a taxa':A.stash.length>=STMAX?'Baú cheio':0;pop('mkI',itemHTML(o.i)+(q.fl?'':parHTML(H,o.i)||`<div class="cmp"><div>Teu dano<b class="${sbd(q.d)}">${pc(q.d)}</b></div><div>Resistência a golpes<b class="${sbd(q.e)}">${pc(q.e)}</b></div></div>`)+`<div class="mkf"><span>${esc(o.s)} pede</span><b class="mkp">${mkPr(o.p)}</b><small>Taxa do Mercado: ${big(tx)} de ouro</small></div><button class="btn gold big wide" data-a="mkB1" data-i="${o.i.id}"${no?' disabled':''}>${no||'Comprar'}</button>${pares(H,o.i)?parEq(H)(equipSlots(BASE[o.i.b])):q.s&&H.eq[q.s]?'<h3>Tens equipado</h3>'+itemHTML(H.eq[q.s]):''}`)}
 /* pôr à venda: escolher a peça e depois o preço */
