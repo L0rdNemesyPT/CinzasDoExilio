@@ -214,7 +214,7 @@ function newHero(n,c){const C=CLS[c],H={id:newId(),n,c,lv:1,xp:0,eq:{},tree:[],b
  H.eq.arma=mkItem(C.w+'0',1,0);H.eq.fvida=mkItem('fv0',1);H.eq.fmana=mkItem('fm0',1);H.eq.peito=mkItem('pe'+CLR[c].d+'0',1,0);
  C.sk.forEach((s,i)=>{H.sk[s]=1;H.bar[i]={id:s,su:[]}});if(c==='bruxa'){H.au.guardioes=1;H.aur.push('guardioes')}return H}
 const newAcc=()=>({v:1,pg:0,pgm:0,ts:0,gold:50,orb:{trans:3,aum:2},rune:{},unc:{h:{},a:{},s:0,q:0,l:{},j:{1:0,2:0,3:0}},ess:{},om:{},omOn:{},emo:{},frag:{},trib:0,rit:null,fj:{},at:[],av:[],ao:{},obj:{},tbs:[],fo:{f:{}},me:{a:'',q:{cac:0,esp:0,sab:0},o:{cac:[0,0,0,0],esp:[0,0,0,0],sab:[0,0,0,0]}},mt:{},mb:{},pk:{},ch:{},st:{},stash:[],maps:[],key:0,ex:newEx(),art:{},exo:null,heroes:[],uq:{},uqF:1,ruV:1,cur:0,theme:'bosque',shop:null,best:0,
- wd:null,tab:[],cfg:{vm:2,vs:2,sp:1,expl:1,hp:50,mp:25,rep:0,num:1,sg:1},filt:{r0:'vende',r1:'desf',r2:'guarda',r3:'guarda',up:1,min:0,at:newFat()}});
+ wd:null,tab:[],cfg:{vm:2,vs:2,sp:1,expl:1,hp:50,mp:25,rep:0,num:1,sg:1,ru:2},filt:{r0:'vende',r1:'desf',r2:'guarda',r3:'guarda',up:1,min:0,at:newFat()}});
 function gainXp(H,x){let up=0;H.xp+=x;while(H.lv<MAXL&&H.xp>=XPN(H.lv)){H.xp-=XPN(H.lv);H.lv++;up++}if(H.lv>=MAXL)H.xp=0;return up}
 const gemLv=l=>{let n=1;while(n<20&&GREQ[n+1]<=l)n++;return n};
 function mkMap(t){const b=pick(Object.keys(BIO).filter(x=>x!=='vazio'||t>=12)),r=Math.random()<.35?0:Math.random()<.65?1:2,n=[0,ri(1,2),ri(3,5)][r],ks=[...WMOD].sort(()=>Math.random()-.5).slice(0,n);const ms=Object.keys(MOB).filter(k=>!MOB[k].ex).sort(()=>Math.random()-.5).slice(0,4),m={id:newId(),t:clamp(t,1,15),b,r,m:ks.map(k=>[k.k,ri(k.v[0],k.v[1])]),ms,boss:pick(Object.keys(BOSS).filter(x=>!BOSS[x].pin))};return m}
