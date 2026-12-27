@@ -7,7 +7,7 @@
 const GREQ=[0,1,3,6,10,14,18,22,26,31,36,41,46,52,58,64,66,72,78,84,90];
 /* os ataques vão de 85% a 255% do dano da arma, e o custo sobe mais do que o dano */
 const atqN=b=>.85*Math.pow(3,(Math.min(b,20)-1)/19),custoN=(k,gl)=>Math.pow(k.tp==='s'?6:5,(gl-1)/19);
-const INFX={bolafogo:'Com essa Infusão solta também um anel de 12 chamas.',faisca:'Com essa Infusão saem mais 4 faíscas.',arco:'Com essa Infusão salta mais 4 vezes.',cometa:'A Infusão de Fogo deixa o chão a arder e a de Gelo solta estilhaços.',meteoros:'Cada Infusão junta 2 pedras.'};
+const INFX={bolafogo:'Com essa Infusão solta também um anel de 12 chamas.',faisca:'Com essa Infusão saem mais 4 faíscas.',arco:'Com essa Infusão salta mais 4 vezes.',cometa:'A Infusão de Fogo deixa o chão a arder e a de Gelo solta estilhaços.',meteoros:'Cada Infusão junta 2 pedras.',chamas:'Com essa Infusão os projéteis ganham também dano de Raio.'};
 Object.assign(SK,{
  /* guerreiro */
  estampida:{n:'Estampida',tp:'m',k:'dash',c:1.5,t:.8,mana:11,cd:4,rng:7,r:1.6,after:1.1,ic:['quake','#d89a5a'],lv:10,d:'Corres contra o grupo e, um segundo depois, o chão rebenta onde paraste.',gs:['r',10]},
@@ -17,6 +17,7 @@ Object.assign(SK,{
  gasarr:{n:'Flecha de Gás',tp:'b',k:'proj',c:.75,t:1,mana:9,rng:7,n0:1,conv:[0,0,0,.6],cloud:2.2,gas:1,pois:60,ic:['arrowX','#b8e04a'],lv:7,d:'Enche o sítio de gás venenoso.'},
  barragem:{n:'Barragem',tp:'b',k:'proj',c:.5,t:1.3,mana:12,cd:1.5,rng:7.5,n0:6,spr:.14,ic:['multi','#ffd88a'],lv:16,d:'Seis flechas quase em linha, todas para o mesmo lado.',gs:['f',16]},
  tornado:{n:'Flecha Tornado',tp:'b',k:'orb',vis:'tw',c:.6,t:1,mana:14,cd:4,rng:7,r:1.7,dur:5,ic:['twist','#b0ffd8'],lv:20,d:'A flecha abre um tornado que anda atrás dos inimigos.',cg:['f','k',1]},
+ pararaio:{n:'Flecha Para-Raios',tp:'b',k:'comet',vara:1,c:.7,t:.85,mana:6,rng:7,r:1.8,conv:[0,0,.9,0],ic:['arrowL','#c8b8ff'],lv:2,d:'Cai do céu com uma descarga e fica cravada no chão até 20 segundos. Os raios em cadeia de outras habilidades saltam para ela e ela descarrega outra vez em quem estiver perto, com 65% do dano, até 8 vezes. Podes ter 10 cravadas.'},
  /* feiticeira */
  incinerar:{n:'Incinerar',tp:'s',k:'canal',cf:'cone',c:.36,el:1,t:.3,mana:2,rng:3.8,arc:.45,mx:4,ign:12,ic:['fire','#ff9a3a'],lv:9,d:'Um jato de fogo que não para e fica cada vez mais forte.',xp:1},
  bolaraio:{n:'Esfera de Raios',tp:'s',k:'orb',vis:'br',c:.42,el:3,t:1,mana:15,cd:3,rng:6,r:2.2,dur:4.5,ic:['orb','#fff27a'],lv:12,d:'Uma esfera lenta que avança e dá choque a tudo o que passa perto.',cg:['p','k',1]},
@@ -49,6 +50,9 @@ Object.assign(SK,{
  carneviva:{n:'Carne Viva',tp:'s',k:'curse',cu:'carne',t:.6,mana:14,cd:8,rng:7,r:2.6,dur:9,buff:1,ic:['curse','#ff5a5a'],lv:14,d:'A armadura dos amaldiçoados deixa de contar e sofrem mais 25% de dano Físico.'},
  desespero:{n:'Maldição do Desespero',tp:'s',k:'curse',cu:'desesp',t:.6,mana:14,cd:8,rng:7,r:2.6,dur:9,buff:1,ic:['curse','#c84aff'],lv:18,d:'Menos 35% de Resistência a Caos nos amaldiçoados, e o dano de Caos aumenta 15%.'}});
 Object.assign(SK.sino,{cmb:4,cd:1,dur:6,c:1.05,d:'Precisa de 4 de Combo. Deixa um sino no chão que toca quando acertas em alguém ali perto. Parte-se ao fim de 10 toques. +20% de dano a inimigos em choque.'});
+SK.chamas.d+=' Os teus projéteis que a atravessam ganham dano de Fogo.';
+/* chão que fica durante 4 segundos: 2 gelado, 3 em choque */
+for(const[e,l]of[[2,'cometa flechagelo passogelo cascata avalancha armgelo'],[3,'lancaraio lamraio minas milecos']])for(const k of l.split(' ')){SK[k].so=e;SK[k].d+=e===2?' Deixa chão gelado, que abranda quem lá passa.':' Deixa chão em choque: quem lá passa sofre mais dano.'}
 Object.assign(SK.toxica,{gas:1});Object.assign(SK.nevoa,{gas:1});SK.maldicao.cu='ruina';
 QKT.canal={spd:.6};QKT.flick={spd:.6};QKX.canal={more:12};QKX.flick={more:12};
 for(const k of['area','conc'])SU[k].tk+=' canal';SU.eco.nt='canal flick';
@@ -58,7 +62,7 @@ for(const k of['totm','armd','ln9'])SU[k].nt+=' canal flick';
 const WHEAVY=['maca','martelo'],WCORTE=['maca','martelo','machadao','espada'];
 {const q=(ids,at,w)=>{for(const i of ids.split(' ')){SK[i].at=at;if(w)SK[i].wq=w}};
  q('pesado terramoto salto magma trovao totguerra sismo martelod estampida fendavulc','s',WHEAVY);q('rodopio lacerar','s',WCORTE);q('investida grito brado estandarte','s');
- q('tiro salva flecharaio flechagelo flechaex chuva toxica mortal espelhada saraiva vinhas gasarr barragem tornado','d',['arco']);q('marcaq gritofalcao','d');
+ q('tiro salva flecharaio flechagelo flechaex chuva toxica mortal espelhada saraiva vinhas gasarr barragem tornado pararaio','d',['arco']);q('marcaq gritofalcao','d');
  q('bolafogo faisca novagelo arco cometa chamas orbe maldicao lancaC feixeg combustao meteoros incinerar bolaraio condutor lancaosso cadaver contagio oferenda prisao almas sacrificio drena hexa fraqueza correntes carneviva desespero','i');
  q('rajada granada estilhacos voltagem cerco minas fogodrag torreta gasgran perfura','sd',['besta']);
  q('palma onda sino vento punho passogelo setegolpes dedo cascata milecos relampasso','di',['bordao']);
@@ -79,7 +83,7 @@ const armaServe=(S,k)=>k.wq?k.wq.includes(S.wf):k.tp==='s'||(k.tp==='b'?S.wg==='
 /* o que falta para usar: '' se não falta nada */
 function faltaSk(S,k,l){if(k.sh&&!S.sh)return'Precisa de escudo';if(!armaServe(S,k))return k.wq?'Precisa de '+k.wq.map(w=>WNM[w]).join(', ').replace(/, ([^,]*)$/,' ou $1'):'Arma errada';const p=atPede(k,l),v={s:S.str,d:S.dex,i:S.int};for(const a in p)if(v[a]<p[a])return`Faltam ${p[a]-v[a]} de ${ATN[a]}`;return''}
 const TAGK={slam:['Impacto','Área'],spin:['Área'],leap:['Impacto','Área','Movimento'],dash:['Movimento'],proj:['Projétil'],rain:['Projétil','Área'],nova:['Nova','Área'],arcl:['Salto'],comet:['Área'],zone:['Área','Duração'],orb:['Área','Duração'],trap:['Armadilha','Área'],totem:['Totem','Duração'],feixe:['Área'],erup:['Área'],corpse:['Área'],cry:['Grito','Duração'],curse:['Maldição','Área','Duração'],marca:['Marca','Duração'],pack:['Companheiros','Duração'],decoy:['Duração'],estand:['Estandarte','Duração'],canal:['Canalizada','Área'],flick:['Movimento'],arc:['Golpe']};
-function skTags(k){const L=[k.tp==='s'?'Feitiço':'Ataque'];if(k.tp==='m')L.push('Corpo a corpo');L.push(...TAGK[k.k]||[]);if(k.in&&k.in.k==='proj'||k.vis==='gr'&&k.tp==='b')L.push(k.vis==='gr'?'Granada':'Projétil');if(k.ex||k.cloud)L.push('Área');const e=k.c&&(k.el!=null?k.el:k.conv?k.conv.findIndex(v=>v)+1:0);if(k.c)L.push(['Físico','Fogo','Gelo','Raio','Caos'][e]);if(k.cmb)L.push('Combo');if(k.gl)L.push('Glória');if(k.gas)L.push('Gás');if(k.fm)L.push('Transformação');if(k.gs||k.cb&&k.cb[2]||k.hex)L.push('Remate');return[...new Set(L)]}
+function skTags(k){const L=[k.tp==='s'?'Feitiço':'Ataque'];if(k.tp==='m')L.push('Corpo a corpo');L.push(...TAGK[k.k]||[]);if(k.in&&k.in.k==='proj'||k.vis==='gr'&&k.tp==='b')L.push(k.vis==='gr'?'Granada':'Projétil');if(k.vara)L.push('Projétil','Duração');if(k.ex||k.cloud)L.push('Área');const e=k.c&&(k.el!=null?k.el:k.conv?k.conv.findIndex(v=>v)+1:0);if(k.c)L.push(['Físico','Fogo','Gelo','Raio','Caos'][e]);if(k.cmb)L.push('Combo');if(k.gl)L.push('Glória');if(k.gas)L.push('Gás');if(k.raios||k.k==='arcl')L.push('Cadeia');if(k.fm)L.push('Transformação');if(k.gs||k.cb&&k.cb[2]||k.hex)L.push('Remate');return[...new Set(L)]}
 /* ---------- auras novas ---------- */
 Object.assign(AU,{
  artica:{n:'Armadura Ártica',sp:30,ic:['shard','#9ae4ff'],lv:8,d:'Quem te bate leva com gelo e fica lento.',s:l=>({resC:6+l*.4})},

@@ -42,6 +42,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/procedural.js` | Plantas, raízes, fendas e cenas geradas a partir do mapa (só desenho) |
 | `js/habfx.js` | O gesto de cada habilidade, por cima dos efeitos de base (só desenho) |
 | `js/habfxc.js` | Combinações, cargas, Infusões e estados à vista (só desenho) |
+| `js/cadeia.js` | Combinações: projéteis na Muralha de Chamas, Flecha Para-Raios, chão gelado e em choque |
+| `js/cadeiad.js` | O desenho dessas combinações |
 | `js/ruido.js` | Ruído procedural: chão, paredes, névoa, líquidos e o escuro à volta do mapa |
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
 | `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |

@@ -17,6 +17,7 @@ function detonaGas(x,y){if(G.dgn)return;const L=G.zn.filter(z=>z.gas&&z.k==='nuv
 function castInf(c,tx,ty,tg,mul){const U=!G.trg&&c.inU||[];c.inU=null;if(!U.length||!INFX[c.id])return cast0(c,tx,ty,tg,mul);const h=G.h,n0=G.pr.length,a=Math.atan2(ty-h.y,tx-h.x);
  if(c.id==='arco')return cast0({...c,ch:c.ch+4},tx,ty,tg,mul);cast0(c,tx,ty,tg,mul);
  if(c.id==='bolafogo')for(const p of G.pr.slice(n0,n0+2))p.anel=mul;
+ else if(c.id==='chamas'){const z=G.zn[G.zn.length-1];if(z&&z.k==='fogo')z.inf=1}
  else if(c.id==='faisca')for(let i=0;i<4;i++)shoot(c,h.x,h.y,a+rnd(-.7,.7),{mul:mul*.8});
  else if(c.id==='meteoros')for(let i=0;i<U.length*2;i++){const q=Math.random()*6.28,r=Math.sqrt(Math.random())*c.area;G.zn.push({k:'chuva',x:tx+Math.cos(q)*r,y:ty+Math.sin(q)*r,r:c.r,t:0,dur:.95+i*.09,burst:mul,c})}
  else if(c.id==='cometa'){if(U.includes(1)){const T=c.d.reduce((p,q)=>p+q),f={...c,_e:1,d:[0,T,0,0,0],cbv:0,k:{...c.k,cb:null}};G.zn.push({k:'eco',t:0,dur:.76,fn:()=>G.zn.push({k:'fogo',x:tx,y:ty,r:c.r*.95,t:0,dur:3,tk:.6,nx:.1,mul:mul*.11,c:f})})}
