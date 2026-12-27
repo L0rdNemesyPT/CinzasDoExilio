@@ -68,7 +68,7 @@ function nmBrilho(){const{g,x,bl,fb}=nmG,w=Math.ceil(VW/3),h=Math.ceil(VH/3),w2=
  g.useProgram(x.p);g.uniform1i(x.C,0);g.uniform1i(x.N,1);g.uniform1i(x.X,2);g.uniform2f(x.S,VW,VH);para(0);pinta();g.useProgram(bl.p);g.uniform1i(bl.C,3);g.activeTexture(g.TEXTURE3);borra(0,1,1,0);borra(1,0,0,1);borra(0,2,1,0);borra(2,3,0,1);borra(3,2,1,0);borra(2,3,0,1);
  g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,fb[0].t);g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,fb[3].t)}
 /* começo da imagem: decide se esta sai com relevo e limpa a folha das normais */
-function nmComeca(m,dt){NMA=false;nmLs.length=0;if(!nmQuer()||!nmIni())return;/* menos de 27 imagens por segundo durante 4 segundos: volta à luz antiga */if(dt>0&&dt<.3){nmV+=(dt-nmV)*.05;if(nmV>.037)nmT+=dt;else nmT=Math.max(0,nmT-dt*.5);if(nmT>4){nmT=0;nmV=.016;/* primeiro larga o brilho e a luz que atravessa; só depois a luz toda */if(!nmP&&(GR.bl||GR.ss)){nmP=true;nmPoe('1')}else{nmM=true;nmPoe('0');return}}}if(!m.ter.n)return;
+function nmComeca(m,dt){NMA=false;nmLs.length=0;if(!nmQuer()||!nmIni())return;/* menos de 27 imagens por segundo durante 4 segundos: volta à luz antiga */if(dt>0&&dt<.3){nmV+=(dt-nmV)*.05;if(nmV>(GR.pb?.05:.037))nmT+=dt;else nmT=Math.max(0,nmT-dt*.5);if(nmT>4){nmT=0;nmV=.016;/* primeiro larga o brilho e a luz que atravessa; só depois a luz toda */if(!nmP&&(GR.bl||GR.ss)){nmP=true;nmPoe('1')}else{nmM=true;nmPoe('0');return}}}if(!m.ter.n)return;
  if(nvC.width!==VW||nvC.height!==VH){nvC.width=VW;nvC.height=VH}else nvX.clearRect(0,0,VW,VH);nvX.imageSmoothingEnabled=false;nvX.drawImage(m.ter.n,m.ter.ox+OX,m.ter.oy+OY);NMA=true}
 const nmPos=(s,X,Y)=>{if(s.n)nvX.drawImage(s.n,X,Y)};
 /* as luzes da imagem ficam em lista; as mais fortes e perto ganham lugar */

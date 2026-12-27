@@ -36,7 +36,7 @@ let novoSW=()=>{};
 if(instPode){
  const novo=novoSW=w=>{if(!w||!navigator.serviceWorker.controller)return;swNovo=w;/* acabou de abrir e está no Esconderijo: atualiza já; senão espera por ele */
   if(performance.now()<15000&&(nvFim?nvVazio():boot.ok&&mode==='home'&&!sheet&&!popK&&!starting&&A.heroes.length))ACT.atual();else{if(mode==='home')toast('Há uma versão nova','Atualiza em Definições, no separador Jogo');instRe()}};
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swRec){swRec=false;location.reload()}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!swRec)return;swRec=false;/* se entretanto começou uma dungeon, recarrega só de volta ao Esconderijo */const f=()=>{if(mode==='home'&&!starting)location.reload();else setTimeout(f,700)};f()});
  navigator.serviceWorker.register('sw.js').then(r=>{swR=r;if(r.waiting)novo(r.waiting);/* pede logo a procura: com a página ocupada, o navegador podia deixá-la para muito depois */setTimeout(()=>r.update().catch(()=>{}),900);r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')novo(w)})});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
  /* pede ao navegador para não apagar o save quando faltar espaço */

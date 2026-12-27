@@ -45,7 +45,7 @@ Object.assign(BIO.coracao,{deco:['cristalF','espinhos','cristalS','ossos','monol
 /* ---------- chão, píxel a píxel ---------- */
 const NMB1=new Set(['forja','trono','vazio','coracao','templo']);/* onde o chão tem riscos que dão luz */
 terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'lajes':'terra');let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(m.t[y*N+x]){const X=isoX(x,y),Y=isoY(x,y);x0=Math.min(x0,X-24);x1=Math.max(x1,X+24);y0=Math.min(y0,Y);y1=Math.max(y1,Y+24)}
- const W=x1-x0,H=y1-y0,c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d'),im=cx.createImageData(W,H),D=im.data,G1=hex(b.g),G2=hex(b.g2),P=hex(b.p||b.g),S=hex(b.s),Wa=hex(b.wa),AC2=hex(C.ac||b.s),GL=hex(C.gl||'#e8c878'),MU=hex(C.mus||'#5a6a3a'),at=(x,y)=>x<0||y<0||x>=N||y>=N?0:m.t[y*N+x];let R=0,Gg=0,B=0;const aoC=aoOn()?aoChao(m):null,nmH=nmQuer()&&!m.th?new Float32Array(W*H).fill(-1):null,nmW=nmH&&new Uint8Array(W*H),ruC=ruN()?ruChao(m):null,RC3=[0,0,0],smC=GR.sm===1;
+ const W=x1-x0,H=y1-y0,c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d'),im=cx.createImageData(W,H),D=im.data,G1=hex(b.g),G2=hex(b.g2),P=hex(b.p||b.g),S=hex(b.s),Wa=hex(b.wa),AC2=hex(C.ac||b.s),GL=hex(C.gl||'#e8c878'),MU=hex(C.mus||'#5a6a3a'),at=(x,y)=>x<0||y<0||x>=N||y>=N?0:m.t[y*N+x];let R=0,Gg=0,B=0;const aoC=aoOn()&&!m.pre?aoChao(m):null,nmH=nmQuer()&&!m.th&&!m.pre?new Float32Array(W*H).fill(-1):null,nmW=nmH&&new Uint8Array(W*H),ruC=ruN()&&!m.pre?ruChao(m):null,RC3=[0,0,0],smC=GR.sm===1;
  const set=(q,k)=>{R=q[0]*k;Gg=q[1]*k;B=q[2]*k},mx=(q,a)=>{R+=(q[0]-R)*a;Gg+=(q[1]-Gg)*a;B+=(q[2]-B)*a},mul=k=>{R*=k;Gg*=k;B*=k};
  /* veio: linha fina onde o ruído passa pelo meio */
  const veio=(x,y,f,s)=>Math.abs(noise(x*f+s,y*f+s*2)-.5);
@@ -79,7 +79,8 @@ terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'
   estrela(X,Y,d,fi){if(d>2.7)return;const a=Math.atan2(Y,X),k=(a+6.2832)/(Math.PI/4),f=Math.abs(k-Math.round(k)),big=Math.round(k)%2===0,r=(big?2.3:1.45)*(1-f*1.72);if(d>2.55||d>2.36&&d<2.42)mx(AC2,.8);else if(d<Math.max(.4,r)){(k-Math.round(k)>0)?mx(GL,.72):mx(AC2,.78);if(d<.3)set(GL,1)}},
   escudo(X,Y,d,fi){if(d>2.3)return;if(d>2.12)mx(AC2,.85);else if(d>1.98)mx(GL,.7);else if(Math.abs(X)<.2||Math.abs(Y)<.2)mx(AC2,.75);else if((X>0)===(Y>0))mx(GL,.35)}};
  const pf=PI[pi]||PI.terra,mo=MO[C.mo],rs=mo?(m.rooms||[]).filter(r=>r.main!==0||1):[],near2=(tx,ty)=>{for(const r of rs)if(Math.abs(r.cx-tx)<4&&Math.abs(r.cy-ty)<4)return r;return null};
- for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){const t=m.t[ty*N+tx];if(!t)continue;const bx=isoX(tx,ty)-x0,by=isoY(tx,ty)-y0,lq=t===LQ,wl=t===WA,rm0=lq||wl?null:near2(tx,ty),n0=at(tx-1,ty),n1=at(tx+1,ty),n2=at(tx,ty-1),n3=at(tx,ty+1);
+ /* m.pre: os píxeis já vieram prontos do desenhador.js */
+ if(!m.pre)for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){const t=m.t[ty*N+tx];if(!t)continue;const bx=isoX(tx,ty)-x0,by=isoY(tx,ty)-y0,lq=t===LQ,wl=t===WA,rm0=lq||wl?null:near2(tx,ty),n0=at(tx-1,ty),n1=at(tx+1,ty),n2=at(tx,ty-1),n3=at(tx,ty+1);
   for(let py=0;py<24;py++){const hw=py<12?(py+1)*2:(24-py)*2;for(let px=24-hw;px<24+hw;px++){const X=bx-24+px,Y=by+py;if(X<0||Y<0||X>=W||Y>=H)continue;const a=(px-24+.5)/24,q=(py+.5)/12,u=clamp((a+q)/2,0,.999),v=clamp((q-a)/2,0,.999),x=tx+u,y=ty+v,fi=hash(X*3+1,Y*7);
    if(lq){let e=1;if(n0!==LQ)e=Math.min(e,u);if(n1!==LQ)e=Math.min(e,1-u);if(n2!==LQ)e=Math.min(e,v);if(n3!==LQ)e=Math.min(e,1-v);const n=noise(x*4,y*4),z=e+n*.18;if(z<.2){set(S,.9+.3*fi);if(z<.13)mul(1.25)}else if(b.lava){const w=noise(x*3+9,y*3),k=veio(x,y,1.5,3);set(w>.62?[255,220,110]:w>.4?Wa:Wa.map(q=>q*.6),.9+.15*fi);if(C.gl&&!/forja|trono/.test(m.b)&&w>.62)set(Wa,1.35);if(k<.03)mul(1.2);if(z<.27)mul(.7)}else{set(Wa,.78+.25*noise(x*3,y*3));if(z<.27)mx([226,240,240],.55);else if(z<.36)mul(1.25);else{const r=noise(x*2.5+y,y*8);if(r>.74)mul(1.35);if(noise(x*1.2,y*1.2)<.34)mul(.8)}}}
    else{pf(x,y,tx,ty,u,v,fi);if(rm0){const dx=x-rm0.cx-.5,dy=y-rm0.cy-.5;mo(dx,dy,Math.hypot(dx,dy),fi)}}
@@ -87,12 +88,12 @@ terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'
    if(ruC&&!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(n1===WA)e=Math.min(e,1-u);if(n3===WA)e=Math.min(e,1-v);RC3[0]=R;RC3[1]=Gg;RC3[2]=B;ruC(RC3,x,y,fi,e,wl,rm0?.75*clamp((3.5-Math.hypot(x-rm0.cx-.5,y-rm0.cy-.5))/.9,0,1):0);R=RC3[0];Gg=RC3[1];B=RC3[2]}
    if(wl){R*=.5;Gg*=.5;B*=.56}else if(!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(aoC){const q=aoC(x,y,tx,ty);R*=q;Gg*=q;B*=q+(1-q)*.12}else if(e<.4){const q=.56+e*1.1;R*=q;Gg*=q;B*=q}let e2=1;if(n0===LQ)e2=Math.min(e2,u);if(n1===LQ)e2=Math.min(e2,1-u);if(n2===LQ)e2=Math.min(e2,v);if(n3===LQ)e2=Math.min(e2,1-v);if(e2<.2){if(b.lava)mx(Wa,(.2-e2)*2.2);else mul(.72+e2*1.4)}}
    const i=(Y*W+X)*4;if(smC){D[i]=R;D[i+1]=Gg;D[i+2]=B;D[i+3]=255;continue}const d=.25+.5*BAY[(Y&3)*4+(X&3)];D[i]=Math.floor(R/9+d)*9;D[i+1]=Math.floor(Gg/9+d)*9;D[i+2]=Math.floor(B/9+d)*9;D[i+3]=255}}}
- if(smC)svChao(D,W,H);cx.putImageData(im,0,0);
+ if(m.pre)D.set(m.pre.c);else if(smC)svChao(D,W,H);cx.putImageData(im,0,0);
  const pgF=()=>pgChao(m,cx,x0,y0);if(!C.mi)pgF();
  /* miudezas: ficam pintadas no chão, não custam nada durante o jogo */
  if(C.mi){const Q=[],st=(m.rooms||[]).map(r=>[r.cx+.5,r.cy+.5]);for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){if(at(tx,ty)!==FL)continue;const pw=at(tx-1,ty)===WA||at(tx,ty-1)===WA,k=C.dn*(pw?1.9:1),org=b.fl==='org';for(let i=0;i<(org?2:1);i++){if(hash(tx*17+i*5,ty*23+3)>k)continue;const u=pw?.3+hash(tx,ty*7+i)*.35:.15+hash(tx,ty*7+i)*.7,v=pw?.3+hash(tx*7+i,ty)*.35:.15+hash(tx*7+i,ty)*.7,x=tx+u,y=ty+v;if(mo&&st.some(s=>Math.abs(s[0]-x)<2.3&&Math.abs(s[1]-y)<1.9))continue;Q.push([x+y,C.mi[Math.floor(hash(tx*3+i,ty*31)*C.mi.length)],Math.floor(hash(tx*9,ty*5+i)*3),x,y])}}
   Q.sort((a,b)=>a[0]-b[0]);for(const[,k,v,x,y]of Q){const s=spr(`mi|${k}|${v}`,g=>MIU[k](g,v));cx.drawImage(s.c,Math.round(isoX(x,y))-s.ax-x0,Math.round(isoY(x,y))-s.ay-y0)}pgF()}
- return{c,cx,ox:x0,oy:y0,n:nmH?nmChao(m,W,H,x0,y0,nmH,nmW):null}};
+ return{c,cx,ox:x0,oy:y0,n:m.pre?m.pre.n?ofFolha(W,H,m.pre.n):null:nmH?nmChao(m,W,H,x0,y0,nmH,nmW):null}};
 /* ---------- miudezas ---------- */
 const laM=(a,b)=>{const k='lf'+a+b;let m=FC.get(k);if(!m)FC.set(k,m=leaf(a,b));return m},rep=(n,f)=>{for(let i=0;i<n;i++)f(i)};
 const lam=(g,a,b,l,w,m)=>g.push().rz(a).ry(b).box(0,0,0,.012,w,l,m).pop();

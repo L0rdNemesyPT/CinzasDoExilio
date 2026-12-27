@@ -53,6 +53,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
 | `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |
 | `js/templo.js`, `js/temploui.js` | Templo Soterrado: tabuleiro, salas, Rainha, corrupção dupla; menus e modelos |
+| `js/oficina.js`, `js/desenhador.js` | Entrada rápida nas dungeons: filas de pedidos, Workers que desenham em paralelo e guardam no aparelho, e sons calculados à parte. Um ficheiro novo que desenhe figuras, paredes ou chão tem de entrar na lista `DZL` de `desenhador.js` |
 | `js/arte.js`, `js/artek.js`, `icones/arte-base.bin`, `icones/arte-unicos.bin` | Ilustrações de itens, orbes, runas, materiais, menus e molduras, raridades à vista e efeitos de equipar e recolher. O cabeçalho de `arte.js` explica como juntar uma peça nova |
 | `js/habil.js`, `icones/habil.webp` | Ícones das habilidades, auras, suportes e salas do Templo, já pintados |
 | `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas, Pedras-Guia, Sítios Únicos, missões de cada região e Esconderijos por descobrir |
