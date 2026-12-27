@@ -17,7 +17,7 @@ const mkOf=(i,m=1)=>{const v=mkVal(i)*m;return{i,p:mkPreco(v*(Math.random()<.07?
 /* uma peça à venda: algumas são o melhor de vários achados */
 function mkNova(sl){const H=Hc(),L=Math.max(1,Math.min(82,H.lv+ri(-3,2)));if(!sl&&Math.random()<.13){const U=UQ.filter(u=>uWild(u)&&u.il<=L+2&&BASE[u.b].l<=H.lv+2&&u.il>L-34);if(U.length)return mkOf(mkUniq(uPick(U),L))}
  let b=null,bv=0;for(let k=pick([1,2,3,4,6,9]);k>0;k--){const it=rollItem(L,{c:Math.random()<.55?H.c:pick(Object.keys(CLS)),r:Math.random()<.1?1:2,sl});if(it.u)continue;const v=mkVal(it);if(!b||v>bv){b=it;bv=v}}return b?mkOf(b):mkNova(sl)}
-const mkIni=()=>{if(!A.mk||typeof A.mk!=='object')A.mk={};const m=A.mk;for(const k of['L','V','g','Q'])if(!Array.isArray(m[k]))m[k]=[];const H=Hc();if(H&&(!m.L.length||Math.abs((m.lv||0)-H.lv)>12)){m.L=Array.from({length:MKN},()=>mkNova());m.lv=H.lv}return m};
+const mkIni=()=>{if(!A.mk||typeof A.mk!=='object')A.mk={};const m=A.mk;for(const k of['L','V','g','Q'])if(!Array.isArray(m[k]))m[k]=[];const H=Hc();if(H&&(!m.L.length||Math.abs((m.lv||0)-H.lv)>12)){const G1=m.L.filter(o=>o.g);m.L=[...G1,...Array.from({length:MKN-G1.length},()=>mkNova())];m.lv=H.lv}return m};
 /* hipótese de vender numa ronda, conforme o preço pedido */
 const mkHip=(v,p)=>{const r=mkE(p)/v;return v<.12?.02:(r<=.7?.5:r<=1?.25:r<=1.25?.13:r<=1.6?.05:r<=2?.01:0)*(v<.4?.45:1)};
 const mkLog=(m,t)=>{m.g.unshift(t);m.g.length=Math.min(10,m.g.length)};

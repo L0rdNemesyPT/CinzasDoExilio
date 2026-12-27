@@ -81,6 +81,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/heroui.js` | Menu do Herói: equipamento, atributos e a origem de cada valor |
 | `js/passui.js` | Árvore de passivas: procura, sugestões, plano, desfazer e resumo |
 | `js/mercui.js` | Mercado dos Exilados: comprar, vender e encomendas |
+| `js/paineis.js` | Menu por grupos, Desafios e Registo, coleção de Únicos e resumo do fim da dungeon |
 | `js/versao.js` | Número da versão, data e novidades (sobe a cada envio) |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
