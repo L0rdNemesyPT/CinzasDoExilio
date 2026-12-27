@@ -78,7 +78,7 @@ function drawGame(now,dt){const g=G,m=g.map,h=g.h,N=m.N;budT=performance.now()+6
  for(const u of g.gd)if(u.mhp&&!u.dead&&u.hp<u.mhp&&vis(u.x,u.y))hpBar(u.x,u.y,u.m==='petUrso'?1.3:u.m==='petGolem'?1.6:1.1,clamp(u.hp/u.mhp,0,1),12,'#5aa8ff');
  if(!g.over)hpBar(h.x,h.y,1.22,clamp(h.hp/g.S.life,0,1),18,'#5ecb3c');
  labels.slice(-9).forEach(l=>txt(l[0],l[1],l[2]+4,l[3],13,'rgba(10,6,8,.8)'));
- for(const t of g.tx.slice(-20)){if(t.dx==null){const n=TQ.n=(TQ.n||0)+1;t.dx=(n*5%11-5)*4.6;t.dy=(n*3%4)*5}const X=isoX(t.x,t.y)+OX+(typeof t.s==='number'?t.dx:0),Y=isoY(t.x,t.y,1)+OY-t.t*18-(typeof t.s==='number'?t.dy:9);typeof t.s==='number'?txt(shortN(t.s),X,Y,t.c,t.big?20:13):txt(t.s,X,Y-6,t.c,t.big?18:14)}}
+ for(const t of[...g.tx.filter(t=>!t.d).slice(-20),...g.tx.filter(t=>t.d)]){if(t.dx==null){const n=TQ.n=(TQ.n||0)+1;t.dx=(n*5%11-5)*4.6;t.dy=(n*3%4)*5}const X=isoX(t.x,t.y)+OX+(typeof t.s==='number'?t.dx:0),Y=isoY(t.x,t.y,1)+OY-(t.d?6:t.t*18)+(t.ln?t.ln*17*DPR/cam.z:0)-(typeof t.s==='number'?t.dy:9);typeof t.s==='number'?txt(shortN(t.s),X,Y,t.c,t.big?20:13):txt(t.s,X,Y-6,t.c,t.big?18:14)}}
 let HUDY=0;
 const TMC=id=>id.startsWith('s_')&&SHR[id.slice(2)]?SHR[id.slice(2)].c:id.startsWith('e_')?(UQM[id.slice(2)]?UQM[id.slice(2)].c[1]:EX[id.slice(2)]?EX[id.slice(2)][1]:'#fff'):id.startsWith('h_')?RMOD[id.slice(2)].c:id==='fr'?'#ff5a4a':'#ffb0a0';
 const tc=document.createElement('canvas'),tcx=tc.getContext('2d');

@@ -36,7 +36,7 @@ function evMonta(def,map,rs,at){const L=def.l,mc=def.mec||[],mp=map?1.3:1,put=k=
  for(const k in EVP)if(at['x_'+k]&&L>=EVP[k][0]&&Math.random()*100<at['x_'+k])put(k)}
 /* ---------- ao tocar ---------- */
 const evVivos=o=>G.mobs.some(e=>e.amb===o&&!e.dead);
-function guarda(o,n,ks,f){for(let i=0;i<n;i++){const a=i/n*6.28+Math.random()*.4,R=rnd(1.6,2.8),X=o.x+Math.cos(a)*R,Y=o.y+Math.sin(a)*R;if(!walk(X,Y))continue;const u=Math.random(),e=mkMob(pick(ks||G.def.m),X,Y,f&&f.rr>i?2:f&&f.mg?1:u<.05?2:u<.3?1:0,o.r,{aw:1,ab:f&&f.ab});e.amb=o;if(f){if(f.hp){e.mhp*=f.hp;e.hp*=f.hp}if(f.dm)e.dm*=f.dm;if(f.md)daMod(e,f.md)}fxp({k:'onda',x:X,y:Y,r:.7,c:o.cor||'#ff8a5a',d:.35})}}
+function guarda(o,n,ks,f){for(let i=0;i<n;i++){const a=i/n*6.28+Math.random()*.4,R=rnd(1.6,2.8),X=o.x+Math.cos(a)*R,Y=o.y+Math.sin(a)*R;if(!walk(X,Y))continue;const u=Math.random(),e=mkMob(pick(ks||G.def.m),X,Y,f&&f.rr>i?2:f&&f.mg?1:u<.05?2:u<.3?1:0,o.r,{aw:1,ab:f&&f.ab});e.amb=o;if(f){if(f.hp){e.mhp*=f.hp;e.hp*=f.hp}if(f.dm)e.dm*=f.dm;if(f.sp)e.sp*=f.sp;if(f.md)daMod(e,f.md);if(f.mm&&e.rar===2){const M=sorteiaMods(G.L,9,e.b,0).filter(q=>!e.mods.includes(q)&&!e.mods.some(z=>RMOD[z]&&RMOD[z].g&&RMOD[z].g===RMOD[q].g));if(M.length)daMod(e,M[0])}}fxp({k:'onda',x:X,y:Y,r:.7,c:o.cor||'#ff8a5a',d:.35})}}
 {const u0=useOb;useOb=function(o){if(o.st)return;const h=G.h,L=G.L;
  if((o.k==='santuario'||o.k==='circulo')&&evVivos(o)&&(o.esp=(o.esp||0)+1)<700){for(const e of G.mobs)if(e.amb===o)e.aw=1;return}
  if(EVK(o))G.evF=(G.evF||0)+1;
@@ -46,21 +46,21 @@ function guarda(o,n,ks,f){for(let i=0;i<n;i++){const a=i/n*6.28+Math.random()*.4
  if(o.k==='azmeri'){o.st=1;soltaEsp(o);return}
  if(o.k==='circulo'){o.st=1;say('trompa');ftx(o.x,o.y,'O círculo desperta',o.cor,1);o.ci=.01;o.cn=0;return}
  if(o.k==='vaal'){o.st=1;say('magia');ftx(o.x,o.y,'Farol aceso',o.cor,1);fxp({k:'onda',x:o.x,y:o.y,r:3,c:o.cor,d:.7});guarda(o,5+(L>50?2:0),null,{mg:1});o.va=1;return}
- if(o.k==='verisio'){o.st=1;const q=pick(RELQ);G.vs=(G.vs||0)+1;say('trompa');ftx(o.x,o.y,'Verísio: '+q[0],o.cor,1);ftx(o.x,o.y+.5,q[1],'#ff8a6a');guarda(o,3+G.vs,['runico','runicoA'],{rr:G.vs>1?1:0,hp:(q[3].hp||1)*(1+.12*(G.vs-1)),dm:(q[3].dm||1)*(1+.08*(G.vs-1))});o.vq=q;o.vi=G.vs;return}
+ if(o.k==='verisio'){o.st=1;const q=pick(RELQ);G.vs=(G.vs||0)+1;say('trompa');ftl(o.x,o.y,[['Verísio: '+q[0],o.cor],[q[1],'#ff8a6a']]);guarda(o,3+G.vs,['runico','runicoA'],{rr:(G.vs>1?1:0)+(q[3].rr?2:0),sp:q[3].sp||0,hp:(q[3].hp||1)*(1+.12*(G.vs-1)),dm:(q[3].dm||1)*(1+.08*(G.vs-1))});o.vq=q;o.vi=G.vs;return}
  if(o.k==='colmeia'){o.st=1;say('trompa');ftx(o.x,o.y,'Defende a brecha!',o.cor,1);o.co2=4;o.cw=.6;fxp({k:'onda',x:o.x,y:o.y,r:5,c:'#c57aff',d:.9});return}
  u0(o);if(o.k==='delirio'&&o.gr){G.fog*=1.6}}}
 /* ---------- santuários ---------- */
-function daSant(k,o){const S=SHR[k],h=G.h,T=SHT+(G.at.saT||0),q=aM('saE'),st={};for(const z in S.st)st[z]=Math.round(S.st[z]*q);addTmp('s_'+k,T,st);if(k==='div')h.sDiv=G.t+T;if(k==='dia')h.sDia=G.t+T;if(G.at.saO){avOrb(o.x,o.y);drop(o.x,o.y,{k:'gold',n:Math.round(60+G.L*12)})}ftx(o.x,o.y,S.n,S.c,1);ftx(o.x,o.y+.5,S.d,'#fff4d8');fxp({k:'onda',x:o.x,y:o.y,r:2.8,c:S.c,d:.8});say('up');cnt('sant')}
+function daSant(k,o){const S=SHR[k],h=G.h,T=SHT+(G.at.saT||0),q=aM('saE'),st={};for(const z in S.st)st[z]=Math.round(S.st[z]*q);addTmp('s_'+k,T,st);if(k==='div')h.sDiv=G.t+T;if(k==='dia')h.sDia=G.t+T;if(G.at.saO){avOrb(o.x,o.y);drop(o.x,o.y,{k:'gold',n:Math.round(60+G.L*12)})}ftl(o.x,o.y,[[S.n,S.c],[S.d,'#fff4d8']]);fxp({k:'onda',x:o.x,y:o.y,r:2.8,c:S.c,d:.8});say('up');cnt('sant')}
 const sOn=k=>G.tm.some(t=>t.id==='s_'+k&&t.t>0);
 function santStep(dt){const h=G.h;h.sT=(h.sT||0)-dt;if(h.sT>0||G.over)return;h.sT=.55;const v=WD(G.H.lv)*3.2*(1+G.S.g('dmgP')/100),al=near(h.x,h.y,5.5);if(!al.length)return;
  if(sOn('met')){const e=pick(al);for(const q of near(e.x,e.y,1.5))hurtMob(q,rawC([0,v,0,0,0],{ign:30}));fxp({k:'expl',el:1,x:e.x,y:e.y,r:1.5,d:.45});say('boom')}
  if(sOn('tem')){const e=pick(al);fxp({k:'raio',x:e.x,y:e.y,z:3,X:e.x,Y:e.y,Z:.3,s:Math.random(),d:.22});for(const q of near(e.x,e.y,1.1))hurtMob(q,rawC([0,0,0,v*1.1,0]))}
  if(sOn('gel')){h.sA=(h.sA||0)+.7;const c=Object.assign(rawC([0,0,v*.8,0,0]),{k:{rng:5,pj:'gelo',el:2,k:'proj',tp:'s'},pierce:2,chain:0,n:1,prS:1});for(let i=0;i<3;i++)shoot(c,h.x,h.y,h.sA+i*2.094)}}
 /* ---------- cofres ---------- */
-function abreCofre(o){const L=G.L,T=CXT[o.cx];cnt('cofre');ftx(o.x,o.y,o.nome,o.cor,1);const M=[...o.p.map(k=>CXP[k]),...o.s.map(k=>CXS[k])];if(M.length)M.slice(0,3).forEach((m,i)=>ftx(o.x,o.y+.45*(i+1),m.n+': '+m.d,'#e8d8b0'));
+function abreCofre(o){const L=G.L,T=CXT[o.cx];cnt('cofre');const M=[...o.p.map(k=>CXP[k]),...o.s.map(k=>CXS[k])];ftl(o.x,o.y,[[o.nome,o.cor],...M.slice(0,4).map(m=>[m.n+': '+m.d,'#e8d8b0'])]);
  if(o.cx==='ven'){o.vn=0;ventor(o);return}if(o.cx==='esc'){const e=mkMob('escorpiao',o.x,o.y,2,o.r,{aw:1,lim:1});e.nm='Escaravelho da Chuva';e.k0=1;e.sp=3.6;e.dm*=.3;e.fg=14;e.esc=1;e.mhp*=.7;e.hp=e.mhp;e.amb=o;o.w=1;o.lt=0;say('trompa');return}
  if(o.cx==='ogh'){o.og=ri(3,6);o.ok2=pick(G.def.m);o.w=1;say('trompa');ogham(o);return}
- say('trompa');const f={mg:0,rr:0,hp:1,dm:1};let n=7;for(const m of M){if(m.n0)n+=m.n0;if(m.mg)f.mg=1;if(m.rr)f.rr++;if(m.hp)f.hp*=m.hp;if(m.dm)f.dm*=m.dm;if(m.ex)o.ex=m.ex}if(o.p.includes('sel'))f.md='emp';n=Math.max(3,n+(G.at.cfG||0));const caos=o.cx==='ixc'||o.cx==='uto';if(caos)f.md='caosE';guarda(o,n,caos?['olho','demonio','diabrete']:null,f);o.w=1;if(o.ex)o.exT=1.4}
+ say('trompa');const f={mg:0,rr:0,hp:1,dm:1};let n=7;for(const m of M){if(m.n0)n+=m.n0;if(m.mg)f.mg=1;if(m.rr)f.rr++;if(m.hp)f.hp*=m.hp;if(m.dm)f.dm*=m.dm;if(m.ex)o.ex=m.ex}if(o.p.includes('sel')){f.mm=1;f.rr=Math.max(1,f.rr)}n=Math.max(3,n+(G.at.cfG||0));const caos=o.cx==='ixc'||o.cx==='uto';if(caos)f.md='caosE';guarda(o,n,caos?['olho','demonio','diabrete']:null,f);o.w=1;if(o.ex)o.exT=1.4}
 function ogham(o){const e=mkMob(o.ok2,o.x+rnd(-1,1),o.y+rnd(-1,1),2,o.r,{aw:1});unstick(e);e.amb=o;e.add=o.og>1?1:0;fxp({k:'onda',x:e.x,y:e.y,r:1.2,c:o.cor,d:.5});ftx(e.x,e.y,o.og>1?'Ainda se levanta '+(o.og-1)+(o.og>2?' vezes':' vez'):'Último','#ffb090')}
 function ventor(o){const p=Math.round((200+G.L*12)*(1+o.vn*.5));if(o.vn>=4||A.gold<p*4){o.w=2;if(!o.vn)dropLoot({x:o.x,y:o.y,rar:0},1);return}A.gold-=p;o.vn++;ftx(o.x,o.y,'-'+p+' de ouro','#ffd84a');say('ouro');const it=rollItem(G.L,{c:G.H.c,rar:380,r:Math.random()<.05?3:undefined});drop(o.x,o.y,{k:'item',it});o.vt=1}
 const MAG=['varinha','cajado'];
