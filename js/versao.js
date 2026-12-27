@@ -2,7 +2,8 @@
 /* aviso único a quem tinha mais de 9 coisas ligadas quando os espaços mudaram */
 const _ghV=goHome;goHome=function(){_ghV.apply(this,arguments);const H=Hc();if(H&&H.nvs)setTimeout(()=>{const H=Hc();if(mode!=='home'||popK||sheet||!H||!H.nvs)return;const n=H.nvs;delete H.nvs;save();pop('nvs',`<h3 style="margin-top:0">9 espaços de gema</h3><p>Como no Path of Exile 2, as habilidades e as auras partilham agora 9 espaços.</p><p>${H.n} tinha mais do que isso: ${n===1?'a última habilidade saiu':'as últimas '+n+' habilidades saíram'} da barra. ${n===1?'Continua aprendida':'Continuam aprendidas'} e podes trocar nas Gemas quando quiseres.</p><button class="btn gold wide" data-a="closeP">Percebi</button>`)},900)};
 /* Versão que o jogador vê nas Definições. Em cada envio: sobe `n`, muda a data e escreve as novidades em cima. */
-const VER={n:'1.44',d:'27 de dezembro de 2026',nv:[
+const VER={n:'1.45',d:'27 de dezembro de 2026',nv:[
+ ['1.45',['Herói com o equipamento e os atributos no mesmo ecrã','Toca num valor para veres de onde vem cada parte','Vê quanto dano e defesa perdes sem cada peça']],
  ['1.44',['Painel de habilidades como no Path of Exile 2: os 9 espaços numa só lista, com os suportes ao lado','Suportes recomendados num toque, e lapidar um suporte novo já no espaço','Lapidar por tipo de arma e Coleção com tudo o que aprendeste','Escolher a arma que cada habilidade usa']],
  ['1.43',['Botão para fundir as Pedras-Guia todas de uma vez']],
  ['1.42',['Botão para fundir as runas todas de uma vez']],

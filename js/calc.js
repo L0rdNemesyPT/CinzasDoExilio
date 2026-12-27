@@ -132,16 +132,18 @@ function reforge(k){const e=refGroups().find(g=>g[0]===k);if(!e)return null;cons
 function salvage(it){const o={};const g=(k,n=1)=>o[k]=(o[k]||0)+n;if(it.r===0){if(Math.random()<.3)g('sucata')}else if(it.r===1){g(Math.random()<.6?'trans':'aum');if(Math.random()<.2)g('sucata')}else if(it.r===2){g('sucata');g('aum');if(Math.random()<.2)g('regio');if(Math.random()<.1)g('alq');if(Math.random()<.06)g('caos')}else{g('regio',2);g('exal');if(Math.random()<.3)g('caos')}return o}
 
 /* ---------- atributos do herói ---------- */
-function gather(H,ov,tmp,fw,ws=1){const m={};const add=(k,v)=>m[k]=(m[k]||0)+v,am=o=>{for(const k in o)add(k,o[k])};
+/* GTR: quando é uma lista, guarda [atributo, valor, origem] de cada soma, para o menu do Herói mostrar de onde vem cada valor */
+let GTR=null;
+function gather(H,ov,tmp,fw,ws=1){const m={};let sr=['cl'];const add=(k,v)=>{m[k]=(m[k]||0)+v;if(GTR)GTR.push([k,v,sr])},am=o=>{for(const k in o)add(k,o[k])};
  const eq=ov||H.eq,C=CLS[H.c];add('str',C.at[0]+H.lv*(C.at[0]>9?1.2:.5));add('dex',C.at[1]+H.lv*(C.at[1]>9?1.2:.5));add('int',C.at[2]+H.lv*(C.at[2]>9?1.2:.5));if(H.c==='feiticeira')add('fxMoM',15);
- const tw=H.tw||{};for(const i of H.tree)if(!tw[i]||tw[i]===ws)am(TREE[i].m);if(H.asc)for(const i of H.ascn)am(ASC[H.asc].b[i>>1][1+(i&1)]);qBon(H,add);
- const eN=new Set(),eV={};if(!ov||ov.jw!==0){const J=ov&&ov.jw||H.jw;for(const n in J)if(H.tree.includes(+n)&&(!tw[n]||tw[n]===ws)){const ra=BASE[J[n].b].ra,q=(ra?raioN(H,+n,ws):1)*(1+(m.fxFilac||0)/100);for(const[k,v]of icalc(J[n]).gl)if(k==='esV'||k==='esZ'||k==='esD')eN.add(n),eV[k]=Math.max(eV[k]||0,v);else add(k,uInt(k)?v:v*q)}}const eQ=Math.min(3,eN.size);if(eQ)for(const k in eV)add({esV:'lifeP',esZ:'resA',esD:'dmgP'}[k],eV[k]*eQ);
- let wp=null;const it={};for(const s of SLOTS){const x=eq[s];if(!x)continue;const c=icalc(x);it[s]=c;if(s==='arma')wp=c;for(const[k,v]of c.gl)add(k,v)}if(m.fxPeito&&it.peito&&it.peito.df)add(BASE[eq.peito.b].d,Math.round(it.peito.df*m.fxPeito/100));
- for(const[a,b]of[['anel1','anel2'],['anel2','anel1']])if(it[a]&&it[b]&&it[a].gl.some(g=>g[0]==='fxMirror'))for(const[k,v]of it[b].gl)if(k!=='fxMirror')add(k,v);
- if(m.fxRing)for(const s of['anel1','anel2'])if(it[s])for(const[k,v]of it[s].gl)if(!uInt(k))add(k,v*m.fxRing/100);if(m.fxNot||m.fxPeq)for(const i of H.tree)if(!tw[i]||tw[i]===ws){const n=TREE[i],q=n.t===1?m.fxNot||0:n.t?0:m.fxPeq||0;if(q)for(const k in n.m)if(!uInt(k))add(k,n.m[k]*q/100)}
- if(fw||m.fxMage){const sn=new Set();for(const s of['elixir1','elixir2']){if(!it[s])continue;const k=eq[s].u||BASE[eq[s].b].ek;if(sn.has(k))continue;sn.add(k);for(const q in it[s].us)add(q,it[s].us[q]*(m.fxMage?1:.45*Math.min(1.6,it[s].chg*it[s].dur/6)))}}
- if(tmp)for(const t of tmp)am(t.st);
- const glv=m.gem||0,ae=1+(m.auraE||0)/100;for(const a of H.aur)if(H.au[a]){const o=AU[a].s(H.au[a]+glv),q=auSu(H,a),f=ae*(1+(q.auE||0)/100);for(const k in o)add(k,o[k]*f);for(const k in q.st)add(k,q.st[k])}
+ const tw=H.tw||{};for(const i of H.tree)if(!tw[i]||tw[i]===ws){sr=['tr',i];am(TREE[i].m)}if(H.asc)for(const i of H.ascn){sr=['as',i];am(ASC[H.asc].b[i>>1][1+(i&1)])}sr=['qs'];qBon(H,add);
+ const eN=new Set(),eV={};if(!ov||ov.jw!==0){const J=ov&&ov.jw||H.jw;for(const n in J)if(H.tree.includes(+n)&&(!tw[n]||tw[n]===ws)){sr=['jw',n];const ra=BASE[J[n].b].ra,q=(ra?raioN(H,+n,ws):1)*(1+(m.fxFilac||0)/100);for(const[k,v]of icalc(J[n]).gl)if(k==='esV'||k==='esZ'||k==='esD')eN.add(n),eV[k]=Math.max(eV[k]||0,v);else add(k,uInt(k)?v:v*q)}}const eQ=Math.min(3,eN.size);sr=['jw',''];if(eQ)for(const k in eV)add({esV:'lifeP',esZ:'resA',esD:'dmgP'}[k],eV[k]*eQ);
+ let wp=null;const it={};for(const s of SLOTS){const x=eq[s];if(!x)continue;const c=icalc(x);it[s]=c;if(s==='arma')wp=c;sr=['eq',s];for(const[k,v]of c.gl)add(k,v)}sr=['eq','peito'];if(m.fxPeito&&it.peito&&it.peito.df)add(BASE[eq.peito.b].d,Math.round(it.peito.df*m.fxPeito/100));
+ for(const[a,b]of[['anel1','anel2'],['anel2','anel1']])if(it[a]&&it[b]&&it[a].gl.some(g=>g[0]==='fxMirror')&&(sr=['eq',a]))for(const[k,v]of it[b].gl)if(k!=='fxMirror')add(k,v);
+ if(m.fxRing)for(const s of['anel1','anel2'])if(it[s]&&(sr=['eq',s]))for(const[k,v]of it[s].gl)if(!uInt(k))add(k,v*m.fxRing/100);if(m.fxNot||m.fxPeq)for(const i of H.tree)if(!tw[i]||tw[i]===ws){sr=['tr',i];const n=TREE[i],q=n.t===1?m.fxNot||0:n.t?0:m.fxPeq||0;if(q)for(const k in n.m)if(!uInt(k))add(k,n.m[k]*q/100)}
+ if(fw||m.fxMage){const sn=new Set();for(const s of['elixir1','elixir2']){if(!it[s])continue;const k=eq[s].u||BASE[eq[s].b].ek;if(sn.has(k))continue;sn.add(k);sr=['eq',s];for(const q in it[s].us)add(q,it[s].us[q]*(m.fxMage?1:.45*Math.min(1.6,it[s].chg*it[s].dur/6)))}}
+ sr=['tm'];if(tmp)for(const t of tmp)am(t.st);
+ const glv=m.gem||0,ae=1+(m.auraE||0)/100;for(const a of H.aur)if(H.au[a]){sr=['au',a];const o=AU[a].s(H.au[a]+glv),q=auSu(H,a),f=ae*(1+(q.auE||0)/100);for(const k in o)add(k,o[k]*f);for(const k in q.st)add(k,q.st[k])}
  return{m,wp,it}}
 function stats(H,ov,tmp,fw,ws=1){const{m,wp,it}=gather(H,ov,tmp,fw,ws),g=k=>m[k]||0,S={m,g,it,old:H.old,skl:H.sk};
  S.str=Math.round(g('str')+g('atr'));S.dex=Math.round(g('dex')+g('atr'));S.int=Math.round(g('int')+g('atr'));
