@@ -1,7 +1,7 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "9f299a73ad23ca178f8f514323ad6e275765ded42f4893ab8509647efac0fb7a",
+ "index.html": "b7bb72de186508c4b96fc1e551010187befa2a00ad31e2328445f6fa56cb4579",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
@@ -51,6 +51,7 @@
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
  "js/instalar.js": "77a0b28e40cdfcf0804316e569ecb107647c92b829026a1b50961f658cc65589",
  "js/itens.js": "0bba8e5b101fb773f7307f53ae7ab278f73cfc13ca9a4dbe8fa6afb6fb5a8fbd",
+ "js/joias.js": "4b29a228c38dbf72fdbfa482b4639aeb04a616086b0d652e0f132ded02d28d54",
  "js/leva3.js": "76fffd98840bedfe6557a0d6f686354b3bbd3a671c110e0c508466522935e339",
  "js/look.js": "657592f25488ea54e46cdae0283cf10bc3920756f8e69a1559b0486ba201d35d",
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
@@ -94,13 +95,13 @@
  "js/suppoeg.js": "a387bd4066d17b9f937bec6c33f132ae174dbf7646bc87a3f2f7ce670c5c86e5",
  "js/templo.js": "0c6a9e749a90899a1fbeea94cda199ef3ffdd119523fb928fc1aa51765820c17",
  "js/temploui.js": "a0ce975a2f2e784e19935ebff577e7078b412e9cdcd2d6872836ff329b88ef1e",
- "js/ui.js": "8b70bfde054ff508c1c525e76eac5e162c4492a9007233ba1eddea4e5e7fccbc",
+ "js/ui.js": "2f85e4f609cdc35aaa5835c71b60f7609a6b2c2d4cb6b6c817b84e0d24196fdf",
  "js/ui3.js": "1b85582caa30d48f9e666473a71b066a65ad000e232da128c581a36b89be5dba",
  "js/unicos2.js": "d2a687226e0a992927c68bc4fcfb40a3d484619e32436d278b7a8ee47a16a670",
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "f8f6e155f30642a018afe52a0cda3f068e1ba1875634be6a0d6676b4de2d6163",
+ "js/versao.js": "06eb396ad749d1a159cbc1a5574bdb75379a13adcdce56124056b6d0484ed763",
  "js/vila.js": "afaded2a7ea2e7ee14a4a3ebb4664cc41b99f968584b386adc2530eaaddcc2cb",
  "icones/arte-base.bin": "257656687d61fcd37e3ade5ae3c63ab9efde62dda622f6fcc66bdc18050ba9f6",
  "icones/arte-unicos.bin": "a096851ef9c294e77b3e8eef30b18df3c59cb9894cff25ebf2a43ce5456ee92e",
