@@ -88,9 +88,10 @@ terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'
    if(wl){R*=.5;Gg*=.5;B*=.56}else if(!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(aoC){const q=aoC(x,y,tx,ty);R*=q;Gg*=q;B*=q+(1-q)*.12}else if(e<.4){const q=.56+e*1.1;R*=q;Gg*=q;B*=q}let e2=1;if(n0===LQ)e2=Math.min(e2,u);if(n1===LQ)e2=Math.min(e2,1-u);if(n2===LQ)e2=Math.min(e2,v);if(n3===LQ)e2=Math.min(e2,1-v);if(e2<.2){if(b.lava)mx(Wa,(.2-e2)*2.2);else mul(.72+e2*1.4)}}
    const d=.25+.5*BAY[(Y&3)*4+(X&3)],i=(Y*W+X)*4;D[i]=Math.floor(R/9+d)*9;D[i+1]=Math.floor(Gg/9+d)*9;D[i+2]=Math.floor(B/9+d)*9;D[i+3]=255}}}
  cx.putImageData(im,0,0);
+ const pgF=()=>pgChao(m,cx,x0,y0);if(!C.mi)pgF();
  /* miudezas: ficam pintadas no chão, não custam nada durante o jogo */
  if(C.mi){const Q=[],st=(m.rooms||[]).map(r=>[r.cx+.5,r.cy+.5]);for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){if(at(tx,ty)!==FL)continue;const pw=at(tx-1,ty)===WA||at(tx,ty-1)===WA,k=C.dn*(pw?1.9:1),org=b.fl==='org';for(let i=0;i<(org?2:1);i++){if(hash(tx*17+i*5,ty*23+3)>k)continue;const u=pw?.3+hash(tx,ty*7+i)*.35:.15+hash(tx,ty*7+i)*.7,v=pw?.3+hash(tx*7+i,ty)*.35:.15+hash(tx*7+i,ty)*.7,x=tx+u,y=ty+v;if(mo&&st.some(s=>Math.abs(s[0]-x)<2.3&&Math.abs(s[1]-y)<1.9))continue;Q.push([x+y,C.mi[Math.floor(hash(tx*3+i,ty*31)*C.mi.length)],Math.floor(hash(tx*9,ty*5+i)*3),x,y])}}
-  Q.sort((a,b)=>a[0]-b[0]);for(const[,k,v,x,y]of Q){const s=spr(`mi|${k}|${v}`,g=>MIU[k](g,v));cx.drawImage(s.c,Math.round(isoX(x,y))-s.ax-x0,Math.round(isoY(x,y))-s.ay-y0)}}
+  Q.sort((a,b)=>a[0]-b[0]);for(const[,k,v,x,y]of Q){const s=spr(`mi|${k}|${v}`,g=>MIU[k](g,v));cx.drawImage(s.c,Math.round(isoX(x,y))-s.ax-x0,Math.round(isoY(x,y))-s.ay-y0)}pgF()}
  return{c,cx,ox:x0,oy:y0,n:nmH?nmChao(m,W,H,x0,y0,nmH,nmW):null}};
 /* ---------- miudezas ---------- */
 const laM=(a,b)=>{const k='lf'+a+b;let m=FC.get(k);if(!m)FC.set(k,m=leaf(a,b));return m},rep=(n,f)=>{for(let i=0;i<n;i++)f(i)};

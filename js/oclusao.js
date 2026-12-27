@@ -5,7 +5,7 @@
    - chão: fica pintado no terreno, conforme a distância às paredes e aos objetos;
    - quem se mexe: uma mancha suave por baixo.
    Quase tudo fica pronto ao entrar na dungeon, por isso custa pouco durante a luta. GR.ao: 1 ligada, 0 desligada. */
-const AOK=/^(u|wl|d|ob|oq|hs|cs)\|/,aoOn=()=>GR.ao===1;
+const AOK=/^(u|wl|d|ob|oq|hs|cs|pv)\|/,aoOn=()=>GR.ao===1;
 /* direções no hemisfério, em volta da normal: 3 quase rasantes e 3 mais altas */
 const AOD=[[.92,0,.4],[-.46,.797,.4],[-.46,-.797,.4],[.3,.52,.8],[-.6,0,.8],[.3,-.52,.8]];
 /* 1 = todo à vista, 0 = tapado. P: peças por perto; R: alcance em casas; ch: o chão também tapa */

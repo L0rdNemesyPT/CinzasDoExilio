@@ -2,7 +2,8 @@
 /* aviso único a quem tinha mais de 9 coisas ligadas quando os espaços mudaram */
 const _ghV=goHome;goHome=function(){_ghV.apply(this,arguments);const H=Hc();if(H&&H.nvs)setTimeout(()=>{const H=Hc();if(mode!=='home'||popK||sheet||!H||!H.nvs)return;const n=H.nvs;delete H.nvs;save();pop('nvs',`<h3 style="margin-top:0">9 espaços de gema</h3><p>Como no Path of Exile 2, as habilidades e as auras partilham agora 9 espaços.</p><p>${H.n} tinha mais do que isso: ${n===1?'a última habilidade saiu':'as últimas '+n+' habilidades saíram'} da barra. ${n===1?'Continua aprendida':'Continuam aprendidas'} e podes trocar nas Gemas quando quiseres.</p><button class="btn gold wide" data-a="closeP">Percebi</button>`)},900)};
 /* Versão que o jogador vê nas Definições. Em cada envio: sobe `n`, muda a data e escreve as novidades em cima. */
-const VER={n:'1.52',d:'27 de dezembro de 2026',nv:[
+const VER={n:'1.53',d:'27 de dezembro de 2026',nv:[
+ ['1.53',['Partículas: faíscas, estilhaços, fumo, neve, folhas, areia e pó nos passos','Motion Blur em projéteis, saltos e investidas','Cenário gerado por regras: ervas que abanam, raízes, fendas, cristais e pequenas cenas nas salas','Tudo se liga e desliga nas Definições, em Ecrã']],
  ['1.52',['Emissive Bloom: feitiços, chamas, lava, runas e janelas brilham à volta','Subsurface Scattering: a luz atravessa asas, pele, folhas, neve e gelo','Os dois ligam-se nos gráficos Altos e podes desligá-los à mão']],
  ['1.51',['Ambient Occlusion: cantos, juntas e debaixo das coisas ficam mais escuros','Heróis, monstros, baús e loot assentam no chão','Liga e desliga em Sombras de contacto, nas Definições']],
  ['1.50',['Luz com relevo: normal map em figuras, paredes e chão','Roughness map: aço, ouro, gelo, vidro e pedra molhada brilham, pano e terra não','Tochas, feitiços e o herói iluminam cada coisa conforme a sua forma','Gráficos Baixo, Médio ou Alto nas Definições, em Ecrã, para cada aparelho']],

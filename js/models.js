@@ -249,7 +249,7 @@ const KMODEL={
 
 /* ---------- cache de sprites ---------- */
 const SPR=new Map();
-function spr(key,fn,opt){let s=SPR.get(key);if(!s){const g=new Grp();fn(g);const e=NMK.test(key);s=render(g,e&&(nmQuer()||aoOn())?Object.assign({nm:nmQuer()?1:0,ao:aoOn()?key[0]==='u'?.3:.55:0},opt):opt);SPR.set(key,s)}return s}
-const NMK=/^(u|wl|d|ob|oq|hs|cs)\|/;/* só o que aparece no terreno leva mapa de normais */
+function spr(key,fn,opt){let s=SPR.get(key);if(!s){const g=new Grp();fn(g);const e=NMK.test(key);s=render(g,e&&(nmQuer()||aoOn())?Object.assign({nm:nmQuer()?1:0,ao:aoOn()?key[0]==='u'?.3:key[0]==='p'?.12:.55:0},opt):opt);SPR.set(key,s)}return s}
+const NMK=/^(u|wl|d|ob|oq|hs|cs|pv)\|/;/* só o que aparece no terreno leva mapa de normais */
 const unitSpr=(key,fn,dir,f)=>spr(`u|${key}|${dir}|${f}`,g=>{g.rz(dir*Math.PI/4);fn(g,f)},{outline:true});
 const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;
