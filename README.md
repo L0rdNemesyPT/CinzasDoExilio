@@ -79,6 +79,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/bau.js` | Baú: separadores, procura, ordem, escolher várias, limpar, recomprar, materiais e menu rápido |
 | `js/gemui.js` | Painel de habilidades: os 9 espaços, lapidar, coleção, suportes recomendados e arma por habilidade |
 | `js/heroui.js` | Menu do Herói: equipamento, atributos e a origem de cada valor |
+| `js/passui.js` | Árvore de passivas: procura, sugestões, plano, desfazer e resumo |
 | `js/versao.js` | Número da versão, data e novidades (sobe a cada envio) |
 | `js/instalar.js`, `sw.js`, `manifest.webmanifest`, `icones/` | Instalar no telemóvel, jogar sem internet e atualizar |
 | `testes/icones.js` | Volta a pintar os ícones; corre depois de juntar ou mudar itens, antes do `versao.js` |
