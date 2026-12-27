@@ -43,7 +43,7 @@ function drawGame(now,dt){const g=G,m=g.map,h=g.h,N=m.N;budT=performance.now()+6
  ruFundo(m.b);const te=m.ter;ctx.drawImage(te.c,te.ox+OX,te.oy+OY);nmComeca(m,dt);drawBlood(g,dt);
  const vis=(x,y,p=60)=>{const X=isoX(x,y)+OX,Y=isoY(x,y)+OY;return X>-p&&X<VW+p&&Y>-30&&Y<VH+p+20};
  // chão: zonas e avisos
- drawZChao(g,now);
+ aoTodos(g);drawZChao(g,now);
  drawHz(g,now);drawTg(g,now);drawCast(g);
  // brilho dos líquidos
  if(ruN())ruLiq(m,now,vis);else{const wt=now/700|0;ctx.fillStyle=m.bio.lava?'rgba(255,240,160,.7)':'rgba(220,250,255,.4)';for(const[x,y]of m.liq||[])if(vis(x,y,10)&&hash(x*13+wt,y*7)>.7)ctx.fillRect(isoX(x+.5,y+.5)+OX+(hash(x,wt)*16-8|0),isoY(x+.5,y+.5)+OY+(hash(y,wt)*8-4|0),3,1)}
@@ -98,6 +98,7 @@ function buildHide(theme){const b=BIO[theme]?theme:'bosque',N=50,t=new Uint8Arra
 const HPT=[[-1.5,2.4],[1.6,2.6],[0,-5.4],[2.4,-2.6],[-2.4,-2.4],[-2,5.6],[1.8,5.2],[0,4]];
 function drawHide(now,dt){const H=HD,m=H.m,h=H.h,he=Hc();budT=performance.now()+8;OX=Math.round(VW/2-cam.x);OY=Math.round(VH/2-cam.y);ruFundo(m.b);ctx.drawImage(m.ter.c,m.ter.ox+OX,m.ter.oy+OY);nmComeca(m,dt);
  h.mt-=dt;if(h.w>0){h.w-=dt;if(h.w<=0)h.to=kp(...pick(HPT))}else if(h.to){const a=h.to[0]-h.x,b=h.to[1]-h.y,l=Math.hypot(a,b),v=1.5*dt;if(l<v+.02){h.w=2+Math.random()*4;h.to=null}else{const f=kp(0,1.4),q=Math.hypot(h.x-f[0],h.y-f[1]);let X=a/l,Y=b/l;if(q<1&&q>.01){X+=(h.x-f[0])/q*1.2;Y+=(h.y-f[1])/q*1.2;const z=Math.hypot(X,Y)||1;X/=z;Y/=z}h.x+=X*v;h.y+=Y*v;h.mv+=v;h.mt=.1;h.dir=dirOf(X,Y)}}
+ if(aoOn()){for(const k in PST)aoPe(...kp(...PST[k].p),PST[k].np?.5:1.15);aoPe(h.x,h.y,.52);if(H.casas)for(const c of H.casas)aoPe(c.x,c.y,c.k==='candeia'?.5:1.7)}
  const Q=[];for(const w of m.ws)Q.push([w.x+w.y,()=>put(ruWall(m,w),w.x,w.y)]);for(const d of m.deco)Q.push([d.x+d.y,()=>put(spr(`d|${d.k}|${d.v}`,q=>DECO[d.k](q,d.v)),d.x,d.y)]);for(const k in PST){const s=PST[k],[x,y]=kp(...s.p);Q.push([x+y,s.np?()=>{ring(x,y,.42,'rgba(255,224,138,.45)');put(uspr('n'+s.np,GENM[s.np],s.d,(now/700+x*3|0)%6===0?'w1':'i'),x,y)}:()=>put(spr('hs|'+s.k,HMOD[s.k]),x,y)])}if(H.casas)for(const c of H.casas)Q.push([c.x+c.y,()=>put(spr('cs|'+c.k,CASA[c.k]),c.x,c.y)]);
  if(!H.vila){const[x,y]=kp(-2.7,1.6);Q.push([x+y,()=>put(spr('hs|tenda',HMOD.tenda),...kp(5.2,1.4)),0])}
  const npc=(k,u,v,d,fn)=>{const[x,y]=kp(u,v);Q.push([x+y,()=>put(uspr(k,fn,d,(now/900+u|0)%5===0?'w1':'i'),x,y)])};if(!H.vila){npc('nM',-3,4.2,0,VILL[1]);npc('nF',3.1,-.6,0,bp({s:1.1,fat:1.3,skin:M.skin2,body:M.leather,arm:M.skin2,leg:M.brown,hat:'hair',hm:M.dark,w:'maca'}));npc('nG',3,-5.8,1,bp({s:1,skin:M.skin,body:M.purple,robe:M.purple,arm:M.purple,hat:'hood',hm:M.purple,w:'cajado'}))}

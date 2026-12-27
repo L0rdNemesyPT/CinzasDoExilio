@@ -44,7 +44,7 @@ Object.assign(BIO.jardim,{deco:['estatua','sebe','fonte','colunaM','cogumelos','
 Object.assign(BIO.coracao,{deco:['cristalF','espinhos','cristalS','ossos','monolito']});
 /* ---------- chão, píxel a píxel ---------- */
 terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'lajes':'terra');let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(m.t[y*N+x]){const X=isoX(x,y),Y=isoY(x,y);x0=Math.min(x0,X-24);x1=Math.max(x1,X+24);y0=Math.min(y0,Y);y1=Math.max(y1,Y+24)}
- const W=x1-x0,H=y1-y0,c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d'),im=cx.createImageData(W,H),D=im.data,G1=hex(b.g),G2=hex(b.g2),P=hex(b.p||b.g),S=hex(b.s),Wa=hex(b.wa),AC2=hex(C.ac||b.s),GL=hex(C.gl||'#e8c878'),MU=hex(C.mus||'#5a6a3a'),at=(x,y)=>x<0||y<0||x>=N||y>=N?0:m.t[y*N+x];let R=0,Gg=0,B=0;const nmH=nmQuer()&&!m.th?new Float32Array(W*H).fill(-1):null,nmW=nmH&&new Uint8Array(W*H),ruC=ruN()?ruChao(m):null,RC3=[0,0,0];
+ const W=x1-x0,H=y1-y0,c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d'),im=cx.createImageData(W,H),D=im.data,G1=hex(b.g),G2=hex(b.g2),P=hex(b.p||b.g),S=hex(b.s),Wa=hex(b.wa),AC2=hex(C.ac||b.s),GL=hex(C.gl||'#e8c878'),MU=hex(C.mus||'#5a6a3a'),at=(x,y)=>x<0||y<0||x>=N||y>=N?0:m.t[y*N+x];let R=0,Gg=0,B=0;const aoC=aoOn()?aoChao(m):null,nmH=nmQuer()&&!m.th?new Float32Array(W*H).fill(-1):null,nmW=nmH&&new Uint8Array(W*H),ruC=ruN()?ruChao(m):null,RC3=[0,0,0];
  const set=(q,k)=>{R=q[0]*k;Gg=q[1]*k;B=q[2]*k},mx=(q,a)=>{R+=(q[0]-R)*a;Gg+=(q[1]-Gg)*a;B+=(q[2]-B)*a},mul=k=>{R*=k;Gg*=k;B*=k};
  /* veio: linha fina onde o ruído passa pelo meio */
  const veio=(x,y,f,s)=>Math.abs(noise(x*f+s,y*f+s*2)-.5);
@@ -84,7 +84,7 @@ terrain=function(m){const N=m.N,b=m.bio,C=CEN[m.b]||{},pi=C.pi||(b.fl==='laje'?'
    else{pf(x,y,tx,ty,u,v,fi);if(rm0){const dx=x-rm0.cx-.5,dy=y-rm0.cy-.5;mo(dx,dy,Math.hypot(dx,dy),fi)}}
    if(nmH){nmH[Y*W+X]=wl?80:R*.3+Gg*.59+B*.11;nmW[Y*W+X]=lq?2:0}
    if(ruC&&!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(n1===WA)e=Math.min(e,1-u);if(n3===WA)e=Math.min(e,1-v);RC3[0]=R;RC3[1]=Gg;RC3[2]=B;ruC(RC3,x,y,fi,e,wl,rm0?.75*clamp((3.5-Math.hypot(x-rm0.cx-.5,y-rm0.cy-.5))/.9,0,1):0);R=RC3[0];Gg=RC3[1];B=RC3[2]}
-   if(wl){R*=.5;Gg*=.5;B*=.56}else if(!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(e<.4){const q=.56+e*1.1;R*=q;Gg*=q;B*=q}let e2=1;if(n0===LQ)e2=Math.min(e2,u);if(n1===LQ)e2=Math.min(e2,1-u);if(n2===LQ)e2=Math.min(e2,v);if(n3===LQ)e2=Math.min(e2,1-v);if(e2<.2){if(b.lava)mx(Wa,(.2-e2)*2.2);else mul(.72+e2*1.4)}}
+   if(wl){R*=.5;Gg*=.5;B*=.56}else if(!lq){let e=1;if(n0===WA)e=Math.min(e,u);if(n2===WA)e=Math.min(e,v);if(aoC){const q=aoC(x,y,tx,ty);R*=q;Gg*=q;B*=q+(1-q)*.12}else if(e<.4){const q=.56+e*1.1;R*=q;Gg*=q;B*=q}let e2=1;if(n0===LQ)e2=Math.min(e2,u);if(n1===LQ)e2=Math.min(e2,1-u);if(n2===LQ)e2=Math.min(e2,v);if(n3===LQ)e2=Math.min(e2,1-v);if(e2<.2){if(b.lava)mx(Wa,(.2-e2)*2.2);else mul(.72+e2*1.4)}}
    const d=.25+.5*BAY[(Y&3)*4+(X&3)],i=(Y*W+X)*4;D[i]=Math.floor(R/9+d)*9;D[i+1]=Math.floor(Gg/9+d)*9;D[i+2]=Math.floor(B/9+d)*9;D[i+3]=255}}}
  cx.putImageData(im,0,0);
  /* miudezas: ficam pintadas no chão, não custam nada durante o jogo */

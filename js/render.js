@@ -106,7 +106,7 @@ function render(g,o={}){
     if(!q.mat.glow){const m=q.m;let wx=m[0]*nx+m[1]*ny+m[2]*nz,wy=m[3]*nx+m[4]*ny+m[5]*nz,wz=m[6]*nx+m[7]*ny+m[8]*nz,l=Math.hypot(wx,wy,wz)||1;wx/=l;wy/=l;wz/=l;
       let nd=wx*L[0]+wy*L[1]+wz*L[2];
       if(nd>0){const X=ox-V[0]*T+wx*.006,Y=oy-V[1]*T+wy*.006,Z=oz-V[2]*T+wz*.006;const j=Math.max(0,Z)/L[2],u=isoX(X-L[0]*j,Y-L[1]*j),v=isoY(X-L[0]*j,Y-L[1]*j);const gu=Math.floor(u+ax)>>3,gv=Math.floor(v+ay)>>3;for(const p of gu<0||gv<0||gu>=GW||gv>=GH?sh?none:P:GS[gv*GW+gu]||none){const e=p.sh;if(p.mat.glow||u<e[0]-1||u>e[1]+1||v<e[2]-1||v>e[3]+1)continue;if(hit(p,X,Y,Z,L[0],L[1],L[2])<1e8){nd=0;break}}}else nd=0;
-      const k=.5+.66*nd+.06*wz;r*=k*1.03;gg*=k;bb*=k*(1.08-.14*nd)}
+      const ao=o.ao?aoRaio(PP,ox-V[0]*T,oy-V[1]*T,oz-V[2]*T,wx,wy,wz,o.ao,sh):1,k=(.5*ao+.66*nd*(.45+.55*ao)+.06*wz);r*=k*1.03;gg*=k;bb*=k*(1.08-.14*nd)}
     const by=.25+.5*BAY[(py&3)*4+(px&3)];
     D[i]=Math.floor(r/qz+by)*qz;D[i+1]=Math.floor(gg/qz+by)*qz;D[i+2]=Math.floor(bb/qz+by)*qz;D[i+3]=255}
   if(o.outline){const S=new Uint8Array(W*H);for(let i=0;i<W*H;i++)S[i]=D[i*4+3]===255?1:0;
