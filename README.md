@@ -65,6 +65,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/mecanica.js` | Fúria, Glória, Exposição, Infusões, Decomposição, Guarda e gritos |
 | `js/afixos.js` | Atributos que saem nos itens: peças, escalões, níveis e valores do Path of Exile 2 |
 | `js/mercado.js` | Mercado dos Exilados: oferta, vendas, encomendas, câmbio e avaliação de peças |
+| `js/novoatlas.js` | Novo Atlas: recomeça só o mapa e guarda tudo o resto |
 | `js/perigo.js` | Dificuldade do Atlas: curva das Pedras-Guia, níveis de Perigo, prémios e Únicos do Perigo |
 | `js/atlarv.js`, `js/atlarvui.js` | Árvore do Atlas, árvores de liga e objetivos: dados, pontos, efeitos e ecrã |
 | `js/mestres.js`, `js/mestresui.js` | Mestres do Atlas, zonas corrompidas, Nexos e Chefes Poderosos |

@@ -1,7 +1,7 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "4afe99645b243c66d601f8d6f679443b33069da0c78ad8f689ab76e969d894dc",
+ "index.html": "ca9431ba53185924500a73252f0854eef10abfffe2dbcdd561244b1bb7c2d930",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
@@ -64,7 +64,8 @@
  "js/modmob.js": "dc4fb452737beaef6a605412d447f8f1c9c440147387722d6cff982585eeaad2",
  "js/monstros.js": "c898e2030ed58f677024670e60567310958230842e511593325433763ddd23c8",
  "js/mundo.js": "f8f81400ba3131b33a9f3f98f466dbdfe30b0c006a3eaa627312e66f0d2e6354",
- "js/mundoui.js": "52e82496c91b1d7548658e6b90438b2d8be760ecaacdb14e5cfc9bf2cae125d6",
+ "js/mundoui.js": "4bdaf5212c3fdffed51107c70c1b894034a1ce7ce855bb85326fbacccf8f1c33",
+ "js/novoatlas.js": "84525e2320023ae06f25e78df54149177e28261ab8cf6bdeabde7d61070ddba1",
  "js/nuvem.js": "68d1be3aee482bd02bd4a809bff837c81fed6174e168f1b3f4f2e226dcbb5afe",
  "js/oclusao.js": "5c1629b252bee2b074cc4991037049af9ef82c714edf561e65ab06baf3b25c99",
  "js/oficina.js": "cbd8e31914f30af23d770c3a412238cbee4f09e64a46728d8619456058d6cd57",
@@ -99,7 +100,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "9dce064b14c241fcc3c72af8dc4c4bc9847ffc96299bacc7a76b2cac9e7264ea",
+ "js/versao.js": "f142c14f6ccbbbf4bb8f003f722dbaaf69df70fd6b5f3af414d6a7489e607296",
  "js/vila.js": "afaded2a7ea2e7ee14a4a3ebb4664cc41b99f968584b386adc2530eaaddcc2cb",
  "icones/arte-base.bin": "257656687d61fcd37e3ade5ae3c63ab9efde62dda622f6fcc66bdc18050ba9f6",
  "icones/arte-unicos.bin": "a096851ef9c294e77b3e8eef30b18df3c59cb9894cff25ebf2a43ce5456ee92e",

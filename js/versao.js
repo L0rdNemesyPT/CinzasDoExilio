@@ -2,7 +2,8 @@
 /* aviso único a quem tinha mais de 9 coisas ligadas quando os espaços mudaram */
 const _ghV=goHome;goHome=function(){_ghV.apply(this,arguments);const H=Hc();if(H&&H.nvs)setTimeout(()=>{const H=Hc();if(mode!=='home'||popK||sheet||!H||!H.nvs)return;const n=H.nvs;delete H.nvs;save();pop('nvs',`<h3 style="margin-top:0">9 espaços de gema</h3><p>Como no Path of Exile 2, as habilidades e as auras partilham agora 9 espaços.</p><p>${H.n} tinha mais do que isso: ${n===1?'a última habilidade saiu':'as últimas '+n+' habilidades saíram'} da barra. ${n===1?'Continua aprendida':'Continuam aprendidas'} e podes trocar nas Gemas quando quiseres.</p><button class="btn gold wide" data-a="closeP">Percebi</button>`)},900)};
 /* Versão que o jogador vê nas Definições. Em cada envio: sobe `n`, muda a data e escreve as novidades em cima. */
-const VER={n:'1.63',d:'27 de dezembro de 2026',nv:[
+const VER={n:'1.64',d:'27 de dezembro de 2026',nv:[
+ ['1.64',['Novo Atlas: quando o mapa estiver grande demais, começas outro com um botão. O que ganhaste fica contigo']],
  ['1.63',['Raridades iguais às do Path of Exile 2: só Normal, Mágico, Raro e Único, em cinzento, azul, amarelo e castanho','Os Raros caem com 4, 5 ou 6 atributos, na mesma proporção do Path of Exile 2','Escalão do item: Mágicos e Raros podem cair com Escalão 2 a 5, sem os atributos mais fracos. A Raridade ajuda','O Guia explica tudo no separador Itens','Corrigido: às vezes o jogo abria com os ícones antigos']],
  ['1.62',['Habilidades, auras, suportes, maldições e salas do Templo também em pixel art: agora todos os ícones têm o mesmo estilo']],
  ['1.61',['Ícones novos em pixel art, no mesmo estilo dos bonecos: itens, Únicos, orbes, runas, gemas, materiais e menus','Molduras das raridades mais fáceis de distinguir pela cor','Os ícones ocupam cinco vezes menos do que os anteriores']],
