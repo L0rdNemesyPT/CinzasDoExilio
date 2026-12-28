@@ -32,3 +32,16 @@ Object.assign(ACT,{
  sock(d){jkDe='pass';sockJ(d)},
  sockOK(d){const r=jkTroca(Hc(),d.i,TV.sel);if(!r)return;S1('gema',jkFim);jkDiz(r)},
  unsock(d){if(sheet==='sock'&&jkDe==='heroi'){const H=Hc(),j=H.jw[d.n];if(!j)return;A.stash.push(j);delete H.jw[d.n];trU=[];S1('clique',jkFim);return}unsockJ(d)}});
+/* ---------- Joias do Tempo antigas ----------
+   Os atributos guardam-se pelo número na tabela AF. Os 12 desta Joia ficam no fim e foram empurrados quando entraram atributos novos antes deles,
+   por isso as que caíram entre a 1.ª árvore com Joias do Tempo e a Reforja apontavam para o atributo errado e a ficha não abria.
+   Aqui cada uma volta a ter os atributos com que caiu. Atributos novos na tabela AF: acrescentar sempre DEPOIS destes. */
+const JKV0=AF.findIndex(a=>a.n==='Do Eco'&&a.k==='dmgP'&&a.dec),JKVN=12,JKVA=[395,386,366,361];
+function jkVelha(it){if(JKV0<0||it.u||!it.m.length)return false;const cabe=(m,s)=>{const i=m[0]-s,a=AF[JKV0+i];return i>=0&&i<JKVN&&a&&a.v[m[1]]?{ok:m[2]>=a.v[m[1]][0]-.051&&m[2]<=a.v[m[1]][1]+.051}:null};
+ const nota=(M,s)=>{let n=0;for(const m of M){const c=cabe(m,s);if(!c)return-1;n+=c.ok?2:1}return n},melhor=(M,S)=>{let b=null,v=0;for(const s of S){const n=nota(M,s);if(n>v){v=n;b=s}}return b};
+ let M=it.m,s=melhor(M,[JKV0,...JKVA]);/* melhorada já depois da mudança: só os atributos de fora da zona atual são antigos */if(s==null){M=it.m.filter(m=>m[0]<JKV0);s=melhor(M,JKVA)}
+ if(s==null||s===JKV0)return false;for(const m of M)m[0]+=JKV0-s;return true}
+/* percorre o save inteiro (Baú, heróis, Mercado, Mercador); um escalão que já não exista passa para o mais próximo, para a ficha abrir sempre */
+function jkVelhas(r){let n=0;const w=(x,p)=>{if(!x||typeof x!=='object'||p>9)return;if(Array.isArray(x)){for(const q of x)w(q,p+1);return}if(typeof x.b==='string'&&Array.isArray(x.m)&&BASE[x.b]){if(x.b==='jo_tempo'&&jkVelha(x))n++;if(!x.u&&x.m.some(m=>!Array.isArray(m)||!AF[m[0]]))x.m=x.m.filter(m=>Array.isArray(m)&&AF[m[0]]);if(!x.u)for(const m of x.m){const v=AF[m[0]].v;if(!v[m[1]])m[1]=Math.max(0,Math.min(v.length-1,m[1]|0))}return}for(const k in x)w(x[k],p+1)};
+ if(r)for(const k in r)if(k!=='wd'&&k!=='maps')w(r[k],0);return n}
+{const f0=fixSave;fixSave=function(o){const r=f0(o);jkVelhas(r);return r};if(typeof A!=='undefined'&&A&&A.stash)jkVelhas(A)}
