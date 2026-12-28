@@ -20,13 +20,13 @@ const bauPr=it=>{if(it.lk)return true;const t=tabDe(it);return!!(t&&t.p)};
 /* ---------- vender guarda as últimas peças para as poderes recomprar ---------- */
 function recG(it,v){const R=bt().rb;R.unshift({i:it,v});if(R.length>RBM)R.length=RBM}
 function venderL(L){let g=0;for(const i of L){const v=sellV(i);g+=v;recG(i,v)}A.gold+=g;const s=new Set(L);A.stash=A.stash.filter(i=>!s.has(i));return g}
-function desmL(L){const o={};for(const i of L){const q=salvage(i);for(const k in q)o[k]=(o[k]||0)+q[k]}for(const k in o)A.orb[k]=(A.orb[k]||0)+o[k];const s=new Set(L);A.stash=A.stash.filter(i=>!s.has(i));return Object.entries(o).map(([k,n])=>n+'× '+ORB[k].n).join('<br>')||'Não sobrou nada'}
+function desmL(L){const o={};for(const i of L){const q=salvage(i);for(const k in q)o[k]=(o[k]||0)+q[k]}for(const k in o)A.orb[k]=(A.orb[k]||0)+o[k];const s=new Set(L);A.stash=A.stash.filter(i=>!s.has(i));return[...Object.entries(o).map(([k,n])=>n+'× '+ORB[k].n),esTx()].filter(Boolean).join('<br>')||'Não sobrou nada'}
 const pcs=n=>n+(n===1?' peça':' peças');
 /* ---------- procura ---------- */
 const BTXC=new WeakMap();
 function bTexto(it){const b=BASE[it.b],k=JSON.stringify([it.m,it.ru,it.co,it.lk,it.nw,it.so,it.q,it.r]);const c=BTXC.get(it);if(c&&c.k===k)return c.t;const P=[itName(it),b.n,SLN[b.sl],SKN[slotKey(b)],b.w?WFN[b.f]+' '+(b.w.two?'duas maos':'uma mao'):'',RN[it.r],'nivel '+it.il];
  for(const m of it.m){P.push(modIt(it,m));if(!it.u)P.push('t'+(AF[m[0]].v.length-m[1]))}if(b.im)for(const i of b.im)P.push(modTxt(i[0],i[1]));for(const r of it.ru||[])if(RUNE[r])P.push(RUNE[r].n);
- if(it.lk)P.push('bloqueado');if(it.nw)P.push('novo');if(it.co)P.push('corrompido');if((it.so||0)>(it.ru||[]).filter(Boolean).length)P.push('encaixe vazio');if(it.q)P.push('qualidade');
+ if(it.lk)P.push('bloqueado');if(it.nw)P.push('novo');if(it.co)P.push('corrompido');if(it.ex)P.push('excecional');if((it.so||0)>(it.ru||[]).filter(Boolean).length)P.push('encaixe vazio');if(it.q)P.push('qualidade');
  const t=' '+semAc(P.filter(Boolean).join(' · ').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ')+' ';BTXC.set(it,{k,t});return t}
 /* várias palavras têm de bater todas; "-palavra" tira; "entre aspas" procura a frase */
 function bFiltro(q){const T=(semAc(q).match(/-?"[^"]*"|\S+/g)||[]).map(w=>{const n=w[0]==='-'&&w.length>1;if(n)w=w.slice(1);w=w.replace(/"/g,'');return{n,w:/^t\d+$/.test(w)?' '+w+' ':w}}).filter(t=>t.w);return t=>T.every(x=>t.includes(x.w)!==x.n)}
