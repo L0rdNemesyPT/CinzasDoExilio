@@ -66,6 +66,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/afixos.js` | Atributos que saem nos itens: peças, escalões, níveis e valores do Path of Exile 2 |
 | `js/mercado.js` | Mercado dos Exilados: oferta, vendas, encomendas, câmbio e avaliação de peças |
 | `js/joias.js` | Troca direta de Joias: Baú, Herói e árvore |
+| `js/orbes.js` | Orbe da Sorte e Orbe de Extração: regras, Estilhaços da Sorte, confirmação na Bancada e filtro |
 | `js/encaixes.js` | Encaixes como no PoE2: limites, Estilhaços, peças Excecionais e fila na ficha |
 | `js/novoatlas.js` | Novo Atlas: recomeça só o mapa e guarda tudo o resto |
 | `js/perigo.js` | Dificuldade do Atlas: curva das Pedras-Guia, níveis de Perigo, prémios e Únicos do Perigo |

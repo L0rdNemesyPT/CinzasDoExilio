@@ -10,7 +10,7 @@ const soMax=b=>maxSo(b)?b.sl==='peito'||b.w&&b.w.two?2:1:0;
 const ESTN=10,ESTP=2;let esG=0;
 {const s0=salvage;salvage=function(it){const o=s0(it);if(it.so>0){const n=ESTP*it.so;if(!esG)setTimeout(()=>esG=0);esG+=n;let t=(A.sa|0)+n;while(t>=ESTN){t-=ESTN;o.artif=(o.artif||0)+1}A.sa=t}return o}}
 /* texto do que se ganhou desde a última vez que se perguntou */
-const esTx=()=>{const n=esG;esG=0;return n?`${n}× Estilhaço do Artífice (tens ${A.sa|0} de ${ESTN})`:''};
+const esM=[()=>{const n=esG;esG=0;return n?`${n}× Estilhaço do Artífice (tens ${A.sa|0} de ${ESTN})`:''}],esTx=()=>esM.map(f=>f()).filter(Boolean).join('<br>');
 Object.defineProperty(ORB.artif,'d',{get:()=>`Abre um encaixe para runas. Peito e armas de duas mãos levam 2, o resto leva 1. Desmanchar uma peça com encaixes dá Estilhaços: 10 fazem um Orbe${typeof A!=='undefined'&&A?` (tens ${A.sa|0})`:''}.`,enumerable:true,configurable:true});
 /* ---------- peças Excecionais: Normais que passam um dos limites ---------- */
 const EXL=65,EXP=.012,EXN={so:'Um encaixe a mais do que esta peça costuma levar',q:'Qualidade acima do limite de 20%'};
