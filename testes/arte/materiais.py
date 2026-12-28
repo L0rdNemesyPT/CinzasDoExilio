@@ -40,6 +40,10 @@ for i,(k,mo,c) in enumerate((('rar','estrela','#ffd24a'),('pk','presas','#ff6a4a
 P=(0,0,0)
 m('g_tHero','orbe',(29,)) if 0 else None
 m('g_tLupa','coisa',(12,),(-.2,.1,0,1),c='#ffb040',c2='#a8d0ff',luz=False);m('g_tVisto','coisa',(13,),(-.2,.1,0,1),c='#ffb040',luz=False,CERA=[.02,.12,.035]);m('g_tLista','coisa',(14,1),(-.32,.16,-.10,1),c='#ffb040',luz=False);m('g_tGrade','coisa',(15,),(-.2,.14,0,1),c='#ff9a30',c2=SAF,luz=False,GEMA=g(RUB,1),JADE=[.03,.25,.08]);m('g_tSoma','coisa',(16,),(-.2,.14,0,1),c=RUB,luz=False);m('g_tCad','coisa',(17,),(-.3,.12,0,1),c='#ffb040',luz=False)
+# encaixes: aro e garras (camada de cima), um par por tipo de runa, e o vazio
+for i,(c,x) in enumerate((('#ffb040',{}),('#8fe0ff',dict(PEDRA=[.13,.13,.17])),('#ffe9a0',{}),('#ff3048',dict(FERRO=[.16,.05,.07])),('#ffb040',dict(COURO=[.16,.07,.035])),('#ffb040',dict(PEDRA=[.10,.085,.075])))):
+    m('so_'+str(i),'coisa',(19,i,0),(0,0,0,1),c=c,luz=False,seed=i,**x)
+    if i<5:m('so_g'+str(i),'coisa',(19,i,1),(0,0,0,1),c=c,luz=False,seed=i,**x)
 # medalhões: um por símbolo e cor da árvore
 import cv2,os
 os.makedirs('simb',exist_ok=True)

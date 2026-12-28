@@ -56,6 +56,16 @@ static void f_coisa(V p){V a=AB(p);switch(Q[0]){case 0:/* lingotes */for(int i=0
  for(int k=0;k<4;k++){V c=v(k&1?.50f:-.50f,k&2?.70f:-.70f,0);if(k!=1||Q[2])U(box(sub(p,c),v(.10f,.10f,.19f),.02f),Q[2]?OURO:BRONZE);}
  sub_mot(p,v(0,.14f,.16f),.36f,Q[1],0);for(int i=-1;i<=1;i++)U(ma(glifo(p.x-i*.24f,p.y+.52f,Q[9]+i+8,.0125f),fabsf(p.z-.14f)-.025f)*.7f,LUZ);
  if(Q[2])for(int s=-1;s<=1;s+=2)U(ell(sub(p,v(s*.50f,.14f,.15f)),v(.075f,.11f,.09f)),GEMA2);}break;
+ case 19:{/* encaixe: aro que recebe a runa. Q1: 0 runa, 1 antiga, 2 nobre, 3 núcleo, 4 ídolo, 5 vazio · Q2: só as garras que ficam por cima. Os quatro rebites dão às duas camadas o mesmo tamanho */
+  int f=Q[1],g=Q[2];int A_=f==1?PEDRA:f==2?OURO:f==4?OSSO:FERRO,B_=f==2?PRATA:f==3?OURO:f==4?COURO:f==1?FERRO:BRONZE;float r=l2(p.x,p.y);V k4=repz(p,4),d4=repz(rz(p,.7854f),4),k8=repz(p,8);
+  U(sph(sub(k4,v(0,.92f,.06f)),.082f),B_);
+  if(!g){U(ma(fabsf(r-.79f)-.125f,fabsf(p.z)-.12f)-.02f+(f==1?.05f*(fb(mul(p,6.f),3)-.4f):0),A_);U(torz(sub(p,v(0,0,.11f)),.655f,.052f),B_);U(torz(sub(p,v(0,0,.02f)),.90f,.035f),B_);U(ma(r-.66f,fabsf(p.z+.16f)-.03f),ESCURO);
+   if(f==1)U(ma(ma(fabsf(k8.x)-.020f,fabsf(r-.80f)-.065f),fabsf(p.z-.14f)-.02f),LUZ);
+   if(f==2)U(sph(sub(repz(p,12),v(0,.79f,.14f)),.052f),PRATA);
+   if(f==3){U(cap(k8,v(0,.80f,.10f),v(0,1.0f,.10f),.075f,.008f),FERRO);U(sph(sub(repz(rz(p,.3927f),8),v(0,.79f,.14f)),.045f),GEMA);}
+   if(f==4)U(cap(k8,v(0,.72f,.12f),v(0,.90f,.05f),.055f,.035f),COURO);
+   if(f==5){/* fundo: uma marca gravada, à espera da runa */float m=mi(ma(fabsf(p.x)-.030f,fabsf(p.y)-.30f),mi(ma(fabsf(p.x*.7071f+(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f),ma(fabsf(p.x*.7071f-(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f)));U(ma(m,fabsf(p.z+.12f)-.02f),PEDRA);}}
+  if(f!=5||g){U(cap(d4,v(0,.82f,.16f),v(0,.56f,.30f),.095f,.045f),B_);U(sph(sub(d4,v(0,.84f,.15f)),.105f),f==3?FERRO:A_==OSSO?OSSO:B_);}}break;
  }}
 /* 38 medalhão com o símbolo em relevo (desenho lido de um mapa de distâncias 64x64) */
 static float SMB[64*64];static float amo(float x,float y){float fo=ma(ma(fabsf(x),fabsf(y))-1,0);x=cl((x*.5f+.5f)*63,0,62.999f);y=cl((.5f-y*.5f)*63,0,62.999f);int i=x,j=y;float a=x-i,b=y-j;return mx(mx(SMB[j*64+i],SMB[j*64+i+1],a),mx(SMB[j*64+64+i],SMB[j*64+65+i],a),b)+fo;}
