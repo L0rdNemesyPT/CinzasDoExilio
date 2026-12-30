@@ -3,7 +3,7 @@
    O grupo vive na nuvem (nuvem/grupos.sql): quem está, quem está pronto e a dungeon que começou.
    Pergunta-se de vez em quando: 2 s com o grupo à espera, 20 s durante a dungeon, 25 s para saber se há convites.
    Começar = todos recebem os mesmos heróis, a mesma semente e a mesma hora; a luta (coop.js) corre em cada telemóvel. */
-let GP={g:null,c:[]},gpOf=0,gpRt=1e9,gpT=0,gpVai=false,gpQuer=false,gpK='',gpUlt='',gpMsg='',gpRes=null,gpAv='';
+let GP={g:null,c:[]},gpOf=0,gpRt=1e9,gpT=0,gpVai=false,gpQuer=false,gpK='',gpUlt='',gpMsg='',gpRes=null,gpAv='',gpTk=null,gpVi=0;
 const cpAgora=()=>Date.now()+gpOf,gpEu=()=>GP.g&&GP.g.m.find(m=>m.eu),gpLd=()=>{const e=gpEu();return!!(e&&e.l)},gpN=()=>GP.g?GP.g.m.length:0,cpConv=()=>CPX?CPX.eu>0:!!(CP&&CP.eu);
 const GPE={sem_conta:'Não há nenhuma conta com esse nome.',eu:'Esse és tu.',ja:'Já está no grupo.',cheio:'O grupo já tem 4 jogadores.',espera:'Demasiados pedidos. Espera uns minutos.',sem_grupo:'Já não estás em nenhum grupo.',passou:'Esse convite já não é válido.',lider:'Só quem lidera o grupo pode começar.',a_comecar:'O grupo já está a entrar.',falta:'Ainda falta alguém ficar pronto.',pac:'Não deu para enviar o teu herói.',rede:'Sem ligação. Vê se tens internet e tenta outra vez.'};
 /* resumo do herói para os outros verem: nome, classe, nível e o que se vê vestido */
@@ -13,14 +13,16 @@ const gpHerK=()=>{const H=Hc();return H?heroKey(H)+'|'+JSON.stringify([H.bar,H.a
 /* ---------- falar com a nuvem ---------- */
 async function gpPede(f,d={}){if(!nvSessao())return null;const tk=CT.t,t0=Date.now();try{const r=await nvRpc('gr_'+f,{p_token:tk,...d},12000),t1=Date.now();if(!CT||CT.t!==tk)return null;if(r.erro==='sessao'){nvExpira();return null}
   if(r.agora){const v=t1-t0;if(v<gpRt||v<250){gpRt=v;gpOf=r.agora-(t0+t1)/2}}if('c'in r&&!('pacs'in r)){const a=GP;GP={g:r.g||null,c:r.c||[]};gpMuda(a)}return r}catch(e){return{erro:'rede'}}}
-function gpMarca(ms){clearTimeout(gpT);gpT=0;if(!nvSessao()||document.hidden)return;gpT=setTimeout(gpVolta,ms??(GP.g?mode==='play'?20000:2000:25000))}
-async function gpVolta(){if(gpVai)return;if(!nvSessao()||document.hidden||!boot.ok||nvFim)return gpMarca(4000);if(!GP.g&&mode!=='home')return gpMarca(15000);gpVai=true;try{await gpPede('ver');if(GP.g&&GP.g.estado==='joga'&&gpLd()&&mode==='home'&&!starting&&gpUlt===GP.g.id+GP.g.partida&&!CP&&cpAgora()>GP.g.t0+5000)await gpPede('fim',{p_partida:GP.g.partida});if(GP.g&&mode==='home'&&gpQuer&&(gpHerK()!==gpK||!gpEu().p))await gpPronto()}finally{gpVai=false;gpMarca()}}
+function gpMarca(ms){clearTimeout(gpT);gpT=0;if(!nvSessao()||document.hidden)return;gpT=setTimeout(gpVolta,ms??(GP.g?mode==='play'?20000:2000:12000))}
+/* outra conta (ou nenhuma): o grupo que se via já não é o meu */
+function gpConta(){const t=CT&&CT.t||null;if(t===gpTk)return false;gpTk=t;GP={g:null,c:[]};gpQuer=false;gpK='';gpVi=0;return true}
+async function gpVolta(){if(gpVai)return;if(!nvSessao()||document.hidden||!boot.ok||nvFim)return gpMarca(4000);if(!GP.g&&mode!=='home')return gpMarca(15000);gpVai=true;try{gpConta();await gpPede('ver');gpVi=Date.now();if(GP.g&&GP.g.estado==='joga'&&gpLd()&&mode==='home'&&!starting&&gpUlt===GP.g.id+GP.g.partida&&!CP&&cpAgora()>GP.g.t0+5000)await gpPede('fim',{p_partida:GP.g.partida});if(GP.g&&mode==='home'&&gpQuer&&(gpHerK()!==gpK||!gpEu().p))await gpPronto()}finally{gpVai=false;gpMarca()}}
 /* envia o herói tal como está agora */
 async function gpPronto(){const k=gpHerK(),r=await gpPede('pronto',{p_pac:await gpFecha(cpPacote()),p_info:gpInfo()});if(r&&!r.erro)gpK=k;return r}
 async function gpFecha(t){let b=new TextEncoder().encode(t),v='0';if(window.CompressionStream)try{b=await stream(b,new CompressionStream('deflate-raw'));v='1'}catch(e){}let s='';for(const c of b)s+=String.fromCharCode(c);return'CINZAS'+v+'.'+btoa(s)}
 async function gpAbre(c){const m=/^CINZAS([01])\.([A-Za-z0-9+/=]+)$/.exec(String(c));if(!m)throw new Error('pacote');let b=Uint8Array.from(atob(m[2]),x=>x.charCodeAt(0));if(m[1]==='1')b=await stream(b,new DecompressionStream('deflate-raw'));if(b.length>3e6)throw new Error('pacote');return new TextDecoder().decode(b)}
 /* o que mudou desde a última resposta */
-function gpMuda(a){const g=GP.g;if(!g){if(a.g){gpQuer=false;gpK='';if(mode==='home'&&gpAv!=='sai')toast('Já não estás no grupo')}gpAv=''}else if(a.g&&a.g.id===g.id){for(const m of g.m)if(!a.g.m.some(q=>q.n===m.n))toast(esc(m.n)+' entrou no grupo');for(const m of a.g.m)if(!g.m.some(q=>q.n===m.n))toast(esc(m.n)+' saiu do grupo')}
+function gpMuda(a){const g=GP.g;/* voltei a abrir o jogo já pronto: o herói tem de ir outra vez se mudar */if(g&&!a.g&&gpEu()&&gpEu().p)gpQuer=true;if(!g){if(a.g){gpQuer=false;gpK='';if(mode==='home'&&gpAv!=='sai')toast('Já não estás no grupo')}gpAv=''}else if(a.g&&a.g.id===g.id){for(const m of g.m)if(!a.g.m.some(q=>q.n===m.n))toast(esc(m.n)+' entrou no grupo');for(const m of a.g.m)if(!g.m.some(q=>q.n===m.n))toast(esc(m.n)+' saiu do grupo')}
  const nv=GP.c.find(c=>!a.c.some(q=>q.g===c.g));if(nv&&mode==='home'&&!nvFim){if(!popK&&!starting)gpConvite(nv);else toast('Convite para um grupo','De '+esc(nv.n)+'. Está no menu Grupo')}
  if(JSON.stringify([a.g&&{...a.g},a.c])!==JSON.stringify([g,GP.c]))gpRe();gpBot();
  if(g&&g.estado==='joga'&&gpUlt!==g.id+g.partida){const e=gpEu();if(e&&e.p&&mode==='home'&&!starting&&g.t0>cpAgora()-240000)gpEntra(g)}}
@@ -37,7 +39,7 @@ const run0c=run;run=async function(def,map){if(CPX||gpN()<2)return run0c(def,map
 function gpFim(){const n=CP?CP.part:GP.g&&GP.g.partida;if(GP.g&&n)gpPede('fim',{p_partida:n}).then(()=>gpMarca(1200))}
 {const s0=startDungeon;startDungeon=function(H,def,map){const x=CPX,g=s0(H,def,map);if(CP&&x){CP.part=x.part;for(const p of CP.P){p.hk='h'+lookOf(p.H);p.hL=ofLeve(p.H);EMODEL[p.hk]=heroFn(p.H);const w=p.H.ws;if(w&&w.arma){const H2={c:p.H.c,eq:{...p.H.eq,arma:w.arma,mao:w.mao}};p.hk2='h'+lookOf(H2);p.hL2=ofLeve(H2);EMODEL[p.hk2]=heroFn(H2)}p.px.m=p.hk}CPHK.push(...CP.P.flatMap(p=>[p.hk,p.hk2]).filter(Boolean));document.body.dataset.cp='1'}return g};
  /* ao voltar a casa acaba-se o modo de grupo */
- const h0=goHome;goHome=function(){if(CP&&!starting){gpFim();CP=null;delete document.body.dataset.cp;for(const k of CPHK.splice(0))delete EMODEL[k]}const r=h0.apply(this,arguments);gpBot();gpMarca(GP.g?600:undefined);return r};
+ const h0=goHome;goHome=function(){if(CP&&!starting){gpFim();CP=null;delete document.body.dataset.cp;for(const k of CPHK.splice(0))delete EMODEL[k]}const r=h0.apply(this,arguments);gpConta();gpBot();gpMarca(GP.g||Date.now()-gpVi>9000?600:undefined);return r};
  const f0=finish;finish=function(){if(!CP)return f0();cpFecha();gpRes=cpResumo();return f0()};
  const e0=endRun;endRun=function(){if(!CP)return e0();const rep=A.cfg.rep;A.cfg.rep=0;try{e0()}finally{A.cfg.rep=rep}const d0=endRun.draw;endRun.draw=()=>{d0();gpPoeFim()};gpPoeFim()}}
 const CPHK=[];
