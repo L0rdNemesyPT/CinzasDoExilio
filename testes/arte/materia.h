@@ -66,6 +66,8 @@ static void f_coisa(V p){V a=AB(p);switch(Q[0]){case 0:/* lingotes */for(int i=0
    if(f==4)U(cap(k8,v(0,.72f,.12f),v(0,.90f,.05f),.055f,.035f),COURO);
    if(f==5){/* fundo: uma marca gravada, à espera da runa */float m=mi(ma(fabsf(p.x)-.030f,fabsf(p.y)-.30f),mi(ma(fabsf(p.x*.7071f+(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f),ma(fabsf(p.x*.7071f-(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f)));U(ma(m,fabsf(p.z+.12f)-.02f),PEDRA);}}
   if(f!=5||g){U(cap(d4,v(0,.82f,.16f),v(0,.56f,.30f),.095f,.045f),B_);U(sph(sub(d4,v(0,.84f,.15f)),.105f),f==3?FERRO:A_==OSSO?OSSO:B_);}}break;
+ case 21:{/* grupo: três elmos, um à frente e dois atrás. */static const float E_[3][5]={{0,-.22f,.42f,1.55f,0},{-.46f,.14f,-.40f,1.80f,-.35f},{.46f,.14f,-.40f,1.80f,.35f}};static const int S_[3]={2,1,4};
+  for(int i=0;i<3;i++){V q=mul(ry(sub(p,v(E_[i][0],E_[i][1],E_[i][2])),E_[i][4]),E_[i][3]);float d0=D;int m0=M,t=A1;D=1e9f;A1=S_[i];elmo(q);A1=t;float d=D/E_[i][3];int m1=M;D=d0;M=m0;U(d,m1);}}break;
  case 20:{/* encaixe das Joias da árvore: losango com garras a meio dos lados. Q1: 0 por ativar, 1 vazio, 2 Joia, 3 Único, 4 Joia do Tempo · Q2: só as garras */
   int f=Q[1],g=Q[2];int A_=f==0?FERRO:f==3?OURO:f==4?ESCURO:PRATA,B_=f==0?FERRO:f==3?BRONZE:f==4?PRATA:OURO;V a=rz(p,.7854f),k4=repz(p,4),d4=repz(rz(p,.7854f),4);float q=smax(fabsf(a.x),fabsf(a.y),.10f);
   U(sph(sub(k4,v(0,.93f,.05f)),f>1?.10f:.08f),B_);U(cap(k4,v(0,.93f,.05f),v(0,1.08f,.03f),.055f,.012f),B_);

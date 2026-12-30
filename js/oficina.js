@@ -38,7 +38,7 @@ function ofLimpa(){RAW.clear();OF.feito.clear();OF.mal.clear();for(let i=0;i<7;i
 const OFF={E:['w0','a1'],R:['i','w1','w2','w3','a0','a2'],M:['w0.5','w1.5','w2.5','w3.5','a0.5','a1.5']},ofG=f=>f.length>2?'M':OFF.E.includes(f)?'E':OFF.R.includes(f)?'R':null;
 const ofLeve=H=>({c:H.c,eq:Object.fromEntries(['arma','peito','elmo','mao','luvas','botas'].filter(k=>H.eq[k]).map(k=>[k,{b:H.eq[k].b,u:H.eq[k].u,r:H.eq[k].r}]))});
 /* de que modelo é esta figura; null = não se sabe explicar ao Worker, desenha-se aqui */
-function ofMod(k){const g=G||OF.G;if(g&&k===g.hk&&g.hL)return['h',g.hL];if(g&&k===g.hk2&&g.hL2)return['h',g.hL2];if(k==='gd')return['e','esqueleto'];if(EMODEL[k])return['e',k];if(k.startsWith('fm')&&FORM[k.slice(2)])return['fm',k.slice(2)];if(k[0]==='B'&&BMOD[k.slice(1)])return['B',k.slice(1)];return null}
+function ofMod(k){const g=G||OF.G;if(CP){const p=CP.P.find(p=>p.hk===k||p.hk2===k);if(p)return['h',k===p.hk?p.hL:p.hL2]}if(g&&k===g.hk&&g.hL)return['h',g.hL];if(g&&k===g.hk2&&g.hL2)return['h',g.hL2];if(k==='gd')return['e','esqueleto'];if(EMODEL[k])return['e',k];if(k.startsWith('fm')&&FORM[k.slice(2)])return['fm',k.slice(2)];if(k[0]==='B'&&BMOD[k.slice(1)])return['B',k.slice(1)];return null}
 /* pede um grupo de poses de uma figura numa direção, se ainda faltar alguma */
 function ofFig(k,d,g,p){const m=ofMod(k);if(!m)return null;if(OFF[g].every(f=>{const q=`u|${k}|${d}|${f}`;return SPR.has(q)||RAW.has(q)||ANX.has(k+'|'+f)}))return null;const id=`u|${k}|${d}|${g}`;OF.feito.delete(id);return ofPede({id,t:'u',k,d,g,m},p)}
 {const s0=spr;spr=function(key,fn,opt){const s=SPR.get(key);if(s)return s;const r=RAW.get(key);if(!r)return s0(key,fn,opt);RAW.delete(key);const q=ofDe(r);SPR.set(key,q);return q}}
@@ -55,7 +55,7 @@ function ofFig(k,d,g,p){const m=ofMod(k);if(!m)return null;if(OFF[g].every(f=>{c
 /* os pedidos feitos durante uma imagem seguem todos juntos no fim dela */
 let ofV=0;const ofVai=()=>{if(!ofV){ofV=1;Promise.resolve().then(()=>{ofV=0;ofReparte()})}};
 /* com poucos Workers, o jogo também desenha figuras enquanto espera, começando pelo fim da fila; para assim que ela acaba */
-async function ofAjuda(g,vai){if(OF.w.length>2)return;let t=performance.now();while(vai()&&ofOn()){let i=OF.f[1].length-1;while(i>=0&&OF.f[1][i].t!=='u')i--;if(i<0){await sleep(20);continue}const j=OF.f[1].splice(i,1)[0];if(OF.p.get(j.id)!==j)continue;const m=j.m,fn=j.k===g.hk?g.hfn:m[0]==='fm'?FORM[m[1]]:m[0]==='B'?BMOD[m[1]]:m[0]==='e'?EMODEL[m[1]]:g.hfn2;for(const f of OFF[j.g]){unitSpr(j.k,fn,j.d,f);if(performance.now()-t>40){await sleep(0);t=performance.now()}}OF.p.delete(j.id);OF.feito.add(j.id);ofAvisa()}}
+async function ofAjuda(g,vai){if(OF.w.length>2)return;let t=performance.now();while(vai()&&ofOn()){let i=OF.f[1].length-1;while(i>=0&&OF.f[1][i].t!=='u')i--;if(i<0){await sleep(20);continue}const j=OF.f[1].splice(i,1)[0];if(OF.p.get(j.id)!==j)continue;const m=j.m,fn=j.k===g.hk?g.hfn:m[0]==='h'&&EMODEL[j.k]?EMODEL[j.k]:m[0]==='fm'?FORM[m[1]]:m[0]==='B'?BMOD[m[1]]:m[0]==='e'?EMODEL[m[1]]:g.hfn2;for(const f of OFF[j.g]){unitSpr(j.k,fn,j.d,f);if(performance.now()-t>40){await sleep(0);t=performance.now()}}OF.p.delete(j.id);OF.feito.add(j.id);ofAvisa()}}
 /* ---------- entrar ---------- */
 /* prepara a dungeon: espera pelo chão, pelo herói e pelo que está à volta dele; o resto chega enquanto se joga */
 async function ofEntra(g,H,H2,f){const m=g.map,D=(x,y)=>Math.hypot(x-g.h.x,y-g.h.y),PT=17;OF.G=g;g.hL=ofLeve(H);if(H2)g.hL2=ofLeve(H2);const E=[],e=i=>{if(i)E.push(i)},dirs=[0,1,2,3,4,5,6,7];
@@ -68,7 +68,7 @@ async function ofEntra(g,H,H2,f){const m=g.map,D=(x,y)=>Math.hypot(x-g.h.x,y-g.h
  const O=new Map();for(const d of m.deco){const n=pgOn()&&PVD.test(d.k)?hash(d.x*2+3|0,d.y*2+11|0)*6|0:0,k=`d|${d.k}|${d.v}|${n}`,z=D(d.x,d.y),q=O.get(k);if(!q||z<q[1])O.set(k,[d,z])}for(const[k,[d,z]]of[...O].sort((a,b)=>a[1][1]-b[1][1])){const i=ofPede({id:k,t:'d',o:{k:d.k,v:d.v,x:d.x,y:d.y}},z<PT?1:2);if(z<PT)e(i)}
  for(const o of g.ob)if(o.k!=='qst'&&OBM[o.k])for(const s of[0,1])if(typeof(o.vr||'')!=='object')ofPede({id:`ob|${o.k}|${s}|${o.vr||''}`,t:'o',k:o.k,s,r:o.vr},2);
  /* monstros: os da primeira sala já, os outros por ordem de distância */
- const K=new Map();for(const u of[...g.mobs,...g.gd]){const k=u.boss?'B'+u.bk:u.m||u.k;if(k)K.set(k,Math.min(K.get(k)??1e9,g.gd.includes(u)?0:D(u.x,u.y)))}const KL=[...K].sort((a,b)=>a[1]-b[1]);
+ const K=new Map();const gds=cpFigs(g);for(const u of[...g.mobs,...gds]){const k=u.boss?'B'+u.bk:u.m||u.k;if(k)K.set(k,Math.min(K.get(k)??1e9,gds.includes(u)?0:D(u.x,u.y)))}const KL=[...K].sort((a,b)=>a[1]-b[1]);
  for(const[k,z]of KL)for(const d of dirs){const i=ofFig(k,d,'E',z<PT?1:3);if(z<PT)e(i)}
  for(const k of new Set(H.bar.map(b=>b&&SK[b.id].fm).filter(Boolean)))for(const c of'ER')for(const d of dirs)ofFig('fm'+k,d,c,3);if(H2)for(const c of'ER')for(const d of dirs)ofFig(g.hk2,d,c,3);
  for(const[k]of KL)for(const d of dirs)ofFig(k,d,'R',5);if(anOn())for(const d of dirs)ofFig(g.hk,d,'M',3);

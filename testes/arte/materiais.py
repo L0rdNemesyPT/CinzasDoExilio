@@ -48,6 +48,8 @@ for i,(c,x) in enumerate((('#ffb040',{}),('#8fe0ff',dict(PEDRA=[.13,.13,.17])),(
 for i,(c,x) in enumerate((('#8a7a6a',{}),('#c8a0ff',{}),('#ffd060',{}),('#ff7a28',{}),('#ff8ae0',dict(ESCURO=[.10,.05,.12])))):
     m('js_'+str(i),'coisa',(20,i,0),(0,0,0,1),c=c,luz=False,seed=i,**x)
     if i>1:m('js_g'+str(i),'coisa',(20,i,1),(0,0,0,1),c=c,luz=False,seed=i,**x)
+# o botão do Grupo
+m('mgrupo','coisa',(21,),(-.10,.08,0,1),c='#4ac8ff',luz=False)
 # medalhões: um por símbolo e cor da árvore
 import cv2,os
 os.makedirs('simb',exist_ok=True)
