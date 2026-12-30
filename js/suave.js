@@ -13,7 +13,7 @@ function bevel(p,x,y,z,wl){const m=p.m,B=p.bb,s=Math.hypot(m[0],m[3],m[6])||1;le
  else if(p.k===3){const r=bvRaio(Math.min(B[3]-B[0],B[4]-B[1],B[5]-B[2]),s,.3);if(!(r>0))return 0;const a=NX,b=NY,c=NZ;for(const P of p.ex){if(P[0]*a+P[1]*b+P[2]*c>.99)continue;const d=P[3]-(P[0]*x+P[1]*y+P[2]*z);if(d<r){const f=w(Math.max(0,d),r);NX+=P[0]*f;NY+=P[1]*f;NZ+=P[2]*f;q=Math.max(q,f)}}}
  return q}
 /* os bicos das caixas no contorno também se arredondam (só onde as duas faces vizinhas estão de costas para a câmara) */
-function bico(p,x,y,z,nx,ny,nz){if(p.k)return false;const m=p.m,B=p.bb,s=Math.hypot(m[0],m[3],m[6])||1,r=bvRaio(Math.min(B[3]-B[0],B[4]-B[1],B[5]-B[2]),s,.3);if(!(r>0))return false;const n=[nx,ny,nz],P=[x,y,z];let q=0,c=0;for(let a=0;a<3;a++){if(Math.abs(n[a])>.5)continue;const u=P[a]-B[a],v=B[a+3]-P[a],d=Math.min(u,v),g=v<u?1:-1;if(d>=r)return false;if((m[a]*V[0]+m[a+3]*V[1]+m[a+6]*V[2])*g>.04*s)return false;q+=(r-d)*(r-d);c++}return c===2&&q>r*r}
+function bico(p,x,y,z,nx,ny,nz){if(p.k||p.mat.tp)return false;const m=p.m,B=p.bb,s=Math.hypot(m[0],m[3],m[6])||1,r=bvRaio(Math.min(B[3]-B[0],B[4]-B[1],B[5]-B[2]),s,.3);if(!(r>0))return false;const n=[nx,ny,nz],P=[x,y,z];let q=0,c=0;for(let a=0;a<3;a++){if(Math.abs(n[a])>.5)continue;const u=P[a]-B[a],v=B[a+3]-P[a],d=Math.min(u,v),g=v<u?1:-1;if(d>=r)return false;if((m[a]*V[0]+m[a+3]*V[1]+m[a+6]*V[2])*g>.04*s)return false;q+=(r-d)*(r-d);c++}return c===2&&q>r*r}
 function renderS(g,o={}){const BV=GR.bv===1,SM=GR.sm===1,wl=!!o.wl;
  let a=1e9,b=-1e9,c=1e9,d=-1e9;const P=g.p,sh=o.shadow!==0,q0=o.q||11,qz=SM?Math.max(3,Math.round(q0*.45)):q0;
  for(const p of P){a=Math.min(a,p.s[0]);b=Math.max(b,p.s[1]);c=Math.min(c,p.s[2]);d=Math.max(d,p.s[3]);if(sh&&!p.mat.glow){a=Math.min(a,p.sh[0]);b=Math.max(b,p.sh[1]);c=Math.min(c,p.sh[2]);d=Math.max(d,p.sh[3])}}
@@ -29,6 +29,7 @@ function renderS(g,o={}){const BV=GR.bv===1,SM=GR.sm===1,wl=!!o.wl;
   Q[k]=q;Z[k]=T;q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;
   /* o grão do material: média com os pontos vizinhos da mesma face */
   if(SM&&!q.mat.glow){const s=Math.hypot(q.m[0],q.m[3],q.m[6])||1,e=.017/s,X=Math.abs(nx),Y=Math.abs(ny),Zz=Math.abs(nz),u=X>Y&&X>Zz?1:0,v=Zz>X&&Zz>Y?1:0;for(const[f,h]of[[1,1],[-1,1],[1,-1],[-1,-1]]){q.mat(lx+(u?0:f*e),ly+(u?f*e:v?h*e:0),lz+(v?0:h*e),nx,ny,nz);r+=CR;gg+=CG;bb+=CB}r/=5;gg/=5;bb/=5}
+  if(o.en){CR=r;CG=gg;CB=bb;oVelho(q,lx,ly,lz,nx,ny,nz,ox-V[0]*T,oy-V[1]*T,oz-V[2]*T);r=CR;gg=CG;bb=CB}
   A[k*3]=r;A[k*3+1]=gg;A[k*3+2]=bb;const m=q.m,W3=()=>{const a=m[0]*NX+m[1]*NY+m[2]*NZ,b=m[3]*NX+m[4]*NY+m[5]*NZ,c=m[6]*NX+m[7]*NY+m[8]*NZ,l=Math.hypot(a,b,c)||1;return[a/l,b/l,c/l]};
   NX=nx;NY=ny;NZ=nz;const w0=W3();let w1=w0;if(BV&&!q.mat.glow){NX=nx;NY=ny;NZ=nz;E[k]=bevel(q,lx,ly,lz,wl);if(E[k])w1=W3()}N[k*3]=w1[0];N[k*3+1]=w1[1];N[k*3+2]=w1[2];
   if(q.mat.glow)continue;const X0=ox-V[0]*T,Y0=oy-V[1]*T,Z0=oz-V[2]*T,nd=w0[0]*L[0]+w0[1]*L[1]+w0[2]*L[2];let s=nd>0?1:0;
