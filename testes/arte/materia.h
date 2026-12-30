@@ -66,6 +66,15 @@ static void f_coisa(V p){V a=AB(p);switch(Q[0]){case 0:/* lingotes */for(int i=0
    if(f==4)U(cap(k8,v(0,.72f,.12f),v(0,.90f,.05f),.055f,.035f),COURO);
    if(f==5){/* fundo: uma marca gravada, à espera da runa */float m=mi(ma(fabsf(p.x)-.030f,fabsf(p.y)-.30f),mi(ma(fabsf(p.x*.7071f+(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f),ma(fabsf(p.x*.7071f-(p.y-.10f)*.7071f)-.028f,l2(p.x,p.y-.10f)-.20f)));U(ma(m,fabsf(p.z+.12f)-.02f),PEDRA);}}
   if(f!=5||g){U(cap(d4,v(0,.82f,.16f),v(0,.56f,.30f),.095f,.045f),B_);U(sph(sub(d4,v(0,.84f,.15f)),.105f),f==3?FERRO:A_==OSSO?OSSO:B_);}}break;
+ case 20:{/* encaixe das Joias da árvore: losango com garras a meio dos lados. Q1: 0 por ativar, 1 vazio, 2 Joia, 3 Único, 4 Joia do Tempo · Q2: só as garras */
+  int f=Q[1],g=Q[2];int A_=f==0?FERRO:f==3?OURO:f==4?ESCURO:PRATA,B_=f==0?FERRO:f==3?BRONZE:f==4?PRATA:OURO;V a=rz(p,.7854f),k4=repz(p,4),d4=repz(rz(p,.7854f),4);float q=smax(fabsf(a.x),fabsf(a.y),.10f);
+  U(sph(sub(k4,v(0,.93f,.05f)),f>1?.10f:.08f),B_);U(cap(k4,v(0,.93f,.05f),v(0,1.08f,.03f),.055f,.012f),B_);
+  if(!g){U((ma(fabsf(q-.575f)-.095f,fabsf(p.z)-.12f)-.02f)*.8f,A_);U((l2(q-.470f,p.z-.12f)-.045f)*.8f,B_);U((l2(q-.665f,p.z-.05f)-.030f)*.8f,B_);U(ma(q-.48f,fabsf(p.z+.16f)-.03f),ESCURO);
+   if(f==1){/* fundo: uma gema por preencher, só o contorno */float m=fabsf(ma(fabsf(p.x)*.80f+fabsf(p.y)*.62f,0)-.20f)-.022f;m=mi(m,ma(fabsf(p.y-.06f)-.018f,fabsf(p.x)-.20f));U(ma(m,fabsf(p.z+.12f)-.02f)*.8f,LUZ);}
+   if(f==2)for(int s=-1;s<=1;s+=2)U(sph(sub(d4,v(s*.27f,.575f,.13f)),.045f),OURO);
+   if(f==3){for(int s=-1;s<=1;s+=2)U(cap(d4,v(s*.20f,.60f,.10f),v(s*.36f,.78f,.06f),.055f,.012f),OURO);U(sph(sub(k4,v(0,.80f,.13f)),.065f),GEMA);}
+   if(f==4){for(int s=-1;s<=1;s+=2)U(ma(ma(fabsf(d4.x-s*.25f)-.09f,fabsf(d4.y-.575f)-.022f),fabsf(p.z-.14f)-.025f),LUZ);U(cap(d4,v(0,.62f,.08f),v(0,.86f,.05f),.07f,.010f),PRATA);}}
+  if(f>1){U(cap(d4,v(0,.62f,.16f),v(0,.37f,.30f),.090f,.045f),B_);U(sph(sub(d4,v(0,.63f,.15f)),.10f),B_);}}break;
  }}
 /* 38 medalhão com o símbolo em relevo (desenho lido de um mapa de distâncias 64x64) */
 static float SMB[64*64];static float amo(float x,float y){float fo=ma(ma(fabsf(x),fabsf(y))-1,0);x=cl((x*.5f+.5f)*63,0,62.999f);y=cl((.5f-y*.5f)*63,0,62.999f);int i=x,j=y;float a=x-i,b=y-j;return mx(mx(SMB[j*64+i],SMB[j*64+i+1],a),mx(SMB[j*64+64+i],SMB[j*64+65+i],a),b)+fo;}

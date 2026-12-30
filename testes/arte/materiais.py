@@ -44,6 +44,10 @@ m('g_tLupa','coisa',(12,),(-.2,.1,0,1),c='#ffb040',c2='#a8d0ff',luz=False);m('g_
 for i,(c,x) in enumerate((('#ffb040',{}),('#8fe0ff',dict(PEDRA=[.13,.13,.17])),('#ffe9a0',{}),('#ff3048',dict(FERRO=[.16,.05,.07])),('#ffb040',dict(COURO=[.16,.07,.035])),('#ffb040',dict(PEDRA=[.10,.085,.075])))):
     m('so_'+str(i),'coisa',(19,i,0),(0,0,0,1),c=c,luz=False,seed=i,**x)
     if i<5:m('so_g'+str(i),'coisa',(19,i,1),(0,0,0,1),c=c,luz=False,seed=i,**x)
+# encaixes das Joias na árvore: por ativar, vazio, Joia, Único e Joia do Tempo (js_g = garras, a camada de cima)
+for i,(c,x) in enumerate((('#8a7a6a',{}),('#c8a0ff',{}),('#ffd060',{}),('#ff7a28',{}),('#ff8ae0',dict(ESCURO=[.10,.05,.12])))):
+    m('js_'+str(i),'coisa',(20,i,0),(0,0,0,1),c=c,luz=False,seed=i,**x)
+    if i>1:m('js_g'+str(i),'coisa',(20,i,1),(0,0,0,1),c=c,luz=False,seed=i,**x)
 # medalhões: um por símbolo e cor da árvore
 import cv2,os
 os.makedirs('simb',exist_ok=True)
