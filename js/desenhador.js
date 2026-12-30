@@ -4,8 +4,8 @@
    Recebe pedidos de oficina.js, procura primeiro no que ficou guardado neste aparelho (IndexedDB) e só desenha o que faltar.
    O resultado é, píxel a píxel, o que o jogo faria sozinho.
    VD muda quando muda algum ficheiro de desenho (testes/versao.js trata disso) e deita fora o que estava guardado. */
-/*VD*/const VD='7ca441de64';/*FIMVD*/
-const DZL=['render','graficos','oclusao','relevo','models','suave','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','habil','look','draw','efeitos','som','look3','atlas','itens','heroi','monstros','cenario','ruido','efeitos2','particulas','rasto','procedural','eventosd','ascendd','habpoed','vila','temploui','animar','reflexos','objetos'];
+/*VD*/const VD='599ec926d5';/*FIMVD*/
+const DZL=['render','graficos','oclusao','relevo','models','suave','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','habil','look','draw','efeitos','som','look3','atlas','itens','heroi','monstros','cenario','ruido','efeitos2','particulas','rasto','procedural','eventosd','ascendd','habpoed','vila','temploui','animar','reflexos','objetos','corpos'];
 /* aqui não há página: umas folhas a fingir guardam os píxeis; tudo o resto da página não faz nada */
 (()=>{const nada=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='length'?0:nada(),set:()=>true,apply:()=>nada(),construct:()=>nada()});
  class Folha{constructor(c){this.canvas=c}createImageData(w,h){return{width:w,height:h,data:new Uint8ClampedArray(w*h*4)}}putImageData(im){this.canvas.im=im}
@@ -28,7 +28,7 @@ async function dzToca(ids){const db=await dzAbre();if(!db||!ids.length)return;tr
 /* deita fora o de versões antigas e, passando o limite, o que não é usado há mais tempo */
 async function dzLimpa(){const db=await dzAbre();if(!db)return;try{const m=db.transaction('m').objectStore('m'),[K,Q]=await Promise.all([dzP(m.getAllKeys()),dzP(m.getAll())]);let n=0;const fora=[],L=[];K.forEach((k,i)=>{if(!k.startsWith(VD+'|'))fora.push(k);else{L.push([k,...Q[i]]);n+=Q[i][1]}});L.sort((a,b)=>a[1]-b[1]);while(n>DZMAX&&L.length){const q=L.shift();n-=q[2];fora.push(q[0])}if(!fora.length)return;const t=db.transaction(['s','m'],'readwrite');for(const k of fora){t.objectStore('s').delete(k);t.objectStore('m').delete(k)}}catch(e){}}
 /* ---------- fazer ---------- */
-const DZF={E:['w0','a1'],R:['i','w1','w2','w3','a0','a2'],M:['w0.5','w1.5','w2.5','w3.5','a0.5','a1.5']};
+const DZF={E:['w0','a1'],R:['i','w1','w2','w3','a0','a2'],M:['w0.5','w1.5','w2.5','w3.5','a0.5','a1.5'],D:['d0','d1','d2']};
 const dzMod=m=>m[0]==='h'?heroFn(m[1]):m[0]==='fm'?FORM[m[1]]:m[0]==='B'?BMOD[m[1]]:EMODEL[m[1]];
 function dzFaz(j){SPR.clear();RUW.clear();RUT.clear();ANL.length=0;const S=[],x=[];
  if(j.t==='u'){const fn=dzMod(j.m);if(!fn)throw Error('sem modelo '+j.k);for(const f of DZF[j.g])if(f.length>2){if(!anFaz(j.k,fn,j.d,f))x.push(j.k+'|'+f)}else unitSpr(j.k,fn,j.d,f)}

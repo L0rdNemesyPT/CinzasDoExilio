@@ -6,7 +6,7 @@
    - Enquanto uma pose não chega, a figura mostra outra que já tenha.
    Se os Workers não existirem ou falharem, o jogo desenha tudo sozinho, como antes. */
 const OF={ok:0,w:[],f:[[],[],[],[],[],[],[],[]],p:new Map(),feito:new Set(),mal:new Set(),ouve:new Set(),n:0,g:0},RAW=new Map();
-const ofOn=()=>OF.ok===1,ofSig=()=>`${GR.bv}${GR.sm}${nmQuer()?1:0}${aoOn()?1:0}`;
+const ofOn=()=>OF.ok===1,ofSig=()=>`${GR.bv}${GR.sm}${nmQuer()?1:0}${aoOn()?1:0}${GR.pe?1:0}`;
 function ofFolha(w,h,D){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.putImageData(new ImageData(D,w,h),0,0);return c}
 const ofDe=r=>{const N=r.w*r.h*4;return{c:ofFolha(r.w,r.h,new Uint8ClampedArray(r.b,r.o,N)),ax:r.ax,ay:r.ay,w:r.w,h:r.h,...(r.n?{n:ofFolha(r.w,r.h,new Uint8ClampedArray(r.b,r.o+N,N))}:{})}};
 /* junta desenhador.js e os ficheiros da sua lista num só programa */
@@ -24,7 +24,7 @@ function ofChega(o,d){if(d.pronto){o.livre=1;if(OF.ok===2){OF.ok=1;ofSons()}ofRe
  if(!j||OF.p.get(d.id)!==j)return;/* mudaram os gráficos entretanto: já não serve */if(d.sig!==ofSig()){OF.p.delete(d.id);ofAvisa();return}if(d.erro){ofErro(j);return}
  for(const[k,ax,ay,w,h,n,b]of d.h)if(!SPR.has(k)&&!RUW.has(k.slice(3))&&!RUT.has(k.slice(3)))RAW.set(k,{ax,ay,w,h,n,o:b,b:d.b});for(const x of d.x||[])ANX.add(x);OF.p.delete(d.id);OF.feito.add(d.id);OF.n++;OF.g+=d.g;ofAvisa()}
 /* junta pedidos em pequenos lotes; o mais urgente vai sempre primeiro */
-function ofReparte(){if(!ofOn())return;const cfg=['ru','lz','ao','bv','sm','an','pg','ag','fx'],gr=Object.fromEntries(cfg.map(k=>[k,GR[k]]));for(const o of OF.w){if(!o.livre||o.morto)continue;const L=[];let p=-1;for(let i=0;i<8&&L.length<4;i++)while(OF.f[i].length&&L.length<4){if(p<0)p=i;if(i!==p&&i>1)break;const j=OF.f[i].shift();if(OF.p.get(j.id)!==j)continue;L.push(j);if(j.t==='t')break}
+function ofReparte(){if(!ofOn())return;const cfg=['ru','lz','ao','bv','sm','an','pg','ag','fx','pe'],gr=Object.fromEntries(cfg.map(k=>[k,GR[k]]));for(const o of OF.w){if(!o.livre||o.morto)continue;const L=[];let p=-1;for(let i=0;i<8&&L.length<4;i++)while(OF.f[i].length&&L.length<4){if(p<0)p=i;if(i!==p&&i>1)break;const j=OF.f[i].shift();if(OF.p.get(j.id)!==j)continue;L.push(j);if(j.t==='t')break}
   if(!L.length)return;o.livre=0;o.L=L.slice();o.k.postMessage({L,gr,nm:nmQuer()?1:0,sig:ofSig()})}}
 /* devolve a chave do pedido; quem já o fez ou já o pediu não repete */
 function ofPede(j,p){const v=OF.p.get(j.id);if(v){if(p<v.pr){const i=OF.f[v.pr].indexOf(v);if(i>=0){OF.f[v.pr].splice(i,1);v.pr=p;OF.f[p].push(v)}}return j.id}if(OF.feito.has(j.id)||OF.mal.has(j.id))return j.id;j.pr=p;OF.p.set(j.id,j);OF.f[p].push(j);return j.id}
@@ -35,7 +35,7 @@ async function ofPronta(){if(OF.ok===0)ofLiga();for(let i=0;i<80&&OF.ok===2;i++)
 /* ao entrar noutra dungeon, o que sobrou da anterior deixa de interessar */
 function ofLimpa(){RAW.clear();OF.feito.clear();OF.mal.clear();for(let i=0;i<7;i++){for(const j of OF.f[i])OF.p.delete(j.id);OF.f[i].length=0}for(const o of OF.w)for(const j of o.L)if(j.t!=='s')OF.p.delete(j.id)}
 /* ---------- figuras ---------- */
-const OFF={E:['w0','a1'],R:['i','w1','w2','w3','a0','a2'],M:['w0.5','w1.5','w2.5','w3.5','a0.5','a1.5']},ofG=f=>f.length>2?'M':OFF.E.includes(f)?'E':OFF.R.includes(f)?'R':null;
+const OFF={E:['w0','a1'],R:['i','w1','w2','w3','a0','a2'],M:['w0.5','w1.5','w2.5','w3.5','a0.5','a1.5'],D:['d0','d1','d2']},ofG=f=>f[0]==='d'?'D':f.length>2?'M':OFF.E.includes(f)?'E':OFF.R.includes(f)?'R':null;
 const ofLeve=H=>({c:H.c,eq:Object.fromEntries(['arma','peito','elmo','mao','luvas','botas'].filter(k=>H.eq[k]).map(k=>[k,{b:H.eq[k].b,u:H.eq[k].u,r:H.eq[k].r}]))});
 /* de que modelo é esta figura; null = não se sabe explicar ao Worker, desenha-se aqui */
 function ofMod(k){const g=G||OF.G;if(CP){const p=CP.P.find(p=>p.hk===k||p.hk2===k);if(p)return['h',k===p.hk?p.hL:p.hL2]}if(g&&k===g.hk&&g.hL)return['h',g.hL];if(g&&k===g.hk2&&g.hL2)return['h',g.hL2];if(k==='gd')return['e','esqueleto'];if(EMODEL[k])return['e',k];if(k.startsWith('fm')&&FORM[k.slice(2)])return['fm',k.slice(2)];if(k[0]==='B'&&BMOD[k.slice(1)])return['B',k.slice(1)];return null}
@@ -71,7 +71,7 @@ async function ofEntra(g,H,H2,f){const m=g.map,D=(x,y)=>Math.hypot(x-g.h.x,y-g.h
  const K=new Map();const gds=cpFigs(g);for(const u of[...g.mobs,...gds]){const k=u.boss?'B'+u.bk:u.m||u.k;if(k)K.set(k,Math.min(K.get(k)??1e9,gds.includes(u)?0:D(u.x,u.y)))}const KL=[...K].sort((a,b)=>a[1]-b[1]);
  for(const[k,z]of KL)for(const d of dirs){const i=ofFig(k,d,'E',z<PT?1:3);if(z<PT)e(i)}
  for(const k of new Set(H.bar.map(b=>b&&SK[b.id].fm).filter(Boolean)))for(const c of'ER')for(const d of dirs)ofFig('fm'+k,d,c,3);if(H2)for(const c of'ER')for(const d of dirs)ofFig(g.hk2,d,c,3);
- for(const[k]of KL)for(const d of dirs)ofFig(k,d,'R',5);if(anOn())for(const d of dirs)ofFig(g.hk,d,'M',3);
+ for(const[k]of KL)for(const d of dirs)ofFig(k,d,'R',5);if(anOn())for(const d of dirs)ofFig(g.hk,d,'M',3);if(GR.pe)for(const[k]of KL)for(const d of dirs)ofFig(k,d,'D',6);
  const T=E.length+(tj?3:0);let a=0,b=0;const mostra=()=>f((a*E.length+b*3)/T);
  /* o chão acaba-se aqui, com as miudezas pintadas por cima, e só então se sabe que plantas há */
  const chao=async()=>{if(tj)await ofEspera([jt.id]);const r=RAW.get('ter');RAW.delete('ter');if(r){const N=r.w*r.h*4;m.pre={c:new Uint8ClampedArray(r.b,r.o,N),n:r.n?new Uint8ClampedArray(r.b,r.o+N,N):null}}m.ter=terrain(m);delete m.pre;b=1;mostra();

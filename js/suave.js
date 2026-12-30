@@ -29,6 +29,7 @@ function renderS(g,o={}){const BV=GR.bv===1,SM=GR.sm===1,wl=!!o.wl;
   Q[k]=q;Z[k]=T;q.mat(lx,ly,lz,nx,ny,nz);let r=CR,gg=CG,bb=CB;
   /* o grão do material: média com os pontos vizinhos da mesma face */
   if(SM&&!q.mat.glow){const s=Math.hypot(q.m[0],q.m[3],q.m[6])||1,e=.017/s,X=Math.abs(nx),Y=Math.abs(ny),Zz=Math.abs(nz),u=X>Y&&X>Zz?1:0,v=Zz>X&&Zz>Y?1:0;for(const[f,h]of[[1,1],[-1,1],[1,-1],[-1,-1]]){q.mat(lx+(u?0:f*e),ly+(u?f*e:v?h*e:0),lz+(v?0:h*e),nx,ny,nz);r+=CR;gg+=CG;bb+=CB}r/=5;gg/=5;bb/=5}
+  if(o.fg){CR=r;CG=gg;CB=bb;oFig(q,lx,ly,lz,nx,ny,nz,ox-V[0]*T,oy-V[1]*T,oz-V[2]*T);r=CR;gg=CG;bb=CB}
   if(o.en){CR=r;CG=gg;CB=bb;oVelho(q,lx,ly,lz,nx,ny,nz,ox-V[0]*T,oy-V[1]*T,oz-V[2]*T);r=CR;gg=CG;bb=CB}
   A[k*3]=r;A[k*3+1]=gg;A[k*3+2]=bb;const m=q.m,W3=()=>{const a=m[0]*NX+m[1]*NY+m[2]*NZ,b=m[3]*NX+m[4]*NY+m[5]*NZ,c=m[6]*NX+m[7]*NY+m[8]*NZ,l=Math.hypot(a,b,c)||1;return[a/l,b/l,c/l]};
   NX=nx;NY=ny;NZ=nz;const w0=W3();let w1=w0;if(BV&&!q.mat.glow){NX=nx;NY=ny;NZ=nz;E[k]=bevel(q,lx,ly,lz,wl);if(E[k])w1=W3()}N[k*3]=w1[0];N[k*3+1]=w1[1];N[k*3+2]=w1[2];
@@ -41,14 +42,14 @@ function renderS(g,o={}){const BV=GR.bv===1,SM=GR.sm===1,wl=!!o.wl;
    const l=Math.hypot(X,Y,Zq)||1;N1[k*3]=X/l;N1[k*3+1]=Y/l;N1[k*3+2]=Zq/l;S1[k]=s/w;O1[k]=o1/w}}
  /* 3.ª volta: luz e cor */
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x,q=Q[k];if(!q)continue;let r=A[k*3],gg=A[k*3+1],bb=A[k*3+2];const i=k*4,wx=N1[k*3],wy=N1[k*3+1],wz=N1[k*3+2];
-  if(!q.mat.glow){let nd=wx*L[0]+wy*L[1]+wz*L[2];if(SM)nd=nd<-.18?0:(nd+.18)/1.18;else nd=Math.max(0,nd);nd*=S1[k];const ao=O1[k],e=E[k];/* a aresta arredondada apanha um fio de luz, se estiver virada para cima e à vista do sol */const f=(.5*ao+.66*nd*(.45+.55*ao)+.06*wz)*(1+e*(.1+.34*Math.max(0,wz)*(.35+.65*S1[k])*ao));r*=f*1.03;gg*=f;bb*=f*(1.08-.14*nd)}
+  if(!q.mat.glow){let nd=wx*L[0]+wy*L[1]+wz*L[2];if(SM)nd=nd<-.18?0:(nd+.18)/1.18;else nd=Math.max(0,nd);nd*=S1[k];const ao=O1[k],e=E[k];/* a aresta arredondada apanha um fio de luz, se estiver virada para cima e à vista do sol */const f=(.5*ao+.66*nd*(.45+.55*ao)+.06*wz)*(1+e*(.1+.34*Math.max(0,wz)*(.35+.65*S1[k])*ao));r*=f*1.03;gg*=f;bb*=f*(1.08-.14*nd);if(o.fg){/* mais contraste: sombra fria e funda, luz quente; e um fio de luz fria em cima do contorno */const c=.8+.42*nd;r*=c;gg*=c*.99;bb*=c*(1.06-.1*nd);if(y&&!Q[k-W]&&wz>-.2||x&&!Q[k-1]&&wx+wy<.6){r=r*1.2+14;gg=gg*1.21+17;bb=bb*1.25+24}}}
   const by=SM?.32+.36*BAY[(y&3)*4+(x&3)]:.25+.5*BAY[(y&3)*4+(x&3)];D[i]=Math.floor(r/qz+by)*qz;D[i+1]=Math.floor(gg/qz+by)*qz;D[i+2]=Math.floor(bb/qz+by)*qz;D[i+3]=255}
- if(o.outline){const M=new Uint8Array(n0);for(let i=0;i<n0;i++)M[i]=D[i*4+3]===255?1:0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!M[i]&&(M[i-1]||M[i+1]||M[i-W]||M[i+W])){const j=i*4;D[j]=26;D[j+1]=16;D[j+2]=12;D[j+3]=185}}}
+ if(o.outline){const M=new Uint8Array(n0);for(let i=0;i<n0;i++)M[i]=D[i*4+3]===255?1:0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!M[i]&&(M[i-1]||M[i+1]||M[i-W]||M[i+W])){const j=i*4;if(o.fg){/* contorno da cor da própria figura, escurecida: sem risco preto de desenho animado */const e=(M[i-1]?i-1:M[i+1]?i+1:M[i+W]?i+W:i-W)*4;D[j]=D[e]*.1+5;D[j+1]=D[e+1]*.09+4;D[j+2]=D[e+2]*.11+8;D[j+3]=225}else{D[j]=26;D[j+1]=16;D[j+2]=12;D[j+3]=185}}}}
  cx.putImageData(im,0,0);const R={c:cv,ax,ay,w:W,h:H};
  if(ni){const T=ni.data,h0=new Float32Array(n0),kk=SM?.5:.8;for(let k=0;k<n0;k++)h0[k]=A[k*3]*.3+A[k*3+1]*.59+A[k*3+2]*.11;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,q=Q[i];if(!q)continue;const h=h0[i],f=j=>Q[j]===q?h0[j]:h,u=kk/(h+26),dx=q.mat.glow?0:(f(i+1)-f(i-1))*u,dy=q.mat.glow?0:(f(i+W)-f(i-W))*u;let a=N1[i*3]-dx*.707-dy*.354,b=N1[i*3+1]+dx*.707-dy*.354,c=N1[i*3+2]+dy*.866;const l=Math.hypot(a,b,c)||1,ro=q.mat.ro==null?.72:q.mat.ro;T[i*4]=128+127*a/l;T[i*4+1]=128+127*b/l;T[i*4+2]=(q.mat.glow?15:q.mat.ss||Math.max(1,Math.min(14,roQ(ro))))*16+clamp(Math.round((V[2]*9-V[2]*Z[i])/.15),0,15);T[i*4+3]=255}
   const nc=document.createElement('canvas');nc.width=W;nc.height=H;nc.getContext('2d').putImageData(ni,0,0);R.n=nc}
  return R}
-{const r0=render;render=function(g,o){return svOn()?renderS(g,o):r0(g,o)}}
+{const r0=render;render=function(g,o){return svOn()||o&&o.fg?renderS(g,o):r0(g,o)}}
 /* as paredes encostam umas às outras: as arestas da junção não se arredondam */
 {const s0=spr;spr=function(key,fn,opt){return key.startsWith('wl|')&&svOn()?s0(key,fn,Object.assign({wl:1},opt)):s0(key,fn,opt)}}
 /* chão: cada píxel junta-se aos vizinhos de cor parecida (as juntas, os desenhos e as poças ficam nítidos) e a cor ganha mais tons */
