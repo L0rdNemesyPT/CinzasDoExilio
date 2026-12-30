@@ -68,6 +68,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/joias.js` | Troca direta de Joias: Baú, Herói e árvore |
 | `js/coop.js` | Co-op: até 4 heróis na mesma dungeon, com a luta a correr igual em cada telemóvel |
 | `js/coopui.js` | Co-op: grupo, convites, companheiros na dungeon e resumo. A base de dados está em `nuvem/grupos.sql` |
+| `js/somloot.js` | Sons do loot, calculados por regras (corre também num Worker) |
+| `js/ouveloot.js` | Que som toca cada coisa que cai, prioridades e volume |
 | `js/orbes.js` | Orbe da Sorte e Orbe de Extração: regras, Estilhaços da Sorte, confirmação na Bancada e filtro |
 | `js/encaixes.js` | Encaixes como no PoE2: limites, Estilhaços, peças Excecionais e fila na ficha |
 | `js/novoatlas.js` | Novo Atlas: recomeça só o mapa e guarda tudo o resto |
