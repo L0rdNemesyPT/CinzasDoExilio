@@ -71,6 +71,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/somloot.js` | Sons do loot, calculados por regras (corre também num Worker) |
 | `js/ouveloot.js` | Que som toca cada coisa que cai, prioridades e volume |
 | `js/cofre.js` | Cofre dos Únicos, limite do Baú, Recuperar e limpeza por todos os heróis |
+| `js/terreno.js` | Terreno natural: relevo, materiais, caminhos e o mundo à volta das salas, pintados pela placa gráfica ao entrar |
+| `js/terreno2.js` | Rochas e árvores naturais no lugar das paredes de sempre, e raios de luz |
 | `js/orbes.js` | Orbe da Sorte e Orbe de Extração: regras, Estilhaços da Sorte, confirmação na Bancada e filtro |
 | `js/encaixes.js` | Encaixes como no PoE2: limites, Estilhaços, peças Excecionais e fila na ficha |
 | `js/novoatlas.js` | Novo Atlas: recomeça só o mapa e guarda tudo o resto |
