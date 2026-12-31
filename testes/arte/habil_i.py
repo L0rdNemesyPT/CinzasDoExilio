@@ -166,8 +166,8 @@ def capta(ks=None):
     J=RZ+'/testes/'
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=['--no-sandbox']);g=b.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.set_content('<canvas></canvas>')
-        g.add_script_tag(content='\n'.join(open(J+f).read() for f in('pintor.js','pintor-cam.js','pintor-lista.js','pintor-ilus.js','pintor-arvore.js') if os.path.exists(J+f))+'\nwindow.I=I;window.capta=capta;')
-        al=[k for k in g.evaluate('Object.keys(I)') if k[:2] not in('r_','v_')];D={k:g.evaluate('k=>capta(k)',k) for k in(ks or al)};b.close();return D
+        g.add_script_tag(content='\n'.join(open(J+f).read() for f in('pintor.js','pintor-cam.js','pintor-lista.js','pintor-ilus.js','pintor-arvore.js','pintor-atlas.js') if os.path.exists(J+f))+'\nwindow.I=I;window.capta=capta;')
+        al=[k for k in g.evaluate('Object.keys(I)') if k[:2] not in('r_','v_','w_')];D={k:g.evaluate('k=>capta(k)',k) for k in(ks or al)};b.close();return D
 def _uma(a):cv2.setNumThreads(1);k,op,n=a;return k,(reduz(cena(k,op),n)*255+.5).astype(np.uint8)
 def todas(D,n):
     from multiprocessing import Pool

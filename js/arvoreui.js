@@ -13,7 +13,7 @@ const psvTem=()=>arQ===1&&!!ARX[1].b[3];
 const PSVI=new Map();let psvOk=0;
 /* abre tudo de uma vez; até estar pronto desenha-se a árvore antiga */
 function psvAbre(){if(psvOk||!psvTem())return psvOk===2;psvOk=1;const L=[...ARX[1].m].filter(([,v])=>v[0]===3).map(([k,[,o,n]])=>{const i=new Image(),u=URL.createObjectURL(ARX[1].b[3].slice(o,o+n,'image/webp'));i.src=u;return i.decode().then(()=>{PSVI.set(k,i);URL.revokeObjectURL(u)})});
- Promise.all(L).then(()=>{psvOk=2;if(sheet==='pass'&&$('tree'))drawTree()}).catch(()=>{psvOk=0;PSVI.clear();psvMal=1});return false}
+ Promise.all(L).then(()=>{psvOk=2;if(sheet==='pass'&&$('tree'))drawTree()}).catch(()=>{psvOk=0;psvMal=1});return false}
 let psvMal=0,psvQ=0;
 /* cada peça fica guardada em poucos tamanhos, para o desenho ser rápido e nítido a qualquer distância */
 const PSVS=new Map(),psvT=px=>{let t=12;while(t<px&&t<224)t=Math.ceil(t*1.42);return t};

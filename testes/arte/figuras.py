@@ -24,6 +24,17 @@ f('F_totem',23,0,cam=(-.40,.08,0),cor={LZ:('#ff9a2a',1.8),M:'#6a4a30'});f('F_mor
 f('F_corre',26,0,cam=(-.22,.05,0),cor={PN:'#4a3a2e',LZ:('#ffd08a',1.4),C:'#4a3626',C2:'#2e2620'});f('F_correi',26,1,cam=(-.22,.05,0),cor={PN:'#38364a',LZ:('#c0b0ff',1.6),C:'#3a3440',C2:'#26222c'})
 for n,c in dict(azul='#4aa4ea',verde='#6aa82a',rubra='#d0202c',negra='#5a2a8a').items():f('F_gota_'+n,27,0,cam=(0,0,0),cor={LQ:(c,.9)})
 f('F_demonio',28,0,cam=(-.34,.04,.05),cor={CE:'#6e1c1a',C2:'#2a2020',LZ:('#ffc23a',2.0)});f('F_sombra',28,0,cam=(.34,.04,-.05),cor={CE:'#3a2c52',C2:'#1c1826',LZ:('#d89aff',2.0)});f('F_golem',29,0,cam=(-.40,.06,.03),cor={PE:'#6a5248',LZ:('#ff7a2a',2.0)});f('F_coroa',36,0,cam=(.15,.22,0),cor={G:'#a81828'})
+# marcos do Atlas
+f('S_torre',50,0,cam=(-.35,.12,0),cor={PE:'#7a7264',C2:'#3a2c30',LZ:('#ffc860',2)})
+f('S_castelo',51,0,cam=(-.50,.16,0),cor={PE:'#7c776e',C2:'#3c3040',LZ:('#ffc860',2)});f('S_casteloc',51,1,cam=(-.50,.16,0),cor={PE:'#4c4240',F:'#2a2222',LZ:('#ff8a3a',2.4)});f('S_castelos',51,1,cam=(-.50,.16,0),cor={PE:'#5a3036',F:'#2a1218',LZ:('#ff4a5a',2.4)})
+f('S_carvalho',52,0,cam=(-.3,.08,0),cor={FO:'#4a6a2a',M:'#5a4028'});f('S_morta',52,1,cam=(-.3,.08,0),cor={M:'#4a4038'});f('S_viva',52,2,cam=(-.3,.08,0),cor={M:'#5a4a30',LZ:('#6ad87a',1.4)})
+f('S_pinheiro',53,0,cam=(-.3,.10,0),cor={FO:'#2c4a3a',CE:'#d8e4ec',M:'#4a3426'});f('S_palmeira',54,0,cam=(-.25,.10,0),cor={FO:'#4a7a34',M:'#7a5a38',PA:'#c8a86a'});f('S_cacto',55,0,cam=(-.3,.08,0),cor={FO:'#4a7040',PA:'#c09a58',PN:'#c83a5a'})
+f('S_obelisco',56,0,cam=(-.55,.16,0),cor={PA:'#b89a62',LZ:('#6ad0ff',1.8)});f('S_caixao',57,0,cam=(-.40,.14,0),cor={PE:'#7e786c',LZ:('#7affc0',1.8)});f('S_picareta',58,0,cam=(-.15,.08,0),cor={})
+f('S_fonte',59,0,cam=(0,.42,0),cor={PE:'#a89878',LQ:('#2a7aa0',.5),LZ:('#a8e4ff',.9)});f('S_ancora',60,0,cam=(-.35,.05,.10),cor={});f('S_barco',61,0,cam=(-.42,.10,0),cor={PN:'#b8ab90',M:'#5a3c26',LZ:('#ffc860',2)})
+f('S_idolo',62,0,cam=(-.42,.08,0),cor={PE:'#6a7058',LZ:('#ffb03a',2),PNA:'#b8402a'});f('S_grade',63,0,cam=(-.25,.05,0),cor={PE:'#666a5c',LQ:('#5a9a1a',.8)});f('S_trono',64,0,cam=(-.45,.12,0),cor={PN:'#7a1a20',LZ:('#ff6a2a',2)})
+f('S_lampiao',65,0,cam=(-.3,.12,.05),cor={LZ:('#ffb84a',2.6),CE:'#c8b890'});f('S_catedral',66,0,cam=(-.38,.10,0),cor={PE:'#847a78',C2:'#383040',LZ:('#ffb060',2)});f('S_espelho',67,0,cam=(-.30,.04,.04),cor={G2:('#8ab8ff',.4)})
+f('S_farol',68,0,cam=(-.3,.10,0),cor={PN:'#8a3028',PA:'#c8c0ac',LZ:('#ffe08a',2.8),PE:'#5c5a54'});f('S_tenda',69,0,cam=(-.32,.14,0),cor={PN:'#8a2c2a',PA:'#c0a878',LZ:('#ffc05a',2.4)});f('S_fogueira',70,0,cam=(0,.28,0),cor={LZ:('#ff8a2a',2.0),PE:'#6a645c'})
+f('S_asas',71,0,cam=(0,.04,0),cor={PNA:'#cfd2d8'});f('S_rosa',72,0,cam=(0,.04,0),cor={PN:'#a01a30',FO:'#3a6a30'})
 # molduras, uma por elemento (a luz das runas)
 LUZES=dict(fogo='#ff8a2a',gelo='#7fd0f0',raio='#b8b4ff',caos='#b06ae0',toxi='#9ad048',sang='#e04038',vent='#6fd8b4',ouro='#f0c050',aco='#c8d8e8',somb='#8478d8',osso='#e8d8a8')
 # molduras da árvore de passivas em três estados: por alcançar, ao alcance, ativa

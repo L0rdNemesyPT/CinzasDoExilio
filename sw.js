@@ -1,20 +1,21 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "5721db9f3e681301c0a6dfb253eeee84321e92c6d5bcf309f0c8857744d90a61",
+ "index.html": "ea603050cd69581f91fa7ba44d2e51451f2c06b7b935c64b8dd274f8ebc29b24",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
- "js/arte.js": "fc3e65411425fd1accbe10eccb4859b454bf6deaeb7df00d22ff6a8dbc0d90da",
+ "js/arte.js": "68a3f2656c3d313be7e80f9bd6e4513989fe08ca3100ebc0a4ab77bb488d8352",
  "js/artek.js": "b427af30f4846cbbdc27b5dd9846295f2aa16c31f7a47ecd5c09dad929dafa77",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
- "js/arvoreui.js": "2fec40c956b06e9a6714e4d923dcfa22dbc9112844b5bbc24652231bd85ef13e",
+ "js/arvoreui.js": "093b218a115b1764dd7e5743f0cea5bd49af14be2f4278a830ffda0987dbaaf5",
  "js/ascend.js": "6a2fc8c154bc8847c494cc4ae09eff3313e3bd1e193279883f8dc007b8f543f8",
  "js/ascendd.js": "11c48503ba529c990ea09be99a2888b6d31ea2f3d7f657874c7531874ec2408b",
  "js/ascendg.js": "85bafe543fbe74e62ca2914f9cf7fa9ea7b74ad40aad0d25d545443cf6a85b02",
  "js/atlarv.js": "d959fdf8b5cd16ed4bce634d9f1ae014cdbba823662df437e5a1df8fcbe67879",
  "js/atlarvui.js": "1143b15c0fb028f2513b22cc4c408631c97500de5ce0b393dedec01863a9b06a",
  "js/atlas.js": "e6d11807d16c43c44e3d15bdfabfdd0cb452283f95bc9a8ef47ae8b874146450",
+ "js/atlasui.js": "47b98f6987b884abfbeffce1c55350d1fafcc73d914c5fed1b82a1a074e1555f",
  "js/barras.js": "d22b8b5f37c3b10b8518c7bc5fe29bf978db99b3fff2c35652410d68b25b30b0",
  "js/bau.js": "af67a43d1f0f75b380658b85b866e8473bf94f50addec416ba9d24a5b9cf766d",
  "js/cadeia.js": "627201357eeb53666568798757a4bdae8ee2c034fb177729a8e2f76196de9820",
@@ -31,6 +32,7 @@
  "js/data.js": "efe3dcfa5e6d63815ea21f7b5b4d3c010f87ca116228106aa8f6a09a39444942",
  "js/desenhador.js": "b1631051da6f5c0c68555945b53737126fc0a88cc25e676ae3d7615cf473a372",
  "js/draw.js": "32a264a63eb6743777c66e8e224d0a1f8f0dfa25842c2c1f0909eebfc633872e",
+ "js/dungui.js": "5bd171d33091c94c3474b5eccddd61a3b06cdecb85cd3090143808fd47b9d589",
  "js/efeitos.js": "6393b19aee0aaf0ea77536996e597563623ee408a2625f03096c6bd14584b15d",
  "js/efeitos2.js": "ea76f0fc0b1f55dba3cf2d81d5b4ace0a5d692eb3442067f581d10e1b8c10621",
  "js/encaixes.js": "20d1448ddca6a2cacf20f68b3a291f3ba67cfc075c81bb2632a1aa29479868ac",
@@ -56,6 +58,8 @@
  "js/heroi.js": "cf92fd533fb5964eaece84e8c3e6bccd4de625010a95954d8e560d5ec4265221",
  "js/heroui.js": "6f824377049a63a758c8f2b677e747166bb5d13d9977451124e12570b72536c5",
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
+ "js/ilatk.js": "cfedbce39525d9a801fa0285b567cf229ee5d6a3be3f549b3843ba85d45d7054",
+ "js/ildk.js": "65dcea9779ff378c80749dcf2941876f82f788f84a7008387b1ae62335218d36",
  "js/ilushk.js": "d97b22bea63a2acc02856b845d8c76e7fddcf665c97966bc1567f048456250b9",
  "js/ilusk.js": "45e9f6c001b98d2212cda1046d38a346989c66694af2eff4a4163117c1cea317",
  "js/ilutk.js": "e4eb476f329ea922dcb8e009d83cd0a6f297ff2f646f5e55d234f630118401da",
@@ -119,7 +123,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "c01967cc076e30d2672c9f7fb6fe17dfd9c4730bc08cac0f522634080ba6af50",
+ "js/versao.js": "ae23eeed4a0406c76bebc78cbfffc1919cd799f5866e538c0c38a80b6b97068f",
  "js/vfx.js": "7e0e99973576e4ad849b029a85d5c8d02d022db362d146575cd4127aaaf00b63",
  "js/vfxa.js": "040d78f7496bcffc456f63dd6f79edec0987e5ade2f08f6db793f1ff13db16ac",
  "js/vfxh.js": "b46363d82f987d2c8e8e0b2c414e66d8faa624d70a2c75dab79051c56deb5c5f",
@@ -138,7 +142,9 @@
  "letras/titulo-700.woff": "89421835b078e02d4e8f31ade0e9502f77508bd2e44a635a281498261b3ae917"
 },FE={
  "icones/ilus-arvore.bin": "9c8beae89e3996774b2daca01aae54add0c98252bf17babaf7a871b5264bbdf4",
+ "icones/ilus-atlas.bin": "da83aef89463c9161dfa3c9813ed662e6f80b91bab2160c127f84393749bd6cb",
  "icones/ilus-base.bin": "f03774f44abb68c1abf513216629fccc847e246a0eeababa65b911ff94698463",
+ "icones/ilus-dung.bin": "024dcdeb8a3bd1d3ade1a0d98fcde66650a9612ec110e469284cc0ff0338909b",
  "icones/ilus-habil.bin": "eb5452de0e8ab1c72252c1a1602d680ba4fb714e0e6182f876cf525231b4d615",
  "icones/ilus-unicos.bin": "670170d8b29b38180236cf551271ca37c98a79a4c469dd0dbb77b4fb08eab982"
 };/*FIM*/
