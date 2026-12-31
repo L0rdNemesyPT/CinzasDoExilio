@@ -1,5 +1,5 @@
 const fs=require('fs');global.document={createElement:()=>({getContext:()=>({})})};global.window={};
-const src=['render','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','suppoeg','cadeia','perchao','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
+const src=['render','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','equilibrio','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
 const dirOfSrc="const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;";
 new Function('process','require',src+'\n'+dirOfSrc+`
 const cls=process.argv[2]||'guerreiro',MAXR=+(process.argv[3]||80),VZ=process.argv[4];
@@ -24,7 +24,7 @@ function manage(){
  while((A.unc.q||0)>0){const b=H.bar.find(b=>b&&(H.skq[b.id]||0)<20);if(!b)break;A.unc.q--;H.skq[b.id]=(H.skq[b.id]||0)+5}
  const S=stats(H);const have=(L=>[...L.filter(s=>SK[s].buff).slice(0,2),...L.filter(s=>!SK[s].buff)])(un.filter(s=>H.sk[s]&&canUse(S,SK[s])).sort((a,b)=>skCalc(H,S,b).dps-skCalc(H,S,a).dps)).slice(0,6);H.bar=have.map(id=>({id,su:[]}));while(H.bar.length<6)H.bar.push(null);
  for(let q=0;q<9;q++)for(const t of[1,2])while(A.unc.j[t]>=5){A.unc.j[t]-=3;A.unc.j[t+1]++}for(let q=0;q<3;q++)for(const b of H.bar.filter(b=>b&&!SK[b.id].buff)){const n=slotsDe(H,b.id);if(n<5&&A.unc.j[n-1]>0){A.unc.j[n-1]--;H.sks[b.id]=n+1}}
- const pool=[...H.su];for(const b of H.bar.filter(b=>b&&!SK[b.id].buff))while(b.su.length<slotsDe(H,b.id)){const L=pool.filter(k=>!b.su.includes(k)&&supOK(k,b.id)&&!faltaSup(H,S,b.id,[...b.su,k])&&!(SU[k].ln&&b.su.some(q=>SU[q].ln)));if(!L.length)break;const k=L.map(k=>[skCalc(H,S,b.id,[...b.su,k]).dps,k]).sort((x,y)=>y[0]-x[0])[0][1];b.su.push(k);if(SU[k].ln)pool.splice(pool.indexOf(k),1)}
+ const pool=[...H.su];for(const b of H.bar.filter(b=>b&&!SK[b.id].buff))while(b.su.length<slotsDe(H,b.id)){const L=pool.filter(k=>!b.su.includes(k)&&supOK(k,b.id)&&!faltaSup(H,S,b.id,[...b.su,k])&&!(SU[k].ln&&b.su.some(q=>SU[q].ln)));if(!L.length)break;const k=L.map(k=>[(c=>c.dps*manaVale(S,c))(skCalc(H,S,b.id,[...b.su,k])),k]).sort((x,y)=>y[0]-x[0])[0][1];b.su.push(k);if(SU[k].ln)pool.splice(pool.indexOf(k),1)}
  if(H.ap>0&&!H.asc)H.asc=Object.keys(ASC).find(a=>ASC[a].c===cls);for(let i=0;i<12&&ascFree(H)>0;i++)H.ascn.push(i);
 }
 let i=0,fail=0,tot=0;const t0=Date.now();

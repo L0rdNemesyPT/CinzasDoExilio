@@ -63,6 +63,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/atlasui.js`, `js/ilatk.js`, `icones/ilus-atlas.bin` | O Atlas ilustrado e as molduras da árvore de Bónus (só o aspeto; o mapa está em `mundo.js` e `mundoui.js`). A arte faz-se com `testes/arte/atlas_i.py`; os medalhões estão em `testes/pintor-atlas.js` |
 | `js/dungui.js`, `js/ildk.js`, `icones/ilus-dung.bin` | As imagens das dungeons: cenário e chefe tirados do próprio jogo com `testes/arte/cenas.py` e empacotados com `testes/arte/cenas_i.py` |
 | `js/partilha.js` | Gemas lapidadas partilhadas por todos os heróis (`A.gm`) e o que cada um pode usar |
+| `js/equilibrio.js` | Afinações de equilíbrio num só sítio: força das habilidades, Vida dos chefes, dano por segundo mostrado e contas da mana. Mede-se com `node testes/equilibrio.js 60 3 saida.json` e joga-se a campanha sozinha com `node testes/simular.js <classe> <corridas>` |
 | `js/ilushk.js`, `icones/ilus-habil.bin` | Os mesmos ícones, ilustrados. Faz-se com `python3 testes/arte/habil_i.py pacote`, depois de a forja desenhar as figuras (`figuras.py`, `figuras.h`). `testes/pintor-cam.js` anota a composição de `pintor-lista.js` e `testes/pintor-ilus.js` tem os que levam desenho próprio |
 | `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas, Pedras-Guia, Sítios Únicos, missões de cada região e Esconderijos por descobrir |
 | `js/mundoui.js` | Atlas: desenho do mapa, nevoeiro, missões e menus |
