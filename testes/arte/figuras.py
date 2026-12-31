@@ -60,6 +60,12 @@ for i in range(8):pe(f'arco{i}',(.25,0,0),{1:0});pe(f'esc{i}',(-.30,.05,0))
 for n in('machadao','cajado','varinha','bordao','talisma'):
     for i in(1,3,5,7):pe(f'{n}{i}')
 
+# molduras da barra de combate: H_*
+for i,n in enumerate(('H_vida','H_mana')):f(n,80,i,cam=(0,.0,0),cor={G2:('#3a90ff',.8)})
+for i,n in enumerate(('H_casa','H_casae')):f(n,81,i,cam=(0,0,0),cor={G:('#d02a2a',.5)})
+for i,n in enumerate(('H_chefe','H_raro')):f(n,82,i,cam=(0,0,0),cor={LZ:('#ff5a2a',1.8)})
+for i,n in enumerate(('H_barra','H_barrac','H_mapa','H_cartao')):f(n,83,i,cam=(0,0,0),cor={G:('#d02a2a',.5)})
+f('H_arco',84,0,cam=(0,0,0),cor={G:('#d02a2a',.5)});f('H_faixa',85,0,cam=(0,0,0),cor={G:('#e08a2a',.6)})
 for n in('elev1','elev4','elev5','elev6','elar3','elar6','elar7','eles3','eles6','luar3','luar5','luev3','boar3','boar5','boev3','foc3','foc5','fv3','fv6','fm3','el_enxofre1','el_mercurio1','pear4','pees4','cin3'):
     if n in P:pe(n,tuple(map(float,P[n][3].split()[:3])))
 

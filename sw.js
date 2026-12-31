@@ -1,11 +1,11 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "7eea293130f8628f8e9b8f3c5ce7612e01c2195c4c3188a8ada966ba11c1f2a8",
+ "index.html": "c1bc0f59203dfb6ff61e6cf0bdd838475d15f62eb7cde541ab2c5ca8946ac09b",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
- "js/arte.js": "68a3f2656c3d313be7e80f9bd6e4513989fe08ca3100ebc0a4ab77bb488d8352",
+ "js/arte.js": "4b291e54caf8e4e7322513ec15e011d48d9ceca0a5fd6b65a0bbca5cd53695f7",
  "js/artek.js": "b427af30f4846cbbdc27b5dd9846295f2aa16c31f7a47ecd5c09dad929dafa77",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
  "js/arvoreui.js": "093b218a115b1764dd7e5743f0cea5bd49af14be2f4278a830ffda0987dbaaf5",
@@ -30,8 +30,8 @@
  "js/cores.js": "1019d99372997490b3db94587e0eb8606b523ae5df0268c94607f2408b1486a0",
  "js/corpos.js": "8d23c068fdb60faec3965f1907ba871ea5d4f79d42130e4985459f7dca574d92",
  "js/data.js": "efe3dcfa5e6d63815ea21f7b5b4d3c010f87ca116228106aa8f6a09a39444942",
- "js/desenhador.js": "cf2a260ebe8fa198aa47dfcc76e97b4c9e9b8ab7668dda0053148ebd20c17ab5",
- "js/draw.js": "32a264a63eb6743777c66e8e224d0a1f8f0dfa25842c2c1f0909eebfc633872e",
+ "js/desenhador.js": "6e24cbb7b44bb10f410d87fab74435c5684c2d902998de6979348995396135d0",
+ "js/draw.js": "26423ab7938c0532bc8bf9463dcc9e0ac17a37c3072bb2dcaea6476f8aa8cd1a",
  "js/dungui.js": "5bd171d33091c94c3474b5eccddd61a3b06cdecb85cd3090143808fd47b9d589",
  "js/efeitos.js": "6393b19aee0aaf0ea77536996e597563623ee408a2625f03096c6bd14584b15d",
  "js/efeitos2.js": "ea76f0fc0b1f55dba3cf2d81d5b4ace0a5d692eb3442067f581d10e1b8c10621",
@@ -48,7 +48,7 @@
  "js/fortes.js": "fef823c6e451278b6f202389b09c32da5b27f2f94a8a64737f9170f78fce5a44",
  "js/gemas.js": "36fd5b60882506825a0b155c71e90e81415805fde93ef80826f71d48134236e5",
  "js/gemui.js": "8a1c03f0f44a86f9d30b33b2e70f0cb972e176d07e0c32545a3df6b8eda9498d",
- "js/graficos.js": "e6cd07a3d0bdac238ea729bdea0bfad5c694e5f161659f6dda149d3d0d335574",
+ "js/graficos.js": "a5ae47329ca0a618603e9616b2510a5cf1612982512661cc10102219a4d4ab3a",
  "js/habfich.js": "2fe4f8761f25c101c4b9361f38e2d9b2dc1247a4a3afc45e3e1a0979bc75228f",
  "js/habfx.js": "303b5c20ede5d74072f7a867aca2e104b65d2b7c434b89d102f01743cfe0c21b",
  "js/habfxc.js": "9aa3e97d3c96a3027be7f74479d7e3f68a4c8304b3a0e96ccf9b43aa64b19488",
@@ -59,8 +59,10 @@
  "js/heroi.js": "cf92fd533fb5964eaece84e8c3e6bccd4de625010a95954d8e560d5ec4265221",
  "js/heroui.js": "6f824377049a63a758c8f2b677e747166bb5d13d9977451124e12570b72536c5",
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
+ "js/hudui.js": "ee0fd049a2b06c9a4946a305c12f7ebfcc680213ca9d85ea52d04a2e8057ba29",
  "js/ilatk.js": "cfedbce39525d9a801fa0285b567cf229ee5d6a3be3f549b3843ba85d45d7054",
  "js/ildk.js": "65dcea9779ff378c80749dcf2941876f82f788f84a7008387b1ae62335218d36",
+ "js/ilgk.js": "fe96439f05bf4a8f29c58850f473ae0d5f6018c32096db1c1fec8846f005c850",
  "js/ilushk.js": "d97b22bea63a2acc02856b845d8c76e7fddcf665c97966bc1567f048456250b9",
  "js/ilusk.js": "45e9f6c001b98d2212cda1046d38a346989c66694af2eff4a4163117c1cea317",
  "js/ilutk.js": "e4eb476f329ea922dcb8e009d83cd0a6f297ff2f646f5e55d234f630118401da",
@@ -125,7 +127,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "0ffaf888321be7c788e97d4943602d451aed9e05a0306cd8078b73b5bfa616fe",
+ "js/versao.js": "504c55d5ed65818bd63114bc37ab6fb51b8dfcbfdcca98265a594efcba54e9ae",
  "js/vfx.js": "7e0e99973576e4ad849b029a85d5c8d02d022db362d146575cd4127aaaf00b63",
  "js/vfxa.js": "040d78f7496bcffc456f63dd6f79edec0987e5ade2f08f6db793f1ff13db16ac",
  "js/vfxh.js": "b46363d82f987d2c8e8e0b2c414e66d8faa624d70a2c75dab79051c56deb5c5f",
@@ -148,6 +150,7 @@
  "icones/ilus-base.bin": "f03774f44abb68c1abf513216629fccc847e246a0eeababa65b911ff94698463",
  "icones/ilus-dung.bin": "024dcdeb8a3bd1d3ade1a0d98fcde66650a9612ec110e469284cc0ff0338909b",
  "icones/ilus-habil.bin": "eb5452de0e8ab1c72252c1a1602d680ba4fb714e0e6182f876cf525231b4d615",
+ "icones/ilus-hud.bin": "4fda9469b2b4d103aad88006626ec0c73f69de3a634f38632e66085de471e88a",
  "icones/ilus-unicos.bin": "670170d8b29b38180236cf551271ca37c98a79a4c469dd0dbb77b4fb08eab982"
 };/*FIM*/
 const V='cinzas-'+VERSAO(),FT='cinzas-letras';
