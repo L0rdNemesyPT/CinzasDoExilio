@@ -17,3 +17,4 @@ python3 pacote.py ../..
 python3 pacote_i.py ../..   # o conjunto ilustrado
 python3 cores.py ../..      # cores do equipamento no herói
 python3 habil_i.py pacote ../..   # habilidades, auras e suportes ilustrados (precisa do playwright e do Chrome)
+python3 arvore_i.py ../..        # árvore de passivas

@@ -8,7 +8,7 @@
    Para juntar um item novo: acrescenta-se uma linha em testes/arte (pecas.py, materiais.py ou unicos.py) com a chave do item e corre-se testes/arte/faz.sh.
    Nomes: item = chave de BASE · Único = u_<id> · orbe = o_<id> · runa = r_<id> · material = m_<tipo><cor sem #> · símbolo = g_<nome> ou s_<nome>.
    O que ainda não tiver ilustração continua a usar o ícone de antes, por isso nada fica sem desenho. */
-const ARX=[{f:['arte-base','arte-unicos'],k:typeof ARTK==='undefined'?[]:ARTK},{f:['ilus-base','ilus-unicos','ilus-habil'],k:typeof ILUK==='undefined'?[]:typeof ILHK==='undefined'?ILUK:[...ILUK,ILHK]}].map(c=>{const m=new Map(),t=c.k.map((s,p)=>{const q=s.split(' ');let o=0;for(let i=0;i<q.length;i+=2){const n=+q[i+1];m.set(q[i],[p,o,n]);o+=n}return o});return{f:c.f,m,t,b:c.f.map(()=>null)}});
+const ARX=[{f:['arte-base','arte-unicos'],k:typeof ARTK==='undefined'?[]:ARTK},{f:['ilus-base','ilus-unicos','ilus-habil','ilus-arvore'],k:typeof ILUK==='undefined'?[]:[...ILUK,...(typeof ILHK==='undefined'?[]:typeof ILTK==='undefined'?[ILHK]:[ILHK,ILTK])]}].map(c=>{const m=new Map(),t=c.k.map((s,p)=>{const q=s.split(' ');let o=0;for(let i=0;i<q.length;i+=2){const n=+q[i+1];m.set(q[i],[p,o,n]);o+=n}return o});return{f:c.f,m,t,b:c.f.map(()=>null)}});
 let arQ=0,ARB=ARX[0].b,ARM=ARX[0].m;const ARU=new Map();
 /* desenhos dos menus que servem mais do que um símbolo */
 const ARTN={g_tHero:'mheroi',g_tBau:'mbau',g_tDun:'mportal',g_tGem:'mgemas',g_tPas:'marvore',g_tTrof:'mtrofeu',g_tCasa:'mvila',g_tVolta:'mvolta',g_tExer:'mexer',g_tLivro:'livro','g_volcano#e08aff':'mtemplo','g_skull#ff9a4a':'muniq'};
@@ -22,7 +22,7 @@ function arUsa(c){if(arQ===c&&document.documentElement.classList.contains('arte'
 const arVe=()=>{if(typeof mode!=='undefined'&&mode==='home'&&!popK&&['heroi','baul','cole','mk','loja'].includes(sheet))refr()};
 async function arTenta(p,ok,ms=2500,c=0){for(let i=0;i<6;i++){await new Promise(f=>setTimeout(f,ms*(i+1)));try{await arPac(p,c);return ok()}catch(e){}}}
 /* o conjunto c, primeiro a base e depois os Únicos; devolve quando a base já se vê */
-const arConj=c=>{const X=ARX[c],un=()=>{for(let p=X.t.length-1;p>0;p--)if(!X.b[p]){const ok=()=>{if(arQ===c)(p===2?arHab:arVe)()};arPac(p,c).then(ok).catch(()=>{arTenta(p,ok,2500,c)})}},ve=()=>{if(c===1&&!GR.ic||c===0&&GR.ic&&ARX[1].b[0])return;arUsa(c);un()};if(X.b[0]){ve();return Promise.resolve()}return arPac(0,c).then(ve)};
+const arConj=c=>{const X=ARX[c],un=()=>{for(let p=X.t.length-1;p>0;p--)if(!X.b[p]){const ok=()=>{if(arQ===c)(p>1?arHab:arVe)()};arPac(p,c).then(ok).catch(()=>{arTenta(p,ok,2500,c)})}},ve=()=>{if(c===1&&!GR.ic||c===0&&GR.ic&&ARX[1].b[0])return;arUsa(c);un()};if(X.b[0]){ve();return Promise.resolve()}return arPac(0,c).then(ve)};
 /* já está guardado neste aparelho? */
 const arTem=async f=>{try{return!!await caches.match(`icones/${f}.bin`,{ignoreSearch:true})}catch(e){return false}};
 /* o jogador mudou a opção: troca logo se já cá estiver, senão quando chegar */
@@ -37,6 +37,7 @@ function arUrl(n){n=ARTN[n]||n;let u=ARU.get(n);if(u!==undefined)return u;const 
 const ARK=new Map();
 function arChave(k){let q=ARK.get(k);if(!q){q=[];if(k[0]==='i'){const s=k.slice(1);let b='';for(const n in BASE)if(n.length>b.length&&s.startsWith(n)&&(s.length===n.length||UQM[s.slice(n.length)]))b=n;if(b){if(s.length>b.length)q.push('u_'+s.slice(b.length));q.push(b)}}else q.push(k[0]+'_'+k.slice(1).replace('#',''));ARK.set(k,q)}for(const n of q){const u=arUrl(n);if(u)return u}return null}
 {const g0=glyph;glyph=function(n,c){return arUrl('g_'+n+c)||arUrl('g_'+n)||arUrl('s_'+n)||g0(n,c)}}
+/* o quarto pacote é o da árvore de passivas: ver arvoreui.js */
 /* habilidades, auras, suportes e salas do Templo: h_<nome> no terceiro pacote ilustrado (js/ilushk.js). Enquanto não chega, e no pixel art, usa-se icones/habil.webp */
 {const h0=habUrl;habUrl=function(k){return arQ===1&&ARX[1].b[2]&&arUrl('h_'+k)||h0(k)}}
 /* chegaram as das habilidades: volta a desenhar o ecrã aberto que as mostre */

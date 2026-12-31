@@ -1,13 +1,14 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "7b6f65758922875baf224ea0176235459a96eae23858770641c9368b9885b209",
+ "index.html": "5721db9f3e681301c0a6dfb253eeee84321e92c6d5bcf309f0c8857744d90a61",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
- "js/arte.js": "f9f841efd91f5f74a49b869b44adb32fab5bcc44be685909a7158936f362c27a",
+ "js/arte.js": "fc3e65411425fd1accbe10eccb4859b454bf6deaeb7df00d22ff6a8dbc0d90da",
  "js/artek.js": "b427af30f4846cbbdc27b5dd9846295f2aa16c31f7a47ecd5c09dad929dafa77",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
+ "js/arvoreui.js": "2fec40c956b06e9a6714e4d923dcfa22dbc9112844b5bbc24652231bd85ef13e",
  "js/ascend.js": "6a2fc8c154bc8847c494cc4ae09eff3313e3bd1e193279883f8dc007b8f543f8",
  "js/ascendd.js": "11c48503ba529c990ea09be99a2888b6d31ea2f3d7f657874c7531874ec2408b",
  "js/ascendg.js": "85bafe543fbe74e62ca2914f9cf7fa9ea7b74ad40aad0d25d545443cf6a85b02",
@@ -57,6 +58,7 @@
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
  "js/ilushk.js": "d97b22bea63a2acc02856b845d8c76e7fddcf665c97966bc1567f048456250b9",
  "js/ilusk.js": "45e9f6c001b98d2212cda1046d38a346989c66694af2eff4a4163117c1cea317",
+ "js/ilutk.js": "e4eb476f329ea922dcb8e009d83cd0a6f297ff2f646f5e55d234f630118401da",
  "js/instalar.js": "77a0b28e40cdfcf0804316e569ecb107647c92b829026a1b50961f658cc65589",
  "js/itens.js": "0bba8e5b101fb773f7307f53ae7ab278f73cfc13ca9a4dbe8fa6afb6fb5a8fbd",
  "js/joias.js": "067812396c755f45afa65bdaa5649b53b2990c6627bda8153401140cd0be336e",
@@ -64,7 +66,7 @@
  "js/look.js": "657592f25488ea54e46cdae0283cf10bc3920756f8e69a1559b0486ba201d35d",
  "js/look3.js": "b2e464be1dc6200f65083e13ba1ed85628089719b7bc0bcf3fa4eeeb03a55780",
  "js/mecanica.js": "0882142d4bcdcb284e5fb8d80d0afa775b2c6a6d2c2030d06223061a4fc37e78",
- "js/menus.js": "99157ed9221812b6a25ab951fd41e3664ea4a353c163610fe489bc9f303d764d",
+ "js/menus.js": "597da5725789e4ebb9958ffba930127ded96ab4ae6de8cadcbbdb186ebeeece0",
  "js/mercado.js": "397e0e8400edb5b70a102e39b0f1a6cc118fa7748506972f8866919c282a304d",
  "js/mercui.js": "a7b00b2647dc10bb8793a8102b02d2fa167dd8e5485b306728732935c1304160",
  "js/mestres.js": "ee5a338995bd3284728dffd707e3be0955937c878041cffe1ceb4fc20fa49e3c",
@@ -85,7 +87,7 @@
  "js/paineis.js": "3a4d5f03a804efd5220d6a63ae9571180342acc91501e79f654413803143cc72",
  "js/pares.js": "1e3120a50e78b0fc8b87463f7fb09587a639206829e838667a0a578c45446527",
  "js/particulas.js": "624fe53ad547c27862f90b4b8429afe920f90ab9c37d3ee66731d5715afd6918",
- "js/passui.js": "7046132d4b661748dfd292c1ddf39e4c7432ab6df8f9cb075e4db05402035439",
+ "js/passui.js": "43a2ac8f645bd0b640408445fe5b68356498e1e54fd736193beae3b329c747f7",
  "js/perchao.js": "3ff58cfcec8b64748ac92bd6dbde02c12be45156db8ced0f07a7f9dfe7cc30f5",
  "js/perchaod.js": "8a1f94d97ff0b80259d99c054a8ff8573cdcdf655cb8826a8b8b9abba54ac3df",
  "js/perigo.js": "aafdd9f1906bc5740ff5dddece15d25c300febd59c557cc9bf0bd888dd24c4a6",
@@ -117,7 +119,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "9fec8fbda705a68321d764cea65c78257a1c562c3c5015b47bdf63123312eff2",
+ "js/versao.js": "c01967cc076e30d2672c9f7fb6fe17dfd9c4730bc08cac0f522634080ba6af50",
  "js/vfx.js": "7e0e99973576e4ad849b029a85d5c8d02d022db362d146575cd4127aaaf00b63",
  "js/vfxa.js": "040d78f7496bcffc456f63dd6f79edec0987e5ade2f08f6db793f1ff13db16ac",
  "js/vfxh.js": "b46363d82f987d2c8e8e0b2c414e66d8faa624d70a2c75dab79051c56deb5c5f",
@@ -135,6 +137,7 @@
  "letras/texto-600.woff": "7370c7fa4d2baf04dc346a0183247006e122ed94d8e574a7cfd033c9390c9365",
  "letras/titulo-700.woff": "89421835b078e02d4e8f31ade0e9502f77508bd2e44a635a281498261b3ae917"
 },FE={
+ "icones/ilus-arvore.bin": "9c8beae89e3996774b2daca01aae54add0c98252bf17babaf7a871b5264bbdf4",
  "icones/ilus-base.bin": "f03774f44abb68c1abf513216629fccc847e246a0eeababa65b911ff94698463",
  "icones/ilus-habil.bin": "eb5452de0e8ab1c72252c1a1602d680ba4fb714e0e6182f876cf525231b4d615",
  "icones/ilus-unicos.bin": "670170d8b29b38180236cf551271ca37c98a79a4c469dd0dbb77b4fb08eab982"

@@ -26,6 +26,11 @@ for n,c in dict(azul='#4aa4ea',verde='#6aa82a',rubra='#d0202c',negra='#5a2a8a').
 f('F_demonio',28,0,cam=(-.34,.04,.05),cor={CE:'#6e1c1a',C2:'#2a2020',LZ:('#ffc23a',2.0)});f('F_sombra',28,0,cam=(.34,.04,-.05),cor={CE:'#3a2c52',C2:'#1c1826',LZ:('#d89aff',2.0)});f('F_golem',29,0,cam=(-.40,.06,.03),cor={PE:'#6a5248',LZ:('#ff7a2a',2.0)});f('F_coroa',36,0,cam=(.15,.22,0),cor={G:'#a81828'})
 # molduras, uma por elemento (a luz das runas)
 LUZES=dict(fogo='#ff8a2a',gelo='#7fd0f0',raio='#b8b4ff',caos='#b06ae0',toxi='#9ad048',sang='#e04038',vent='#6fd8b4',ouro='#f0c050',aco='#c8d8e8',somb='#8478d8',osso='#e8d8a8')
+# molduras da árvore de passivas em três estados: por alcançar, ao alcance, ativa
+for t,n in enumerate(('peq','not','fun','ini','pas')):
+    f(f'N_{n}0',40,t,cam=(0,0,0),cor={F:'#1f1c1e',B:'#3a3432',O:'#454042',G:'#1c1518',LZ:('#4a4448',0)})
+    f(f'N_{n}1',40,t,cam=(0,0,0),cor={F:'#2e2824',B:'#8a5a30',O:'#a8743c',G:('#6a3a1c',.1),LZ:('#c08040',.4)})
+    f(f'N_{n}2',40,t,cam=(0,0,0),cor={F:'#4a3418',B:'#d09a3c',O:'#e8b84a',G:('#ff9a24',1.6),LZ:('#ffd45a',2.2)})
 # lidas da figura para as armas viradas para cima (sem inclinação), tiradas das peças do jogo
 for q,n in((30,'aro'),(31,'hex'),(32,'astro'),(33,'roda3'),(34,'quadro'),(35,'espinhos')):
     for e,c in LUZES.items():f(f'Q_{n}_{e}',q,0,cam=(0,.0,0),cor={LZ:(c,1.7),PE:'#5a544c'})
