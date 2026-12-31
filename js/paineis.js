@@ -3,7 +3,7 @@
    Menu "Ir para" por grupos, Desafios com receber tudo e Registo, coleção de Únicos com filtros,
    e o resumo do fim de cada dungeon (tempo, dano por habilidade, o que te derrotou). */
 /* avisos a vermelho só para o que dá mesmo para fazer agora */
-const gemUteis=H=>{const u=A.unc,h=Object.keys(u.h).filter(l=>u.h[l]>0),a=Object.keys(u.a).filter(l=>u.a[l]>0);let n=0;for(const b of H.bar)if(b&&(h.some(l=>H.sk[b.id]<cutNv(H,+l))||u.s>0&&b.su.filter(Boolean).length<slotsDe(H,b.id)&&supFalta(H,s=>supOK(s,b.id)).some(s=>!faltaSup(H,stats(H),b.id,[...b.su.filter(Boolean),s]))))n++;for(const k of H.aur)if(a.some(l=>H.au[k]<+l))n++;if(livres(H)&&(h.length||a.length)&&usados(H)<4)n=Math.max(1,n);return n};
+const gemUteis=H=>{const u=A.unc,h=Object.keys(u.h).filter(l=>u.h[l]>0),a=Object.keys(u.a).filter(l=>u.a[l]>0);let n=0;for(const b of H.bar)if(b&&(h.some(l=>H.sk[b.id]<cutNv(H,+l))||u.s>0&&b.su.filter(Boolean).length<slotsDe(H,b.id)&&supFalta(H,s=>supOK(s,b.id)).some(s=>!faltaSup(H,stats(H),b.id,[...b.su.filter(Boolean),s]))))n++;for(const k of H.aur)if(a.some(l=>Math.max(H.au[k],gmMais(H,'au',k))<+l))n++;if(livres(H)&&(h.length||a.length)&&usados(H)<4)n=Math.max(1,n);return n};
 const badges3=badges;badges=function(){const b=badges3(),H=Hc();b.gemas=gemUteis(H);b.maps=0;return b};
 /* ---------- menu ---------- */
 const IRG=[['Aventura',['dung','maps','vila','templo']],['O teu herói',['heroi','baul','gemas','pass']],['Fazer e trocar',['craft','loja','mk','rec']],['Conquistas e ajuda',['exer','cole','desa','guia']]];

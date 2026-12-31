@@ -47,7 +47,7 @@ function cpQueda(){const p=CP.P[CP.k];if(!G.over||G.win||G.h.hp>0||p.ca||G.tmo)r
 {const v0=voltaVida;voltaVida=function(h){if(!CP||!cpDentro)return v0(h);if(CP.P.some(p=>p.i!==CP.k&&!p.ca)||!v0(h))return false;const p=CP.P[CP.k];p.nc=(p.nc||0)+1;for(const e of G.mobs){e.ch=null;e.tg=null}return true}}
 /* ---------- preparar ---------- */
 /* o que cada jogador leva para o grupo: o herói e o que a dungeon precisa de saber do seu jogo */
-const CPN0=['heroes','stash','maps','shop','mk','exo','rit','ch','unc','bt','ts','st'];
+const CPN0=['heroes','stash','maps','shop','mk','exo','rit','ch','unc','bt','ts','st','gm'];
 function cpPacote(){const a={};for(const k in A)if(!CPN0.includes(k))a[k]=A[k];return JSON.stringify({v:VER.n,h:Hc(),a})}
 function cpAbre(t,i){const p=typeof t==='string'?JSON.parse(t):t;if(!p||p.v!==VER.n||!p.h)throw new Error('versão');const B=fixSave({...p.a,heroes:[p.h],stash:[],maps:[],cur:0});if(!B.heroes.length)throw new Error('herói');B.cur=0;B.st={};B.cfg={...B.cfg,num:1,sg:1,rep:0,sp:1};const H=B.heroes[0];H.n=String(H.n||'').slice(0,14);fixAur(H);return{A:B,H}}
 /* pk: pacotes por ordem; eu: qual é o meu; s: semente */
