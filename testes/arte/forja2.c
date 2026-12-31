@@ -5,8 +5,9 @@
 #include "roupa.h"
 #include "resto.h"
 #include "materia.h"
-static Cena FA[]={f_espada,f_maca,f_machado,f_martelo,f_arco,f_besta,f_varinha,f_cajado,f_bordao,f_lanca,f_talisma,f_elmo,f_capuz,f_diadema,f_couraca,f_gibao,f_manto,f_luvas,f_botas,f_escudo,f_aljava,f_foco,f_cinto,f_amuleto,f_anel,f_frasco,f_joia,f_runa,f_orbe,f_orb2,f_ess,f_om,f_selo,f_caco,f_coisa,f_medalha};
-static const char*NA[]={"espada","maca","machado","martelo","arco","besta","varinha","cajado","bordao","lanca","talisma","elmo","capuz","diadema","couraca","gibao","manto","luvas","botas","escudo","aljava","foco","cinto","amuleto","anel","frasco","joia","runa","orbe","orb2","ess","om","selo","caco","coisa","medalha"};
+#include "figuras.h"
+static Cena FA[]={f_espada,f_maca,f_machado,f_martelo,f_arco,f_besta,f_varinha,f_cajado,f_bordao,f_lanca,f_talisma,f_elmo,f_capuz,f_diadema,f_couraca,f_gibao,f_manto,f_luvas,f_botas,f_escudo,f_aljava,f_foco,f_cinto,f_amuleto,f_anel,f_frasco,f_joia,f_runa,f_orbe,f_orb2,f_ess,f_om,f_selo,f_caco,f_coisa,f_medalha,f_fig};
+static const char*NA[]={"espada","maca","machado","martelo","arco","besta","varinha","cajado","bordao","lanca","talisma","elmo","capuz","diadema","couraca","gibao","manto","luvas","botas","escudo","aljava","foco","cinto","amuleto","anel","frasco","joia","runa","orbe","orb2","ess","om","selo","caco","coisa","medalha","fig"};
 static Cena base_;static void tudo(V p){base_(p);if(NM)motivos(p);}
 int main(int c,char**w){int S=atoi(w[1]);KEY=nor(v(-.52f,.74f,.62f));RIM=nor(v(.86f,.18f,-.30f));char L[4000];while(fgets(L,sizeof L,stdin)){char*F[12];int n=0;for(char*t=L;n<12;){F[n++]=t;char*b=strchr(t,'|');if(!b)break;*b=0;t=b+1;}if(n<8)continue;
  mats();Ts=1;VE=0;NM=0;memset(Q,0,sizeof Q);base_=0;for(unsigned i=0;i<sizeof FA/sizeof*FA;i++)if(!strcmp(F[1],NA[i]))base_=FA[i];if(!base_){fprintf(stderr,"? %s\n",F[1]);continue;}

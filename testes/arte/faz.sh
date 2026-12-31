@@ -10,9 +10,10 @@ R="${1:-.}"
 R="$R" python3 - <<'P'
 import importlib,oficina,os,re
 r=re.compile(os.environ['R'])
-for m in('pecas','materiais','unicos'):
+for m in('pecas','materiais','unicos','figuras'):
     L=list(importlib.import_module(m).L);oficina.forja([x for x in L if r.search(x.split('|')[0])],448);open(m+'.lista','w').write('\n'.join(x.split('|')[0] for x in L))
 P
 python3 pacote.py ../..
 python3 pacote_i.py ../..   # o conjunto ilustrado
 python3 cores.py ../..      # cores do equipamento no herói
+python3 habil_i.py pacote ../..   # habilidades, auras e suportes ilustrados (precisa do playwright e do Chrome)

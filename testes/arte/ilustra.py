@@ -65,14 +65,14 @@ def pinta(n,d='cru',sat=1.):
         if not e.any():continue
         t=.70*luz_+.40*L0*(.5+.5*ao)+.30*ss(.60,.97,sp)*(.4+.6*sh)*(.55+.45*ss(-.6,.9,po+mc*.8))+.08*mc+.02*po
         t=t-.20*ss(.0,.16,-c2)-.13*ss(.52,.66,nz+.02*mc)*(1 if i in(FERRO,ACO) else .6)
-        t=np.clip((t-.08)*1.02,0,1);X=rampa(t,RAMPA[i]);mt=np.clip(m[i],.004,1)**(1/2.2);mt=mt/max(lum(mt.astype(np.float32)),.05);r0=np.array(RAMPA[i][2]);r0=r0/lum(r0.astype(np.float32));vi=float(np.clip((mt.max()-mt.min())/mt.max(),0,1));verde=mt[1]>mt[0]*1.15 or mt[2]>mt[0]*1.35;tin=np.clip(mt/r0,.45,1.9)**(.50+.35*(vi>.4) if i in(ACO,FERRO,PRATA) else .9 if verde else .28);X=X*tin
+        t=np.clip((t-.08)*1.02,0,1);X=rampa(t,RAMPA[i]);mt=np.clip(m[e].mean(0) if m.ndim==3 else m[i],.004,1)**(1/2.2);mt=mt/max(lum(mt.astype(np.float32)),.05);r0=np.array(RAMPA[i][2]);r0=r0/lum(r0.astype(np.float32));vi=float(np.clip((mt.max()-mt.min())/mt.max(),0,1));verde=mt[1]>mt[0]*1.15 or mt[2]>mt[0]*1.35;tin=np.clip(mt/r0,.45,1.9)**(.50+.35*(vi>.4) if i in(ACO,FERRO,PRATA) else .9 if verde else .28);X=X*tin
         # ferrugem e verdete nos recantos
         fr=ss(.50,.72,nz+.10*mc)*ss(.55,.15,t)*(.55 if i in(FERRO,ACO) else .35 if i==BRONZE else .12)
         X=X*(1-fr[...,None])+(np.array([.30,.155,.08]) if i in(FERRO,ACO) else np.array([.13,.21,.17]))*(.35+.9*t[...,None])*fr[...,None];C[e]=X[e]
     # --- couro, pano, madeira, osso, pedra: a cor da peça, menos viva, com mais grão
     e=(~met)&(~vid)&(~emi)&(k>=0)
     if e.any():
-        A=np.clip(m[np.clip(k,0,21)],0,1)**(1/2.2);A=A*.55+c/np.maximum(L0,.05)[...,None]*lum(A.astype(np.float32))[...,None]*.45;la=lum(A.astype(np.float32))[...,None];A=la+(A-la)*np.where(np.isin(k,[PANO,FOLHA,PENA]),1.02,.80)[...,None]*sat;A=np.clip(A*np.where(k==PANO,1.02,1.20)[...,None]+.015,0,1);sv=A.max(2,keepdims=True)-A.min(2,keepdims=True);A=np.where((k==PANO)[...,None],la+(A-la)*np.minimum(1,.40/np.maximum(sv,.01)+.18),A).clip(0,1)
+        A=np.clip(m if m.ndim==3 else m[np.clip(k,0,21)],0,1)**(1/2.2);A=A*.55+c/np.maximum(L0,.05)[...,None]*lum(A.astype(np.float32))[...,None]*.45;la=lum(A.astype(np.float32))[...,None];A=la+(A-la)*np.where(np.isin(k,[PANO,FOLHA,PENA]),1.02,.80)[...,None]*sat;A=np.clip(A*np.where(k==PANO,1.02,1.20)[...,None]+.015,0,1);sv=A.max(2,keepdims=True)-A.min(2,keepdims=True);A=np.where((k==PANO)[...,None],la+(A-la)*np.minimum(1,.40/np.maximum(sv,.01)+.18),A).clip(0,1)
         t=luz_*1.18+.42*(L0-dentro(L0,al,6*q))+.07*mc+.05*po;t=t-.22*ss(.0,.14,-c2);X=A*np.clip(t,.03,1.7)[...,None];X=X*np.array([1.05,1.0,.92])**(t[...,None]*1.4-.5);C[e]=X[e]
     # --- pedras e líquidos: fundo escuro, coração aceso
     if vid.any():

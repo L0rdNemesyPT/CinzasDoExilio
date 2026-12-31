@@ -59,6 +59,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/ilusk.js`, `icones/ilus-base.bin`, `icones/ilus-unicos.bin` | O conjunto de ícones ilustrados, com os mesmos nomes do pixel art. Só o recebe quem o usa (`FE` em `sw.js`). Faz-se com `testes/arte/ilustra.py` (pintura) e `testes/arte/pacote_i.py` |
 | `js/cores.js` | Cores que o herói usa ao vestir cada peça, tiradas dos ícones por `testes/arte/cores.py` |
 | `js/habil.js`, `icones/habil.webp` | Ícones das habilidades, auras, suportes e salas do Templo, em pixel art |
+| `js/ilushk.js`, `icones/ilus-habil.bin` | Os mesmos ícones, ilustrados. Faz-se com `python3 testes/arte/habil_i.py pacote`, depois de a forja desenhar as figuras (`figuras.py`, `figuras.h`). `testes/pintor-cam.js` anota a composição de `pintor-lista.js` e `testes/pintor-ilus.js` tem os que levam desenho próprio |
 | `js/mundo.js` | Atlas: mundo sem fim, sítios, caminhos, Torres, Tábuas, Pedras-Guia, Sítios Únicos, missões de cada região e Esconderijos por descobrir |
 | `js/mundoui.js` | Atlas: desenho do mapa, nevoeiro, missões e menus |
 | `js/efeitos.js` | Efeitos das habilidades: explosões, raios, cortes, projéteis e zonas |

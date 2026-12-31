@@ -1,11 +1,11 @@
 /* Guarda o jogo no telemóvel para abrir sem internet.
    A lista entre as marcas é escrita por `node testes/versao.js`: corre-o antes de cada envio. */
 /*LISTA*/const FX={
- "index.html": "4fa02c8a7236fabda538813fcd0eafa4096088a3cc9b35254c241742a58932fe",
+ "index.html": "7b6f65758922875baf224ea0176235459a96eae23858770641c9368b9885b209",
  "manifest.webmanifest": "9bc245fe20db1dc34ef86d3ea444dee629ca31a689ab7e5136e0502a4d9745c5",
  "js/afixos.js": "833d786e281e1c78198bdf99bb0b33e06d8185d1f85f78d5047921b1768e3e9d",
  "js/animar.js": "1bddd049bbd77a3924035ebbc149d0e4b4e16d7a81b6ffcf2d1bc554a9ee4995",
- "js/arte.js": "5dbf2e997ecad3e7d8b1296eeb6ae149354bd982bdf406d626617a45dd874d8c",
+ "js/arte.js": "f9f841efd91f5f74a49b869b44adb32fab5bcc44be685909a7158936f362c27a",
  "js/artek.js": "b427af30f4846cbbdc27b5dd9846295f2aa16c31f7a47ecd5c09dad929dafa77",
  "js/arvore.js": "822b978df253cbbf0cf4ca24766f742f968ae0577cdb9ca8d81711b9c23d9d20",
  "js/ascend.js": "6a2fc8c154bc8847c494cc4ae09eff3313e3bd1e193279883f8dc007b8f543f8",
@@ -28,7 +28,7 @@
  "js/cores.js": "1019d99372997490b3db94587e0eb8606b523ae5df0268c94607f2408b1486a0",
  "js/corpos.js": "8d23c068fdb60faec3965f1907ba871ea5d4f79d42130e4985459f7dca574d92",
  "js/data.js": "efe3dcfa5e6d63815ea21f7b5b4d3c010f87ca116228106aa8f6a09a39444942",
- "js/desenhador.js": "71616802c3ee17b22afe61acfd9ad7c6f886c995e36de332f53ddb349db22884",
+ "js/desenhador.js": "b1631051da6f5c0c68555945b53737126fc0a88cc25e676ae3d7615cf473a372",
  "js/draw.js": "32a264a63eb6743777c66e8e224d0a1f8f0dfa25842c2c1f0909eebfc633872e",
  "js/efeitos.js": "6393b19aee0aaf0ea77536996e597563623ee408a2625f03096c6bd14584b15d",
  "js/efeitos2.js": "ea76f0fc0b1f55dba3cf2d81d5b4ace0a5d692eb3442067f581d10e1b8c10621",
@@ -44,7 +44,7 @@
  "js/fortes.js": "fef823c6e451278b6f202389b09c32da5b27f2f94a8a64737f9170f78fce5a44",
  "js/gemas.js": "36fd5b60882506825a0b155c71e90e81415805fde93ef80826f71d48134236e5",
  "js/gemui.js": "31de07487dec340df4f628574ca8e695eeb4b0a1e9c022e628c54403818bd591",
- "js/graficos.js": "e4e472462d1413ef6f7c4eeaebcf38b83672f29f6bde1bdc5ccc74f5f563bb4f",
+ "js/graficos.js": "e6cd07a3d0bdac238ea729bdea0bfad5c694e5f161659f6dda149d3d0d335574",
  "js/habfich.js": "ab91ef4d6e46f80dde27bfb0b0f8f80e36f90284bfb4050993253829ca8319f2",
  "js/habfx.js": "303b5c20ede5d74072f7a867aca2e104b65d2b7c434b89d102f01743cfe0c21b",
  "js/habfxc.js": "9aa3e97d3c96a3027be7f74479d7e3f68a4c8304b3a0e96ccf9b43aa64b19488",
@@ -55,6 +55,7 @@
  "js/heroi.js": "cf92fd533fb5964eaece84e8c3e6bccd4de625010a95954d8e560d5ec4265221",
  "js/heroui.js": "6f824377049a63a758c8f2b677e747166bb5d13d9977451124e12570b72536c5",
  "js/historia.js": "30c84225396a51d83300bcdcb8efbaa93687cac6143c7d300fc665545ba4d01f",
+ "js/ilushk.js": "d97b22bea63a2acc02856b845d8c76e7fddcf665c97966bc1567f048456250b9",
  "js/ilusk.js": "45e9f6c001b98d2212cda1046d38a346989c66694af2eff4a4163117c1cea317",
  "js/instalar.js": "77a0b28e40cdfcf0804316e569ecb107647c92b829026a1b50961f658cc65589",
  "js/itens.js": "0bba8e5b101fb773f7307f53ae7ab278f73cfc13ca9a4dbe8fa6afb6fb5a8fbd",
@@ -116,7 +117,7 @@
  "js/uniques.js": "bdebb456638d909561254f8b16599c96550cc6cc9c7bb45f0b52e6aa6f7345ee",
  "js/unpoe.js": "456edb3803fd066c46628f8dd965fa9b2e5833338e291767a4c6c4abec5aa5b0",
  "js/unpoeg.js": "31f59d863b9d33e8870b9c8cc102a8595dcce843a0bdbd2d4892c1a15c8ce80f",
- "js/versao.js": "6d18873422fa0ef7b1a07388ac010fcf035e74330d52dc7bf6caa6c8b4a1d6c5",
+ "js/versao.js": "9fec8fbda705a68321d764cea65c78257a1c562c3c5015b47bdf63123312eff2",
  "js/vfx.js": "7e0e99973576e4ad849b029a85d5c8d02d022db362d146575cd4127aaaf00b63",
  "js/vfxa.js": "040d78f7496bcffc456f63dd6f79edec0987e5ade2f08f6db793f1ff13db16ac",
  "js/vfxh.js": "b46363d82f987d2c8e8e0b2c414e66d8faa624d70a2c75dab79051c56deb5c5f",
@@ -135,6 +136,7 @@
  "letras/titulo-700.woff": "89421835b078e02d4e8f31ade0e9502f77508bd2e44a635a281498261b3ae917"
 },FE={
  "icones/ilus-base.bin": "f03774f44abb68c1abf513216629fccc847e246a0eeababa65b911ff94698463",
+ "icones/ilus-habil.bin": "eb5452de0e8ab1c72252c1a1602d680ba4fb714e0e6182f876cf525231b4d615",
  "icones/ilus-unicos.bin": "670170d8b29b38180236cf551271ca37c98a79a4c469dd0dbb77b4fb08eab982"
 };/*FIM*/
 const V='cinzas-'+VERSAO(),FT='cinzas-letras';
