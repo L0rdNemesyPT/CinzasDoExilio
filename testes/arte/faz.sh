@@ -14,3 +14,5 @@ for m in('pecas','materiais','unicos'):
     L=list(importlib.import_module(m).L);oficina.forja([x for x in L if r.search(x.split('|')[0])],448);open(m+'.lista','w').write('\n'.join(x.split('|')[0] for x in L))
 P
 python3 pacote.py ../..
+python3 pacote_i.py ../..   # o conjunto ilustrado
+python3 cores.py ../..      # cores do equipamento no herói

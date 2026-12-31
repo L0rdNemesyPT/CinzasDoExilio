@@ -126,7 +126,7 @@ const HCL={
  druida:{s:1.2,fat:1.12,sk:'#d8a27a',cor:'#6a7a3a',cab:'#a89a80',barba:'#a89a80',barbaG:1,galhos:1,capa:'#6a4a2a'},
  duelista:{s:1.14,fat:1,sk:'#e0a878',cor:'#b8323a',cab:'#d0a04a',pent:'rabo',capa:'#b8323a'},
  sombra:{s:1.12,fat:.93,sk:'#d8b8a0',cor:'#3a3a6a',capuz:'#2c2c44',masc:'#4a4a78',cab:'#1c1c28'}};
-heroFn=function(H){const k=lookOf(H);let f=LKC.get(k);if(f)return f;const e=H.eq,D=HCL[H.c],P=s=>{const it=e[s];if(!it)return null;const b=BASE[it.b],un=uOf(it);return{...(b.d?arCol(b,un):icoCol(b,un)),d:b.d,t:b.t||0,k:b.k,f:b.f}},w=P('arma'),p=P('peito'),m=P('mao');
+heroFn=function(H){const k=lookOf(H);let f=LKC.get(k);if(f)return f;const e=H.eq,D=HCL[H.c],P=s=>{const it=e[s];if(!it)return null;const b=BASE[it.b],un=uOf(it);return{...corI(it.b,un,b.d?arCol(b,un):icoCol(b,un)),d:b.d,t:b.t||0,k:b.k,f:b.f}},w=P('arma'),p=P('peito'),m=P('mao');
  const o={cls:H.c,s:D.s,fat:D.fat,skin:fm(D.sk),cor:pf(D.cor),p,b:P('botas'),l:P('luvas'),h:P('elmo'),nu:D.nu&&!(p&&p.d==='ar'),cab:D.cab?fm(D.cab,.22):0,pent:D.pent,barba:D.barba?fm(D.barba,.22):0,barbaG:D.barbaG,masc:D.masc?fm(D.masc):0,capuz:D.capuz?fm(D.capuz):0,fita:D.fita?fm(D.fita):0,galhos:D.galhos,capa:p&&p.u?p.g:p&&p.t>1?D.cor:D.capa,capaA:p?p.a:'#8a6a3a'};
  if(w){o.w={arco:'longo'}[w.f]||w.f;o.wC=w}if(m){if(m.k==='escudo')o.esc=m;else if(m.k==='aljava')o.alj=m;else if(m.k==='foco')o.foco=m}
  f=(g,fr)=>humano(g,o,fr);LKC.set(k,f);return f};
