@@ -135,6 +135,7 @@ function hxVe(c,now){let j=0;for(const f of HXL){const u=(G.t-f.t0-(f.at||0))/f.
 /* projéteis: cada flecha, virote ou lança com o rasto da sua habilidade */
 const HXR={toxica:5,gasarr:5,vinhas:5,flechaex:1,flecharaio:3,flechagelo:2,voltagem:3,lancaraio:3,espelhada:0,mortal:0,perfura:0,cerco:0,rajada:0,barragem:0,bumerangue:0,totespinho:5};
 {const p0=drawPr;drawPr=function(p,now){if(hxOn()&&p.c&&HXR[p.c.id]!=null&&!p.foe)hxTry(()=>{const id=p.c.id,e=elC(p.c)||HXR[id],P=PAL[e],X=hxX(p.x,p.y),Y=hxY(p.x,p.y,p.z);if(X<-30||Y<-30||X>VW+30||Y>VH+30)return;let a=p.dx-p.dy,b=(p.dx+p.dy)*.5;const l=Math.hypot(a,b)||1;a/=l;b/=l;const s=(p.hxS||(p.hxS=++hxN))*13,G1=id==='mortal'||id==='perfura'||id==='cerco',L=G1?46:id==='barragem'||id==='rajada'?18:28;
+   if(vxOn()){if(id==='espelhada'||G1);else return}
    ctx.globalAlpha=.28;pl(X-a*L,Y-b*L,X-a*6,Y-b*6,G1?5:3,P[3]);ctx.globalAlpha=.6;pl(X-a*L*.7,Y-b*L*.7,X-a*6,Y-b*6,G1?3:1,P[1]);
    if(id==='toxica'||id==='gasarr'||id==='vinhas'||id==='totespinho')for(let i=1;i<6;i++){ctx.globalAlpha=.6-i*.09;bota(puf(5,1+i*.35,2+i*.7,i+s),X-a*(4+i*4.4),Y-b*(4+i*4.4)+Math.sin(now/70+i+s)*1.5)}
    else if(id==='flechaex')for(let i=1;i<5;i++){const c=chm(1,10-i,(now/50|0)+i*3);ctx.globalAlpha=.85-i*.15;ctx.drawImage(c,X-a*(3+i*4)-c.width/2|0,Y-b*(3+i*4)-c.height+3|0)}
@@ -142,7 +143,7 @@ const HXR={toxica:5,gasarr:5,vinhas:5,flechaex:1,flecharaio:3,flechagelo:2,volta
    else if(G1){ctx.globalAlpha=.5;for(let i=0;i<3;i++){const q=8+((now/22+i*9+s)%27),w=2+q*.16;pl(X-a*q-b*w,Y-b*q+a*w,X-a*q+b*w,Y-b*q-a*w,1,'#ffffff')}}ctx.globalAlpha=1});p0(p,now)}}
 /* preparar o golpe: energia que se junta e linha de mira nos tiros pesados */
 const HXQ={mortal:'mira',cerco:'mira',cometa:'junta',martelod:'junta',meteoros:'junta',punho:'junta',milecos:'junta',sismo:'chao',terramoto:'chao',condutor:'junta',final:'junta',sacrificio:'junta',combustao:'junta'};
-function hxPrep(g,now){const h=g.h,a=h.act;if(!a||g.over)return;const m=HXQ[a.c.id];if(!m)return;const q=clamp(a.t/a.d,0,1);if(q>.6)return;const u=q/.6,X=hxX(h.x,h.y),Y=hxY(h.x,h.y)-20,e=elC(a.c),p=hxP(e||(a.c.id==='martelod'||a.c.id==='milecos'?3:0));
+function hxPrep(g,now){const h=g.h,a=h.act;if(!a||g.over)return;const m=HXQ[a.c.id];if(!m||m!=='mira'&&vxOn())return;const q=clamp(a.t/a.d,0,1);if(q>.6)return;const u=q/.6,X=hxX(h.x,h.y),Y=hxY(h.x,h.y)-20,e=elC(a.c),p=hxP(e||(a.c.id==='martelod'||a.c.id==='milecos'?3:0));
  if(m==='mira'){const t=a.tg;if(t&&!t.dead){ctx.globalAlpha=.2+.5*u;const A=hxX(t.x,t.y),B=hxY(t.x,t.y)-14,L=Math.hypot(A-X,B-Y),o=now/40%10;for(let i=o;i<L;i+=10)pl(lerp(X,A,i/L),lerp(Y,B,i/L),lerp(X,A,Math.min(1,(i+4)/L)),lerp(Y,B,Math.min(1,(i+4)/L)),1,p[1]);const r=5+(1-u)*13;ctx.globalAlpha=.9;for(let i=0;i<4;i++){const w=i*1.571+u*1.6;pl(A+Math.cos(w)*r,B+Math.sin(w)*r,A+Math.cos(w)*(r-4),B+Math.sin(w)*(r-4),2,p[1])}}}
  if(m==='chao'){ctx.globalAlpha=.7*u;anel(X,Y+20,1.6-u*.9,p[2],2,.35,now/60|0);for(let i=0;i<6;i++)bota(pdr(i,3),X+Math.cos(i*1.05)*20,Y+20+Math.sin(i*1.05)*10-u*12*hash(i,2))}
  else{for(let i=0;i<14*FQ;i++){const t=(u*2+hash(i,5))%1,w=hash(i,7)*6.28+u*5,r=(1-t)*32;ctx.globalAlpha=t;ctx.fillStyle=p[i%3];ctx.fillRect(X+Math.cos(w)*r|0,Y+Math.sin(w)*r*.75|0,2,2)}ctx.globalAlpha=.8;bota(puf(e||(p===PAL[3]?3:0),0,2+u*4),X,Y)}ctx.globalAlpha=1}

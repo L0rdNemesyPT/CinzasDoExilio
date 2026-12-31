@@ -3,7 +3,7 @@
    Camada só de desenho, por cima dos efeitos que já existem (efeitos.js): não toca na simulação, nem no loot, nem no dano.
    Lê o que aconteceu (g.fx, g.pr, passos, tochas) e lança partículas com peso, vento e ressaltos.
    GR.pt: 2 muitas, 1 poucas, 0 nenhuma. */
-const PTM=[0,150,380],PTL=[];
+const PTM=[0,150,380,560],PTL=[];
 /* o que anda no ar em cada sítio: [tipo, quantas por segundo num ecrã, cores] */
 const PTA={praia:['po',5,['#e8dcb8','#cfe8ec']],bosque:['folha',5,['#7fa83c','#b8a03a','#c8702a']],cripta:['po',7,['#a8b0a0','#7a8478']],solar:['po',6,['#d8b890','#b8906a']],dunas:['areia',26,['#e8c890','#c89a58']],minas:['po',7,['#c8a870','#8a7458']],tumulo:['po',9,['#e0c088','#b8945a']],cidadela:['po',5,['#f0dcb0','#d8bc88']],pantano:['vaga',5,['#d8ff6a','#8cff5a']],selva:['vaga',4,['#e8ff8a','#9aff6a']],esgoto:['bolha',5,['#a8e060','#6a9a34']],templo:['alma',6,['#c88aff','#8a5aff']],gelo:['neve',34,['#ffffff','#d0e8f8']],fortaleza:['neve',24,['#ffffff','#c8dcf0']],forja:['brasa',15,['#ffb23a','#ff6a1e','#ffe68a']],trono:['brasa',9,['#ff8a3a','#c84a1e']],vazio:['alma',9,['#b06aff','#6a8aff']],porto:['cinza',10,['#8a8480','#c8a890']],vidro:['alma',5,['#dff6ff','#a8d8f0']],ossario:['po',7,['#c8c0a0','#8f8672']],catedral:['po',5,['#ffd8e8','#d8a8c0']],costaM:['neve',7,['#c8d4d8','#8fa0a8']],jardim:['folha',6,['#ffb8d0','#ffe0ea','#a8c860']],muralha:['folha',4,['#ffffff','#d8e0ff']],coracao:['brasa',8,['#ff4a60','#ff8a90']]};
 /* pó que os passos levantam */
@@ -40,7 +40,7 @@ function ptAmb(b,now,dt){const A0=PTA[b];if(!A0)return;const[k,q,C]=A0;for(let i
 let ptG=null;const ptP=new WeakMap();
 function ptLe(g,now,dt){if(ptG!==g){ptG=g;PTL.length=0}if(!(dt>0))return;const m=g.map,h=g.h,vis=(x,y)=>{const X=isoX(x,y)+OX,Y=isoY(x,y)+OY;return X>-40&&Y>-40&&X<VW+40&&Y<VH+60};
  for(const f of g.fx)if(!f.pt){f.pt=1;if(vis(f.x,f.y))ptFx(f)}
- for(const p of g.pr){const e=PEL[p.k]||0;if(e&&Math.random()<dt*(GR.pt===2?26:9)&&vis(p.x,p.y))ptN({f:1,x:p.x,y:p.y,z:p.z||.5,vx:p.dx*.8+(Math.random()-.5),vy:p.dy*.8+(Math.random()-.5),vz:.3,g:e===1?-1:2.5,a:1.6,d:.35+Math.random()*.35,s:1+(Math.random()>.6?1:0),c:PAL[e][Math.random()*3|0],l:1})}
+ for(const p of g.pr){const e=PEL[p.k]||0;if(e&&Math.random()<dt*(GR.pt>=2?26:9)&&vis(p.x,p.y))ptN({f:1,x:p.x,y:p.y,z:p.z||.5,vx:p.dx*.8+(Math.random()-.5),vy:p.dy*.8+(Math.random()-.5),vz:.3,g:e===1?-1:2.5,a:1.6,d:.35+Math.random()*.35,s:1+(Math.random()>.6?1:0),c:PAL[e][Math.random()*3|0],l:1})}
  /* passos: pó, neve ou salpicos, conforme o chão */
  const passo=(o,r,z)=>{const q=ptP.get(o);if(!q){ptP.set(o,{x:o.x,y:o.y,n:0});return}const d=Math.hypot(o.x-q.x,o.y-q.y);q.x=o.x;q.y=o.y;if(d>1.4||z>.1)return;q.n+=d;if(q.n<r)return;q.n=0;const c=PTP[m.b]||'#a8a090';ptJ(o.x,o.y,.03,r>.6?4:1.8,.55,{c,d:.5,g:1.2,up:.7,a:2.4,s:m.b==='gelo'||m.b==='fortaleza'?1:2,k:'fumo'})};
  if(!g.over)passo(h,.42,h.z||0);for(const e of g.mobs)if(!e.dead&&e.aw&&(e.boss||e.big||e.rar===2)&&vis(e.x,e.y))passo(e,.75,0);

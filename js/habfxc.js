@@ -25,7 +25,7 @@ function hxCombo(e,q,c,v){const m=hxC.get(e)||{};if((m[q]||0)>G.t)return;m[q]=G.
 const HXK={p:['#fff','#8ab8ff','#3a68e8','#16245e'],f:['#fff','#8cf06a','#2c9a30','#103a14'],r:['#fff','#ffa050','#d8481a','#4e160a']};
 const HXI2=[0,['#fff','#ffc04a','#f0601a','#5e1a0a'],['#fff','#a8ecff','#3a9ae0','#143a66'],['#fff','#ffee7a','#e0a820','#5a3a0a']];
 const hxBol=(p,r)=>fxS('orb'+p[2]+r,r*2+3,r*2+3,set=>{const c=r+1;for(let y=0;y<r*2+3;y++)for(let x=0;x<r*2+3;x++){const d=Math.hypot(x-c,y-c)/r;if(d>1.15)continue;const l=Math.hypot(x-c+r*.35,y-c+r*.4)/r;set(x,y,d>.88?p[3]:l<.32?'#ffffff':l<.75?p[1]:p[2])}});
-function hxOrb(X,Y,a,R,p,w,at){for(let j=3;j>0;j--){const b=a-j*.2;ctx.globalAlpha=at*(.62-j*.16);ctx.fillStyle=p[2];const q=Math.max(1,w-j);ctx.fillRect(X+Math.cos(b)*R-q/2|0,Y+Math.sin(b)*R*.45-q/2|0,q,q)}ctx.globalAlpha=at;bota(hxBol(p,w),X+Math.cos(a)*R,Y+Math.sin(a)*R*.45)}
+function hxOrb(X,Y,a,R,p,w,at){if(vxOn())return vxOrb(X,Y,a,R,p,w,at);for(let j=3;j>0;j--){const b=a-j*.2;ctx.globalAlpha=at*(.62-j*.16);ctx.fillStyle=p[2];const q=Math.max(1,w-j);ctx.fillRect(X+Math.cos(b)*R-q/2|0,Y+Math.sin(b)*R*.45-q/2|0,q,q)}ctx.globalAlpha=at;bota(hxBol(p,w),X+Math.cos(a)*R,Y+Math.sin(a)*R*.45)}
 function hxEst(g,now){const h=g.h;if(!g.over){const X=hxX(h.x,h.y),Y=hxY(h.x,h.y,h.z||0)-20;
   /* cargas: azul Poder, verde Frenesi, laranja Resistência, cada uma na sua altura */
   let j=0;for(const t in HXK){const n=Math.min(8,h.cg[t]||0);for(let i=0;i<n;i++)hxOrb(X,Y+[-9,1,11][j],now/(620+j*90)*(j&1?-1:1)+i/n*6.283,20+j*2,HXK[t],2,1);j++}
@@ -34,10 +34,10 @@ function hxEst(g,now){const h=g.h;if(!g.over){const X=hxX(h.x,h.y),Y=hxY(h.x,h.y
   /* Combo: marcas que se acendem aos pés; com o que é preciso para o remate, o anel brilha */
   if(h.cmb>0){const k=g.bar.find(c=>c.k.cmb),m=k?k.k.cmb:10,ok=h.cmb>=m;for(let i=0;i<Math.min(10,h.cmb);i++){const a=i*.628-1.57,x=X+Math.cos(a)*27|0,y=Y+20+Math.sin(a)*13|0;ctx.globalAlpha=ok?.75+.25*Math.sin(now/80+i):.8;ctx.fillStyle='#3a2a10';ctx.fillRect(x-2,y-1,5,4);ctx.fillStyle=ok?'#fff6c8':'#ffce5a';ctx.fillRect(x-1,y,3,2)}if(ok){ctx.globalAlpha=.4+.2*Math.sin(now/110);anel(X,Y+20,.86,'#ffe48a',1)}}
   /* Fúria: quanto mais há, mais arde */
-  if(h.rag>=6)for(let i=0;i<Math.min(9,h.rag/4)*FQ;i++){const t=(now/620+hash(i,3))%1;ctx.globalAlpha=(1-t)*.85;ctx.fillStyle=t<.35?'#ffb08a':'#e0301e';ctx.fillRect(X+(hash(i,7)-.5)*22+Math.sin(t*6+i)*2|0,Y+16-t*38|0,2,3)}
-  if(h.pot>0){ctx.globalAlpha=.35+.15*Math.sin(now/120);anel(X,Y+20,.7,'#ffd84a',2,.3,now/90|0)}}
+  if(h.rag>=6&&vxOn())vfPe(1,4,5,X,Y+22,36,42,{s:9,e:8,w:Math.min(1,h.rag/30)});else if(h.rag>=6)for(let i=0;i<Math.min(9,h.rag/4)*FQ;i++){const t=(now/620+hash(i,3))%1;ctx.globalAlpha=(1-t)*.85;ctx.fillStyle=t<.35?'#ffb08a':'#e0301e';ctx.fillRect(X+(hash(i,7)-.5)*22+Math.sin(t*6+i)*2|0,Y+16-t*38|0,2,3)}
+  if(h.pot>0&&vxOn())vfPe(1,2,7,X,Y+22,40,44,{s:4,c:'#d8b050',dy:1.4,w:.7});else if(h.pot>0){ctx.globalAlpha=.35+.15*Math.sin(now/120);anel(X,Y+20,.7,'#ffd84a',2,.3,now/90|0)}}
  /* inimigos: gelo, fogo, choque, veneno, sangue e maldições */
- let n=0;for(const e of g.mobs){if(e.dead||!e.aw)continue;const X=hxX(e.x,e.y),Y=hxY(e.x,e.y);if(X<-10||Y<0||X>VW+10||Y>VH+30)continue;const w=clamp(e.sz*24,8,34),H=eH(e)*24,s=e.id|0;let u=0;
+ let n=0;for(const e of g.mobs){if(e.dead||!e.aw)continue;const X=hxX(e.x,e.y),Y=hxY(e.x,e.y);if(X<-10||Y<0||X>VW+10||Y>VH+30)continue;const w=clamp(e.sz*24,8,34),H=eH(e)*24,s=e.id|0;let u=0;if(vxOn()){n+=vxEst(e,X,Y,w,H,s,now,n);continue}
   if(e.frz>0){u=1;const q=Math.min(1,e.frz*4);const nc=FQ<1?3:e.boss?7:4;ctx.globalAlpha=.8*q;for(let i=0;i<nc;i++){const o=(i/(nc-1)-.5)*2,c=cri(2,(5+Math.abs(o)*4+hash(i,s)*5)*(e.boss?1.7:e.big?1.35:1),o*2.6);ctx.drawImage(c,X+o*w*.8-c.width/2|0,Y+3+(1-Math.abs(o))*3-c.height|0)}ctx.globalAlpha=.8*q;ctx.fillStyle='#fff';for(let i=0;i<3;i++)if((now/240+i*1.3+s)%3<1)ctx.fillRect(X+(hash(i,s)-.5)*w*1.4|0,Y-H*hash(s,i)|0,i?1:2,i?1:2)}
   else if(e.chl>0&&e.chV>.25&&n<16){u=1;ctx.globalAlpha=.4;chao(X,Y,w/38,'#9ee2ff')}
   if(n<(FQ<1?8:18)){if(e.ign>0){u=1;ctx.globalAlpha=.92;for(let i=0;i<(e.boss?4:2);i++){const c=chm(1,(10+hash(i,s)*8)*(e.boss?1.6:1),(now/70|0)+i*3+s);ctx.drawImage(c,X+(hash(s,i)-.5)*w*1.2-c.width/2|0,Y-H*(.15+.4*hash(i,s+2))-c.height*.5|0)}}

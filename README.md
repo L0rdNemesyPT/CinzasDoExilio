@@ -49,6 +49,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/cadeiad.js` | O desenho dessas combinações |
 | `js/perchao.js` | Chão perigoso dos monstros, Orbe que responde a raios, Projétil Glacial e Estalo Elemental |
 | `js/perchaod.js` | O desenho destas |
+| `js/vfx.js`, `js/vfxh.js`, `js/vfxa.js` | Efeitos pintados na placa gráfica: os shaders, o que cada habilidade, zona, projétil e golpe mostra, e auras, estados e bosses. Só desenho; com `GR.vx` a 0 ficam os de `efeitos.js` e `habfx.js` |
 | `js/ruido.js` | Ruído procedural: chão, paredes, névoa, líquidos e o escuro à volta do mapa |
 | `js/chefes.js` | Golpes próprios dos chefes, avisos no chão e poças |
 | `js/historia.js`, `js/vila.js` | História: falas, missões e bónus; cenário das vilas e conversas |
