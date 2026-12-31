@@ -1,5 +1,5 @@
-"""Quem é quem. Uma linha por pessoa: para juntar alguém, acrescenta-se aqui com o id que tem no jogo e corre-se retratos2.py final <id> e gente_i.py.
-cam = (yaw, pitch, roll, zoom, altura) · c = traços, cabelo, roupa e cores (nomes em busto2.c) · luz = cor da luz, da sombra e do contraluz
+"""Quem é quem. Uma linha por pessoa: para juntar alguém, acrescenta-se aqui com o id que tem no jogo e corre-se retratos.py e hud_i.py.
+cam = (yaw, pitch, roll, zoom, altura) · c = traços, cabelo, roupa e cores (nomes em busto.c) · luz = cor da luz, da sombra e do contraluz
 fundo = (cenário do jogo, canto x, canto y, cor, força) · props = [(peça, x, y, tamanho, brilho)] · ex = expressões que usa, além de neutro e olhos fechados"""
 G={}
 def p(id,cam,c,luz,fundo,props=(),ex=''):G[id]=dict(cam=cam,c=c,luz=luz,fundo=fundo,props=props,ex=ex.split())
@@ -46,6 +46,14 @@ p('helga',(-.42,-.03,.05,1.42,-.18),dict(id=29,eq=39,cb=13,fem=1,cic=1,pin=8,jaw
 p('zaco',(.40,.06,.05,1.42,-.18),dict(id=30,eq=40,cb=8,brb=2,jaw=.92,qx=.94,sob=.8,nz=1.0,nzl=1.10,lab=.9,mac=1.12,pes=.92,vel=.2,olh=.90,inc=.5,gan=.4,cmp=1.04,lar=.95,rala=-.25,pele='#7a5038',cab='#1a1614',iris='#7ae0a0',luz='#80ffb0',tec='#1e3028',tec2='#2e4438',mc=.45),('#e8e0c8','#1c3c3c','#70f0a0'),('esgoto',.7,.1,'#2a6448',.9),(),'misterioso feliz')
 p('doriano',(-.36,.05,-.03,1.46,-.14),dict(id=31,eq=41,cb=6,brb=4,jaw=.98,qx=1.0,sob=1.0,nz=1.08,nzl=1.20,lab=.75,mac=1.05,vel=.95,olh=.92,gan=.3,cmp=1.06,lar=.97,pele='#b08a70',cab='#a8a49a',iris='#5a80a8',luz='#80c8ff',tec='#a89a78',tec2='#20385a'),('#ffe4c0','#28407a','#80c8ff'),('catedral',.4,.1,'#3a5a90',.9),[('livro',.60,.30,.46,.9),('foc5',-.62,.20,.46,1.2)],'misterioso preocupado')
 p('mercador',(.38,.03,.05,1.52,-.02),dict(id=32,eq=42,cb=8,brb=5,jaw=1.08,qx=.96,sob=.8,nz=1.22,nzl=1.06,lab=1.0,gor=.9,mac=1.05,vel=.45,olh=.96,gan=.4,lar=1.08,pele='#a4704a',cab='#241a16',iris='#5a3e20',luz='#ff7a50',plu='#2a6a6a',tec='#7a2430',tec2='#b08a3a',mc=.45,sq=.3,bo=.3),(*FG,'#ffc060'),('cidadela',.4,.2,'#b07a2a',.95),[('mbau',-.64,.42,.50,.9),('fm3',.66,.30,.36,1),('fv3',.50,.38,.30,1)],'feliz surpreendido irritado')
+# ---------- tropas do Exército (sem expressões; vão para o pacote ilus-ecras) ----------
+AZ=dict(tec='#1e3560',tec2='#c8b890',met='#80868e')
+p('tr_inf',(.30,.02,.0,1.92,-.62),dict(id=40,eq=50,cb=8,brb=2,jaw=1.12,qx=1.1,sob=1.15,nz=1.15,nzl=.98,lab=.85,pes=1.2,vel=.35,olh=.92,cic=1,fr=.5,suj=.5,pele='#b07e60',cab='#4a3226',iris='#6a7a80',**AZ),(*CZ,'#90b8ff'),('fortaleza',.4,.15,'#5a6a8a',.9))
+p('tr_lan',(-.28,.02,.02,2.12,-.36),dict(id=41,eq=51,cb=8,brb=5,jaw=.98,qx=1.0,sob=.95,nz=1.0,nzl=1.14,lab=.8,pes=1.05,vel=.5,olh=.90,gan=.5,cmp=1.04,suj=.4,pele='#a8785a',cab='#6a4a30',iris='#5a6a50',**AZ),(*Q,'#a0c0ff'),('muralha',.3,.15,'#6a7088',.9))
+p('tr_arq',(.32,.0,.0,1.94,-.60),dict(id=42,eq=52,cb=8,jaw=.94,qx=.92,sob=.75,nz=.94,nzl=1.04,lab=.95,pes=.95,vel=.1,olh=.98,inc=.2,mac=1.08,pele='#9a6a4c',cab='#2a1e16',iris='#5a7a3a',plu='#b8b0a0',**AZ),(*CZ,'#98c0ff'),('bosque',.4,.1,'#4a6a6a',.9))
+p('tr_cav',(.20,.02,.0,2.28,-.58),dict(id=43,eq=53,cb=8,luz='#241c18',plu='#8a2420',cab='#1c1512',**AZ),(*FG,'#90b0ff'),('fortaleza',.7,.15,'#7a5a4a',.9))
+p('tr_cur',(-.26,.04,.03,2.16,-.38),dict(id=44,eq=54,cb=8,fem=1,jaw=.86,qx=.84,sob=.4,nz=.80,nzl=.94,lab=1.05,mac=1.04,pes=.82,olh=1.0,mc=.35,pele='#c0927a',cab='#5a3a28',iris='#4a8a6a',luz='#80ffa8',plu='#4a7a3a',tec='#c0b8a4',tec2='#2c6a4a',met='#8a8c90'),('#ffeed8','#2c4a44','#90ffc0'),('catedral',.4,.1,'#5a8a78',.85))
+TROPAS=['tr_inf','tr_lan','tr_arq','tr_cav','tr_cur']
 # ---------- expressões: mudam só a cara ----------
 EX={'feliz':dict(mc=1.0,mo=.35,mw=1.10,sq=.55,bo=.45,bi=.15,fr=-1),'preocupado':dict(bi=1.0,bo=-.25,mc=-.55,eo=1.08,fr=.35,mw=.95),'triste':dict(bi=1.15,bo=-.55,mc=-.85,eo=.80,sq=0),'irritado':dict(bi=-1.0,bo=.45,fr=1.3,mc=-.45,sn=1,eo=.86,sq=.35,mo=.22,mw=1.04),'surpreendido':dict(bi=.9,bo=.9,eo=1.34,mo=.75,mw=.86,sq=0,fr=-1),'ameacador':dict(bi=-1.1,bo=.2,fr=1.2,mc=.35,sq=.7,eo=.80),'ferido':dict(fe=1,bi=.55,bo=-.4,eo=.70,sq=.5,mc=-.6,mo=.30,fr=.8),'misterioso':dict(bi=-.35,bo=.75,mc=.65,sq=.6,eo=.88,mw=.97)}
 FECHA=dict(fecha=1)

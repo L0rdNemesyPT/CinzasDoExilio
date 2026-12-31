@@ -9,7 +9,7 @@ def w(n,a,q):
 def limpa(a):
     """tira o grão que não se vê e que pesa: onde há pouca luz ou pouca forma"""
     l=a@np.array([.3,.59,.11],np.float32);v=B((l-B(l,3))**2,5)**.5;k=np.clip((v-.010)/.030,0,1)*np.clip(l/.16,.15,1);k=B(k,3)[...,None];return cv2.bilateralFilter(a.astype(np.float32),5,.07,2.2)*(1-k*.75)+a*k*.75
-for id in gente.G:
+for id in [q for q in gente.G if q not in gente.TROPAS]:
     f=f'/tmp/ret2/{id}_n.npy'
     if not os.path.exists(f):continue
     a=np.load(f);T=a.shape[0];w('r_'+id,limpa(a),72);G[id]={}

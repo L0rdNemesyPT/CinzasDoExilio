@@ -91,10 +91,10 @@ def faces(id,S):
 if __name__=='__main__':
     if sys.argv[1]=='final':
         os.makedirs('/tmp/ret2',exist_ok=True);S=720
-        for id in sys.argv[2:] or list(gente.G):
+        for id in sys.argv[2:] or [q for q in gente.G if q not in gente.TROPAS]:
             if os.path.exists(f'/tmp/ret2/{id}_ok'):continue
             g=esculpe(id,S);np.save(f'/tmp/ret2/{id}_n.npy',cv2.resize(pinta(id,S,g),(560,560),interpolation=cv2.INTER_AREA))
-            if id!='um':
+            if id!='um' and id not in gente.TROPAS:
                 j=faces(id,S)
                 for e in ['fecha']+gente.G[id]['ex']:
                     k=esculpe(id,S,e,j);G2=g.copy();G2[j[1]:j[3],j[0]:j[2]]=k[j[1]:j[3],j[0]:j[2]];np.save(f'/tmp/ret2/{id}_{e}.npy',cv2.resize(pinta(id,S,G2,j),(560,560),interpolation=cv2.INTER_AREA))
