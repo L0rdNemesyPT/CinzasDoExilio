@@ -1,7 +1,7 @@
 'use strict';
-/* ===== BARRA DE COMBATE ILUSTRADA E RETRATOS =====
+/* ===== BARRA DE COMBATE ILUSTRADA =====
    Só aspeto: lê o que hud() (barras.js) já calculou e o estado do jogo, e nunca muda nada na luta. Quem a desliga (GR.hu 0, nível Baixo ou ícones em pixel art) fica com a barra de antes, que continua inteira por baixo.
-   As molduras e os retratos estão em icones/ilus-hud.bin (testes/arte/hud_i.py); ILGP diz onde fica o buraco de cada moldura. A classe .hil no <html> liga os estilos do fim do index.html.
+   As molduras estão em icones/ilus-hud.bin (testes/arte/hud_i.py) e os retratos em retratos.js; ILGP diz onde fica o buraco de cada moldura. A classe .hil no <html> liga os estilos do fim do index.html.
    hud() corre 9 vezes por segundo; o líquido das esferas mexe-se em hiAnima, até 30 vezes por segundo. */
 const hiTem=()=>arQ===1&&!!ARX[1].b[6]&&ARM.has('hvida'),hiOn=()=>GR.hu===1&&hiTem();
 const hiMexe=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -10,7 +10,7 @@ const HI={on:null,u:'',e:0,q:{},b:0};
 const HIM=new Map();function hiImg(n){const u=arUrl(n);if(!u)return null;let i=HIM.get(n);if(!i||i.u!==u){i=new Image();i.u=u;i.src=u;HIM.set(n,i)}return i.complete&&i.naturalWidth?i:null}
 /* liga ou desliga os estilos, e dá-lhes os endereços das molduras */
 function hiLiga(){const on=hiOn(),u=on?arUrl('hvida'):'';if(HI.on===on&&HI.u===u)return on;HI.on=on;HI.u=u;const r=document.documentElement;r.classList.toggle('hil',on);HV.clear();HI.q={};
- if(on){for(const k of['hcasa','hcasae','hbarra','hbarrac','hmapa','hcartao','hfaixa','harco','hraro','hchefe','hpapel'])r.style.setProperty('--'+k,`url(${arUrl(k)})`);for(const k of['hcasa','hcasae','hbarra','hbarrac','hmapa','hcartao'])r.style.setProperty('--s'+k,ILGP[k][0]);hiMonta()}
+ if(on){for(const k of['hcasa','hcasae','hbarra','hbarrac','hmapa','hcartao','hfaixa','harco0','harco1','harco2','harco3','harco4','harco5','hraro','hchefe','hpapel'])r.style.setProperty('--'+k,`url(${arUrl(k)})`);for(const k of['hcasa','hcasae','hbarra','hbarrac','hmapa','hcartao'])r.style.setProperty('--s'+k,ILGP[k][0]);hiMonta()}
  const m=$('mini');m.width=on?248:124;m.height=on?168:84;return on}
 /* põe a moldura n à volta de uma caixa com D de lado, com o buraco certo sobre ela */
 function hiAro(e,n,D,fo=1){const[x,y,w,h,a]=ILGP[n],W=D/w*fo,H=W/a;e.src=arUrl(n);Object.assign(e.style,{width:W+'px',height:H+'px',left:(D/2-(x+w/2)*W)+'px',top:(D/2-(y+h/2)*H)+'px'})}
@@ -20,7 +20,7 @@ function hiMonta(){for(const[b,n,k]of[[$('gLb'),'hvida','v'],[$('gMa').parentNod
  if(!$('efi')){const e=document.createElement('button');e.id='efi';e.dataset.a='efV';e.setAttribute('aria-label','Efeitos ativos');$('efe').after(e)}
  if(!$('dng')){const e=document.createElement('div');e.id='dng';e.className='op';$('boss').before(e)}
  if(!$('bMd')){const e=document.createElement('div');e.id='bMd';e.innerHTML='<span class="cw"><img class="cf" alt=""></span><canvas class="cr" width="96" height="96"></canvas><img class="mo" alt="">';$('boss').prepend(e);$('bM').insertAdjacentHTML('beforebegin','<div id="bEf"></div>');$('bH').insertAdjacentHTML('beforebegin','<em id="bLg"></em>')}
- if(!$('hPt')){const e=document.createElement('div');e.id='hPt';e.innerHTML='<img alt=""><i></i>';$('hN').parentNode.prepend(e);$('hR').insertAdjacentHTML('afterend','<small id="hX"></small>')}}
+ if(!$('hPt')){const e=document.createElement('div');e.id='hPt';$('hN').parentNode.prepend(e);$('hR').insertAdjacentHTML('afterend','<small id="hX"></small>')}}
 /* ---------- líquido das esferas ---------- */
 const HLQ={v:{c:['#ff7a55','#c81e18','#4a0606','#ffd0b0'],l:0,p:0,s:0},m:{c:['#7ab8ff','#1c56c8','#071642','#d0ecff'],l:0,p:0,s:0}};
 function hiLiq(k,alvo,now,dt,x){const Q=HLQ[k],cv=HI[k];if(!cv)return;const c=cv.getContext('2d'),R=68,t=now/1000,d=alvo-Q.l;Q.l+=d*Math.min(1,dt*7);if(Math.abs(alvo-Q.p)>.004)Q.s=Math.min(1,Q.s+Math.abs(alvo-Q.p)*3);Q.p=alvo;Q.s=Math.max(0,Q.s-dt*.7);
@@ -46,6 +46,8 @@ const EFI={'Grito':['h_grito'],'Riposta':['h_riposta'],'Oferenda':['h_oferenda']
  'A arder':['h_combustao',1],'Envenenado':['h_s_veneno',1],'A sangrar':['h_s_hemor',1],'Em choque':['h_s_choq',1],'Arrefecido':['h_a_coldh',1],'Sem Armadura':['h_s_quebra',1],'Delírio':['h_a_veu',1],
  Veloz:['h_s_rapid'],Vigoroso:['h_a_vital'],Blindado:['h_a_ferro'],'Incendiário':['h_a_brasa'],'Gélido':['h_a_ggelo'],Trovejante:['h_a_trovoada'],Regenerador:['h_s_auVid'],'Vampírico':['h_s_vamp'],Explosivo:['h_s_expl'],'Aura de Fúria':['h_a_odio'],
  'S. Meteórico':['h_meteoros'],'S. Gelado':['h_novagelo'],'S. Tempestade':['h_tempsel'],'S. Sombrio':['h_nevoa'],'S. Aceleração':['h_a_vento'],'S. Divino':['h_a_guardioes'],'S. Procura':['h_t_ouro'],'S. Maciço':['h_s_gigan'],'S. Reposição':['h_t_sang'],'S. Saber':['livro'],'S. Resistência':['h_a_lacarq'],'S. Diamante':['h_s_crit']};
+/* modificadores dos Raros, roubados por ti ou à vista: um ícone por cada um (chaves de RMOD) */
+{const M={fogo:'h_s_fogo',gelo:'h_s_gelo',raio:'h_s_raio',caosE:'h_s_caosI',crit:'h_s_crit',prec:'h_a_mira',proj:'h_s_multi',area:'h_s_area',arde:'h_combustao',arref:'h_a_coldh',eletr:'h_s_choq',empal:'h_empalar',ven:'h_s_veneno',san:'h_s_hemor',parte:'h_s_quebra',ator:'h_s_atord',enr:'h_s_raiva',enrS:'h_a_presenca',rapido:'h_s_rapid',lentR:'h_passod',alma:'h_almas',fumo:'h_nevoa',vigor:'h_a_vital',emp:'h_s_brutal',rF:'jo_rubi',rC:'jo_saf',rL:'el_topazio1',rX:'el_ametista1',esc:'h_a_lacarq',regen:'h_s_auVid',blind:'h_a_ferro',evas:'h_a_vento',critR:'jo_dia',semA:'boar5',resA:'elar5',magma:'h_magma',prox:'h_s_perto',minF:'h_a_guardioes',aPre:'h_vento',furia:'h_a_odio',aEsc:'esc5',aRes:'h_s_auDef',inv:'h_a_gmorte',bolha:'h_tempaco',peso:'h_correntes',rec50:'h_maldicao',vamp:'h_s_vamp',cura:'h_vinhas',sifM:'h_s_sifao',sifF:'fv5',trF:'h_incinerar',trC:'h_passogelo',trL:'h_relampasso',libF:'h_bolafogo',libC:'h_novagelo',libL:'h_arco',exE:'h_estilhacos',muro:'h_chamas',pris:'h_prisao',temp:'h_tempsel',mir:'h_estalo',bomb:'h_granada',cadav:'h_cadaver',plant:'h_totespinho',pedraV:'h_avalancha',crist:'h_estilhada',podL:'h_a_lacgolem',revM:'h_a_lacmago',expl:'h_s_expl',expC:'h_cometa',expR:'h_bolaraio',chF:'h_vulcao',chC:'h_projglac',chL:'h_condutor',abis:'h_meteoros',alq2:'h_s_geSel',ralo:'h_a_praga'};for(const k in RMOD)if(M[k])EFI[RMOD[k].n]=[M[k]]}
 const efiDe=n=>EFI[n]||EFI[n.replace(/ ×.*/,'')]||['h_a_mira'],EFM=new Map();
 const efH=(n,c,m)=>`<span class="ef${m?' mau':''}" style="--c:${c}"><img src="${arUrl(efiDe(n)[0])||''}" alt="${n}"><i></i><b></b></span>`;
 function hiEf(e,L,k){/* L = [nome, cor, valor, é contagem e não segundos] */const s=L.map(q=>q[0].replace(/ ×.*/,'')).join('|');if(HI.q[k]!==s){HI.q[k]=s;e.innerHTML=L.map(q=>efH(q[0],q[1],efiDe(q[0])[1])).join('');e.hidden=!L.length}
@@ -93,10 +95,10 @@ function hiHud(){const g=G,h=g.h,S=g.S,H=g.H,cf=A.cfg.hud!==0,Q=HI.q;
  for(const[id,s]of[['V','fvida'],['M','fmana'],['X','elixir1'],['Y','elixir2']]){const b=$('bf'+id),it=H.eq[s],k=b.querySelector('.fk'),u=it?itUrl(it):'';if(Q['f'+id]!==u){Q['f'+id]=u;k.hidden=!u;for(const m of k.children)if(u)m.src=u}const p=parseFloat(HV.get('widthf'+id)||'0')/100;hSe('fc'+id,(p>=.995?0:30+(1-p)*62).toFixed(1),v=>k.children[1].style.clipPath=`inset(${v}% 0 0 0)`);const t=HV.get('tn'+id)||'',m=t.match(/(\d+\/\d+|\d+ s)$/);hSe('fn'+id,!it?'':m?m[1]:'',v=>b.querySelector('.fn').textContent=v)}
  hiEf($('efi'),cf?efLista(g).slice(0,8):[],'efi');
  /* topo: retrato e as mesmas informações, em linhas curtas para não chegarem aos botões */
- hSe('hpt',arUrl('p_'+H.c),v=>$('hPt').firstChild.src=v);{const T=[...(HV.get('thP')||'').split(' · '),...(cf?(HV.get('thR')||'').split(' · '):[])].filter(Boolean),w=innerWidth<350?20:innerWidth<375?21:23,L=[];for(const t of T){const l=L[L.length-1];if(l&&(l+' · '+t).length<=w)L[L.length-1]=l+' · '+t;else L.push(t)}hSe('hx',L.slice(0,4).join('\n'),v=>$('hX').textContent=v)}
+ hSe('hpt',reTem(H.c)||heroFace(H),v=>$('hPt').innerHTML=reTem(H.c)?reHTML(H.c,'mini0'):`<img class="bn" src="${v}" alt=""><i></i>`);{const T=[...(HV.get('thP')||'').split(' · '),...(cf?(HV.get('thR')||'').split(' · '):[])].filter(Boolean),w=innerWidth<350?20:innerWidth<375?21:23,L=[];for(const t of T){const l=L[L.length-1];if(l&&(l+' · '+t).length<=w)L[L.length-1]=l+' · '+t;else L.push(t)}hSe('hx',L.slice(0,4).join('\n'),v=>$('hX').textContent=v)}
  hiBoss(g);
  /* perigo, golpes, cura e nível */
- const p=clamp(h.hp/S.life,0,1),d=$('dng');hSe('dg',g.over?0:p<.35?+(.25+(.35-p)*2).toFixed(2):0,v=>{d.style.setProperty('--d',v);d.classList.toggle('on',v>0)});if(Q.hp!=null&&Q.g===g){if(Q.hp-p>.07&&hiMexe()){hiAnda($('gLb'),'dor');hiAnda(d,'dor')}else if(p-Q.hp>.09&&hiMexe())hiAnda($('gLb'),'cura');if(H.lv>Q.lv&&hiMexe()){hiAnda($('hPt'),'nv');hiAnda($('bot').querySelector('.xpw'),'nv')}}Q.hp=p;Q.lv=H.lv;Q.g=g;
+ const p=clamp(h.hp/S.life,0,1),d=$('dng');hSe('dg',g.over?0:p<.35?+(.25+(.35-p)*2).toFixed(2):0,v=>{d.style.setProperty('--d',v);d.classList.toggle('on',v>0)});if(Q.hp!=null&&Q.g===g){if(Q.hp-p>.07&&hiMexe()){hiAnda($('gLb'),'dor');hiAnda(d,'dor')}else if(p-Q.hp>.09&&hiMexe())hiAnda($('gLb'),'cura');if(H.lv>Q.lv&&hiMexe()){hiAnda($('hPt'),'nv');hiAnda($('bot').querySelector('.xpw'),'nv')}}if(H.lv>Q.lv)HI.fz=performance.now()+3500;Q.hp=p;Q.lv=H.lv;Q.g=g;retHeroi(g,p);
  hSe('bn',g.ban?g.ban.s:'',v=>{const b=$('ban');if(!v)return;b.classList.toggle('mau',!!(HI.bt&&HI.bt.boss&&v===HI.bt.bn));if(hiMexe())hiAnda(b,'surge')})}
 {const h0=hud;hud=function(){const on=hiLiga();h0.apply(this,arguments);if(on&&G)try{hiHud()}catch(e){if(!HI.er){HI.er=1;console.warn('barra ilustrada',e)}}}}
 {const s0=hudSk;hudSk=function(){s0.apply(this,arguments);HI.q={};HI.bt=null;HI.hx=null}}
@@ -109,17 +111,14 @@ const HAR=new WeakMap();function hiLuzH(s,o){if(!GR.hu||o.roll)return;let c=HAR.
 /* símbolo pequeno por cima do que ainda está por abrir */
 function hiSinais(g,now,vis){if(!HI.on)return;for(const o of g.ob){if(o.st||!vis(o.x,o.y)||!g.map.see[(o.y|0)*g.map.N+(o.x|0)])continue;const i=hiImg(hmIc(o));if(!i)continue;const d=Math.hypot(o.x-g.h.x,o.y-g.h.y);if(d<1.1)continue;TQ.push([{im:i,c:o.k==='bau'?'#c89a4a':o.cor||'#e8c070',a:d>9?.7:.95},isoX(o.x,o.y)+OX,isoY(o.x,o.y,o.k==='bau'?1.0:1.75)+OY+Math.sin(now/520+o.x)*1.6,'',o.k==='bau'?9:11])}}
 function hiSinal(c,s,x,y,r){const e=c.globalAlpha;c.globalAlpha=s.a;c.fillStyle='rgba(14,8,6,.85)';c.strokeStyle='#120806';c.lineWidth=r*.42;c.beginPath();c.moveTo(x,y+r*1.62);c.lineTo(x-r*.45,y+r*.8);c.lineTo(x+r*.45,y+r*.8);c.closePath();c.fillStyle=s.c;c.fill();c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.fillStyle='#160d0a';c.fill();c.save();c.clip();c.drawImage(s.im,x-r*1.1,y-r*1.1,r*2.2,r*2.2);c.restore();c.lineWidth=r*.18;c.strokeStyle=s.c;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.globalAlpha=e}
-/* ---------- retratos ---------- */
-const reTem=c=>GR.hu===1&&arQ===1&&ARX[1].b[6]?arUrl('p_'+c):null;
-/* retrato vivo: respira, pestaneja, e a luz mexe-se */
-function reHTML(c,k=''){const u=reTem(c);if(!u)return'';const o=ILGP.olhos[c],f=ILGP.harco;return`<span class="ret ${k}" style="--r:${(-performance.now()%6000/1000).toFixed(1)}s;--rc:${CC[c]}"><span class="rj"><span class="rb"><img src="${u}" alt="${CLS[c].n}"><img class="ol" src="${arUrl('pf_'+c)}" alt="" style="left:${o[0]}%;top:${o[1]}%;width:${o[2]}%;height:${o[3]}%"></span><i></i></span><b></b></span>`}
+/* ---------- retratos (o sistema está em retratos.js) ---------- */
 {const f0=heroFace;heroFace=function(H){return reTem(H.c)||f0(H)};const c0=clsImg;clsImg=function(k){return reTem(k)||c0(k)}}
 /* trocou-se de ícones: a barra vai atrás */
 {const a0=arUsa;arUsa=function(){a0.apply(this,arguments);if(HI.on===null)return;hiLiga();if(typeof mode!=='undefined'&&mode==='home'&&boot.ok)homeUI()}}
 /* as imagens chegaram com o Esconderijo já aberto: põe o retrato */
 {const a0=arHab;arHab=function(){a0.apply(this,arguments);if(typeof mode!=='undefined'&&mode==='home'&&boot.ok&&hiOn()!==HI.on)homeUI()}}
 {const h0=homeUI;homeUI=function(){hiLiga();h0.apply(this,arguments);const p=$('who').querySelector('.por'),H=Hc();if(p&&H&&HI.on)p.innerHTML=reHTML(H.c,'mini0')}}
-ACT.retr=()=>{const H=Hc();if(!reTem(H.c))return;pop('retr',`${reHTML(H.c,'gr')}<b class="ptt" style="text-align:center">${esc(H.n)}</b><p style="text-align:center;margin:2px 0 0">Nv. ${H.lv} · ${H.asc?ASC[H.asc].n:CLS[H.c].n}</p><p style="text-align:center">${CLS[H.c].d}</p>`)};
+ACT.retr=()=>{const H=Hc();if(!reTem(H.c))return;pop('retr',`${reHTML(H.c,'gr')}<b class="ptt" style="text-align:center;padding:0;display:block">${esc(H.n)}</b><p style="text-align:center;margin:2px 0 0">Nv. ${H.lv} · ${H.asc?ASC[H.asc].n:CLS[H.c].n}</p><p style="text-align:center">${CLS[H.c].d}</p>`)};
 {const s0=sheetNew;sheetNew=function(){s0.apply(this,arguments);if(HI.on&&sheet==='new'){const g=$('shB').querySelector('.sg.fr');if(g)g.insertAdjacentHTML('beforebegin',reHTML(nC,'gr novo'))}}}
 /* ---------- abrir e fechar ---------- */
 {const c0=closeS;closeS=function(){const v=HI.on&&hiMexe()&&sheet&&!$('sheet').hidden;c0.apply(this,arguments);if(v&&$('sheet').hidden){let e=$('shF');if(!e){e=document.createElement('div');e.id='shF';document.body.append(e)}hiAnda(e,'on')}}}

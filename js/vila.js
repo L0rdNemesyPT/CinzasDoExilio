@@ -37,7 +37,7 @@ function goVila(a){const V=VILA[a],H=Hc();if(!HD||!HD.vila)HDcasa=HD;PST={dung:{
  HD.m.deco=HD.m.deco.filter(d=>!HD.casas.some(c=>Math.hypot(c.x-d.x,c.y-d.y)<1.7));closeP();closeS();const[x,y]=kp(0,-.6);cam.x=isoX(x,y);cam.y=isoY(x,y);homeUI();sfx('clique');if(a===vAtual(H)&&irisNova(H)&&!H.cn['v'+a]){H.cn['v'+a]=1;fala('iris')}}
 function sairVila(){PST=HST0;HD=HDcasa;HDcasa=null;goHome()}
 /* ---------- conversas ---------- */
-const genU=k=>{const n='gn'+k;let u=ICN.get(n);if(!u){const s=spr('gn|'+k,g=>{g.sc(1.9).rz(.62);GENM[k](g,'i')},{outline:true,shadow:0});u=crop(s);ICN.set(n,u);SPR.delete('gn|'+k)}return u};
+let genU=k=>{const n='gn'+k;let u=ICN.get(n);if(!u){const s=spr('gn|'+k,g=>{g.sc(1.9).rz(.62);GENM[k](g,'i')},{outline:true,shadow:0});u=crop(s);ICN.set(n,u);SPR.delete('gn|'+k)}return u};
 const palco=(k,a)=>`<div class="stage fr" style="position:relative;background:#120c10"><img src="${thumb(VILA[a].b,null)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75"><img src="${genU(k)}" alt="" style="position:relative;height:100%;max-height:150px;object-fit:contain;margin:auto;display:block"></div>`;
 const dito=L=>L.map(t=>`<p class="dito">${t}</p>`).join('');
 function qCarta(H,q){const n=qMax(q),v=qVal(H,q),d=DUNG.find(d=>d.id===q.d);return`<div class="sg fr" style="margin-top:10px"><b style="color:#ffe08a;font-size:calc(17px*var(--z))">${q.t}</b><p style="margin:2px 0 6px">${qObj(q)}</p><div class="xp"><i style="width:${v/n*100}%"></i></div><p style="margin:6px 0 0;color:#ffd98a">Prémio: ${q.r.es?'escolhes um de três':rTxt(q.r)}</p></div><button class="btn gold wide" data-a="dI" data-v="${q.d}">Ir para ${d.n}</button>`}
