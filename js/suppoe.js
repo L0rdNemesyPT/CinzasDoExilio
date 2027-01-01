@@ -78,7 +78,7 @@ Object.assign(SU,{
  ln17:{ln:1,n:'Coro dos Sinos',at:'d',cm:12,c:'#ffe9a0',on:k=>!!k.cmb,d:'Gastar Combo dá 2 cargas de Poder, +30% de dano',e:{cmP:2,more:30}},
  ln18:{ln:1,n:'Beijo da Aranha',at:'d',cm:15,c:'#9ae04a',on:k=>!!k.c,d:'+9% de dano por cada veneno no inimigo, até 7. +40% de envenenar',e:{pob:9,pois:40}},
  ln19:{ln:1,n:'Volta da Fenda',at:'d',cm:18,c:'#c08aff',tk:'proj',d:'Os projéteis atravessam tudo e voltam para ti',e:{ret:1,pierce:20}},
- ln20:{ln:1,n:'Cadeia Sem Fim',at:'d',cm:18,c:'#fff27a',tk:'proj arcl totem',d:'+5 saltos para outros alvos',e:{chain:5}},
+ ln20:{ln:1,n:'Cadeia Sem Fim',at:'d',cm:18,c:'#fff27a',tk:'proj arcl',d:'+5 saltos para outros alvos',e:{chain:5}},
  ln21:{ln:1,n:'Duas Bocas',at:'i',cm:15,c:'#e06aff',bu:1,on:k=>k.k==='curse',d:'Esta maldição junta-se a outra que o inimigo já tenha, com mais 15% de efeito',e:{cuD:1,cuE:15}},
  ln22:{ln:1,n:'Refrão da Torre',at:'i',cm:25,c:'#d0a8ff',tg:'s',nt:'canal orb zone totem trap corpse',on:k=>!!k.c,d:'Cada uso repete o feitiço mais 3 vezes, com 32% do dano',e:{ec3:32}},
  ln23:{ln:1,n:'Três Venenos',at:'i',cm:15,c:'#b86aff',on:k=>!!k.c,d:'Ganha 45% do dano Elemental como Caos',e:{fxX:45}},

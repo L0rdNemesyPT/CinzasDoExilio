@@ -61,7 +61,7 @@ const QEN={aoeA:'+{}% de dano',aoe:'+{}% de área',spd:'+{}% de velocidade',cdr:
 const qEf=id=>{const k=SK[id];return QKI[id]||[QKT[k.k]||{more:.5},QKX[k.k]||null]};
 const qTxt=(id,q)=>{const[a,b]=qEf(id),f=(o,m)=>Object.entries(o).map(([k,v])=>QEN[k].replace('{}',nf(v*m)).replace('+2 projétil','+2 projéteis')).join(', ');return f(a,q||20)+(b&&(q>=20||!q)?(q?', ':' e, aos 20%, ')+f(b,1):'')};
 /* ---------- suportes novos ---------- */
-SU.area.tk+=' erup totem';SU.conc.tk+=' erup totem';SU.longa.tk+=' totem';SU.onda2.tk+=' erup totem';SU.perf.tk+=' totem';SU.ricoc.tk+=' totem';
+SU.area.tk+=' erup totem';SU.conc.tk+=' erup totem';SU.longa.tk+=' totem';SU.onda2.tk+=' erup totem';
 Object.assign(SU,{
  totm:{n:'Totem',c:'#c89a5a',nt:'leap dash spin totem trap orb zone corpse',d:'Um totem lança a habilidade por ti durante 8 s, com -35% de dano',e:{tot:1,more:-35}},
  armd:{n:'Armadilhar',c:'#a8b0bc',nt:'leap dash spin totem trap orb zone corpse',d:'A habilidade fica no chão e dispara quando alguém se aproxima, com +55% de dano',e:{arm:1,more:55}},

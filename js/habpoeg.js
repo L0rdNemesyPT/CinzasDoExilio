@@ -26,9 +26,9 @@ function anelFogo(p,e){const m=p.anel;p.anel=0;for(let i=0;i<12;i++)shoot(p.c,e.
 /* ---------- canalizadas: repetem o golpe, crescem até ao dobro e param sem mana, sem alvo ou perante um golpe forte ---------- */
 function canalStep(a,c,dt){const h=G.h,k=c.k,S=G.S,g=S.g,fim=()=>{a.t=a.d};h.atk=clamp(1-(a.t/a.tq)%1,0,1);
  if(k.cf==='roda'){h.dir=Math.floor(a.t*20)%8;const e=near(h.x,h.y,5,1)[0];if(e&&k.mv&&Math.hypot(e.x-h.x,e.y-h.y)>.8){const d=h.dir;heroGo(e.x,e.y,dt,.7);h.dir=d}}
- if(a.nx==null){a.nx=a.tq*.5;a.mg=gastaCg(c)}
- for(let z=0;a.t>=a.nx&&a.t<a.d&&z<4;z++){a.nx+=a.tq;a.n++;
-  if(a.n>1){const dg=c.caD?null:danger();if(dg&&dg.g.dm>S.life*.12&&dg.l<1.1&&h.rcd>0)return fim();if(g('fxFree'));else if(g('fxLife')||c.sgm){if(h.hp<c.mana+S.life*.25)return fim();h.hp-=c.mana}else{if(h.mp<c.mana)return fim();h.mp-=c.mana}}
+ if(a.nx==null){a.nx=a.tq*.5;a.mg=gastaCg(c)*multUso(c)}
+ for(let z=0;a.t>=a.nx&&a.t<a.d&&z<4;z++){const gr=a.ec;a.ec=0;if(c.echo&&!gr&&Math.random()*100<c.echo){a.ec=1;a.nx+=a.tq*.15}else a.nx+=gr?a.tq*.85:a.tq;a.n++;
+  if(a.n>1&&!gr){const dg=c.caD?null:danger();if(dg&&dg.g.dm>S.life*.12&&dg.l<1.1&&h.rcd>0)return fim();if(g('fxFree'));else if(g('fxLife')||c.sgm){if(h.hp<c.mana+S.life*.25)return fim();h.hp-=c.mana}else{if(h.mp<c.mana)return fim();h.mp-=c.mana}}
   c.gn=0;let t=a.tg;if(!t||t.dead||Math.hypot(t.x-h.x,t.y-h.y)>k.rng+t.sz*.6+.4||!los(h.x,h.y,t.x,t.y))t=a.tg=near(h.x,h.y,k.rng,1).find(e=>los(h.x,h.y,e.x,e.y));if(!t)return fim();
   const m=a.mg*(1+Math.min(1+(c.caG||0)/100,a.t/2.4)),q=Math.atan2(t.y-h.y,t.x-h.x),e=elC(c);if(k.cf!=='roda')h.dir=dirOf(t.x-h.x,t.y-h.y);
   if(k.cf==='roda'){for(const o of near(h.x,h.y,c.r))hurtMob(o,c,m);fxp({k:'corte',x:h.x,y:h.y,a:a.t*21,r:c.r,w:2.9,el:e,c:k.ic[1],d:.2});if(k.fm==='urso'){fxp({k:'pedras',x:h.x,y:h.y,r:c.r*.8,d:.3});say('boom')}else say('golpe')}
@@ -36,8 +36,8 @@ function canalStep(a,c,dt){const h=G.h,k=c.k,S=G.S,g=S.g,fim=()=>{a.t=a.d};h.atk
   else{for(const o of G.mobs){if(o.dead)continue;const X=o.x-h.x,Y=o.y-h.y,l=X*Math.cos(q)+Y*Math.sin(q),s=Math.abs(-X*Math.sin(q)+Y*Math.cos(q));if(l>-.2&&l<k.rng+.3&&s<.38*c.ar+o.sz*.5&&los(h.x,h.y,o.x,o.y))hurtMob(o,c,m)}fxp({k:'feixe',x:h.x,y:h.y,a:q,l:Math.min(k.rng,Math.hypot(t.x-h.x,t.y-h.y)+.8),el:e,w:.6+.5*Math.min(1,a.t/2.4),d:.3,s:a.n});if(a.n%2)say(['magia','fogo','gelo','raio','caos'][e])}
   if(G.over)return fim()}}
 /* ---------- Passo Relâmpago ---------- */
-function flickStep(a,c){const h=G.h,k=c.k;if(!a.nh){const n=h.cg.p;a.mg=gastaCg(c);a.nh=k.hits+2*n;a.d*=1+n*.12}if(a.t/a.d<(a.n+.4)/a.nh||a.n>=a.nh)return;a.n++;const L=near(h.x,h.y,5,1).filter(e=>losW(h.x,h.y,e.x,e.y)),e=L.length>1?L.filter(q=>q!==a.ul)[Math.random()*Math.min(3,L.length-1)|0]:L[0];if(!e){a.t=a.d;return}a.ul=e;
- const q=Math.random()*6.28,X=e.x+Math.cos(q)*.6,Y=e.y+Math.sin(q)*.6,x=h.x,y=h.y;if(walk(X,Y)&&losW(h.x,h.y,X,Y)){h.x=X;h.y=Y;unstick(h)}fxp({k:'raio',x,y,z:.5,X:h.x,Y:h.y,Z:.5,s:Math.random(),d:.22});h.dir=dirOf(e.x-h.x,e.y-h.y);h.atk=1;for(const o of near(e.x,e.y,c.r))hurtMob(o,c,o===e?a.mg:a.mg*.5);fxp({k:'corte',x:h.x,y:h.y,a:Math.atan2(e.y-h.y,e.x-h.x),r:1.3,w:.9,el:3,c:'#fff27a',d:.16});say('golpe')}
+function flickStep(a,c){const h=G.h,k=c.k;if(!a.nh){const n=h.cg.p;a.mg=gastaCg(c)*multUso(c);a.nh=k.hits+2*n;a.d*=1+n*.12}if(a.t/a.d<(a.n+.4)/a.nh||a.n>=a.nh)return;a.n++;const L=near(h.x,h.y,5,1).filter(e=>losW(h.x,h.y,e.x,e.y)),e=L.length>1?L.filter(q=>q!==a.ul)[Math.random()*Math.min(3,L.length-1)|0]:L[0];if(!e){a.t=a.d;return}a.ul=e;
+ const q=Math.random()*6.28,X=e.x+Math.cos(q)*.6,Y=e.y+Math.sin(q)*.6,x=h.x,y=h.y;if(walk(X,Y)&&losW(h.x,h.y,X,Y)){h.x=X;h.y=Y;unstick(h)}fxp({k:'raio',x,y,z:.5,X:h.x,Y:h.y,Z:.5,s:Math.random(),d:.22});h.dir=dirOf(e.x-h.x,e.y-h.y);h.atk=1;for(const o of near(e.x,e.y,c.r))hurtMob(o,c,o===e?a.mg:a.mg*.5);ecoGolpe(c,()=>{for(const o of near(e.x,e.y,c.r))hurtMob(o,c,(o===e?a.mg:a.mg*.5)*.9);fxp({k:'corte',x:e.x,y:e.y,a:q,r:1.1,w:.9,el:3,c:'#fff27a',d:.16})});fxp({k:'corte',x:h.x,y:h.y,a:Math.atan2(e.y-h.y,e.x-h.x),r:1.3,w:.9,el:3,c:'#fff27a',d:.16});say('golpe')}
 /* ---------- a cada passo: Combo, Blasfémia e Sede de Fúria ---------- */
 function poeStep(dt){const h=G.h,H=G.H;if(h.cmb>0&&(h.cmT-=dt)<=0)h.cmb=0;if(h.rag>0&&H.aur.includes('sedef'))h.hp=Math.max(1,h.hp-G.S.life*.015*dt);
  if(H.aur.includes('blasf')&&(h.blT=(h.blT||0)-dt)<=0){h.blT=.6;const b=H.bar.find(b=>b&&SK[b.id].k==='curse'),cu=b&&SK[b.id].cu;if(cu)for(const e of near(h.x,h.y,3.6)){if(!e.aw)continue;if(!(e.cur>0)){e.cuk=cu;e.cuE=1}e.cur=Math.max(e.cur||0,1.6)}}}

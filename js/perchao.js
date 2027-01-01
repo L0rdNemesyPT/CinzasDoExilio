@@ -25,7 +25,7 @@ function glacAlvo(r){let b=null,n=0;for(const p of G.pr)if(p.c&&!p.foe&&p.c.k.gl
 {const c0=castInf;castInf=function(c,tx,ty,tg,mul){const h=G.h;let r;const q=c.id==='novagelo'&&!G.trg?glacAlvo(c.r):null;if(q&&q.n>=near(h.x,h.y,c.r).length){const x=h.x,y=h.y;h.x=q.p.x;h.y=q.p.y;try{r=c0(c,tx,ty,tg,(mul==null?1:mul)*NOVX)}finally{h.x=x;h.y=y}}else r=c0(c,tx,ty,tg,mul);if(!G.trg)orbeDispara(c,tx,ty);return r}}
 const novaN=(c,n)=>{if(c.id!=='novagelo')return n;const q=glacAlvo(c.r);return q?Math.max(n,q.n*NOVX):n};
 /* alternar: um Projétil no ar, e depois a Nova a partir dele */
-{const v0=valeMec;valeMec=function(c,tg){let v=v0(c,tg);if(c.k.glac&&G.bar.some(b=>b.id==='novagelo'))v*=G.pr.some(p=>p.c&&!p.foe&&p.c.k.glac&&p.l>.35)?.25:2;return v}}
+{const v0=valeMec;valeMec=function(c,tg){let v=v0(c,tg);if(c.k.glac&&G.bar.some(b=>b.id==='novagelo'))v*=G.pr.some(p=>p.c&&!p.foe&&p.c.k.glac&&p.l>.35)?.25:G.bar.some(b=>b.id==='novagelo'&&!(G.h.cd.novagelo>0)&&Math.hypot(tg.x-G.h.x,tg.y-G.h.y)>b.r*.85)?2:1;return v}}
 /* ---------- 2c. Estalo Elemental: gasta o congelamento, o choque ou o fogo do inimigo ---------- */
 const ESTR=3.6,ailE=e=>e.frz>0?2:e.shk>0?3:e.ign>0?1:0,ailK=['','ign','frz','shk'];
 const estN=(c,tg)=>{const a=ailE(tg);if(!a)return 0;let n=near(tg.x,tg.y,c.r).length;let m=0;for(const e of near(tg.x,tg.y,ESTR))if(e!==tg&&e[ailK[a]]>0&&++m<5)n+=.9;return n};
