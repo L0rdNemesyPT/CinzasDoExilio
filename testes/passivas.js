@@ -1,0 +1,14 @@
+/* node testes/passivas.js [asc]: cada atributo da árvore, ou de cada Ascendência com asc, com e sem: números do herói e combate */
+require('./arena2.js')(`{
+const num=S=>{const o={};const w=(x,p,d)=>{if(d>4)return;for(const k in x){if(['m','g','it','old','skl','k'].includes(k))continue;const v=x[k];if(typeof v==='number')o[p+k]=v;else if(v&&typeof v==='object')w(v,p+k+'.',d+1)}};w(S,'',0);return o};
+const SETS=[['maca6',['pesado','terramoto','grito','rodopio']],['arco6',['tiro','chuva','flechagelo','torreta']],['varinha6',['bolafogo','lancaC','faisca','novagelo','totespinho','maldicao']],['bordao6',['palma','sino','onda','passogelo']]];
+const mk=(si,pre)=>{const[w,ids]=SETS[si],H=heroi(ids[0],ids);H.eq.arma=itm(w);if(si===0)H.eq.mao=itm('esc6');H.eq.arma.r=2;for(const q of['nF','nL','nC']){const a=AF.find(a=>a.nw&&!a.old&&a.k===q&&affOK(a,BASE[w]));if(a)H.eq.arma.m.push([a.i,4,...rollAf(a,4,1)])}H.eq.peito=itm(si===2?'pees6':si===1?'peev6':'pear6');H.eq.luvas=itm('luar6');H.eq.fvida=itm('fv5');H.eq.fmana=itm('fm5');H.aur=['guardioes','lobo'];H.au={guardioes:20,lobo:20};H.lv=90;for(const i of ids)H.sk[i]=14;if(pre)pre(H);H.bar=ids.map((id,i)=>({id,su:i===0?['brutal','vamp']:[]}));H.su=Object.keys(SU);return H};
+const all=H=>{const S=stats(H),o=num(S);for(const b of H.bar)if(b)for(const[k,v]of Object.entries(num(skCalc(H,S,b.id,b.su))))o[b.id+'.'+k]=v;return o};
+const dif=(f,nome,on,off)=>{let st=new Set(),cb=[],er='';for(let s=0;s<4;s++){const H0=mk(s),H1=mk(s,f);const X=all(H0);on();const Y=all(H1);off();for(const q of Object.keys({...X,...Y}))if(Math.abs((X[q]||0)-(Y[q]||0))>1e-9&&q!=='uqN')st.add(q);{const o={s:14,hp:5,livre:.05};const a=luta(H0,H0.bar,o),b=(on(),luta(H1,H1.bar,o));off();if(a.sig!==b.sig)cb.push((b.dano/a.dano).toFixed(2));else cb.push('=');if(b.erros.length||b.nan)er=(b.erros[0]||'nan')+''}}return{st:[...st],cb,er}};
+/* passivas: cada no */
+const no=[],por={};for(const n of TREE){if(!Object.keys(n.m||{}).length)continue;for(const k in n.m){if(!ST[k]&&n.t!==2)console.log('SEM TEXTO',k,n.n);const t=modTxt(k,n.m[k]);if(/undefined|NaN|\\{/.test(t))console.log('TEXTO',n.n,k,t)}}
+const ks=new Map();for(const n of TREE)for(const k in n.m)if(!ks.has(k)||n.t===2)ks.set(k,n);
+const prova=(nome,m)=>{const n=TREE.find(n=>n.t===1),m0=n.m;const r=dif(H=>{H.tree=[n.i]},nome,()=>{n.m=m},()=>{n.m=m0});return r};
+if(process.argv[2]!=='asc')for(const[k,n]of ks){const v=n.m[k],r=prova(k,{[k]:v});console.log((n.t===2?'KEY ':'')+k,v,'st',r.st.length,r.st.slice(0,3).join(','),'cb',r.cb.join(' '),r.er)}
+else for(const a in ASC)for(const b of ASC[a].b)for(const i of[1,2])for(const k in b[i]){if(ks.has(k))continue;ks.set(k,1);const r=prova(k,{[k]:b[i][k]});console.log(a,b[0],k,b[i][k],'st',r.st.length,r.st.slice(0,3).join(','),'cb',r.cb.join(' '),r.er)}
+}`)

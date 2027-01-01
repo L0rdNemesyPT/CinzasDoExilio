@@ -22,7 +22,7 @@ function supMorte(e){const h=G.h;if(e.cur>0&&e.cuS){let n=0;for(const q of near(
  if(Object.values(G.S.la).some(l=>l.lH)){h.fmN=(h.fmT>G.t?h.fmN||0:0)+1;h.fmT=G.t+10}}
 /* ---------- lacaios ---------- */
 function lacFogo(g,L,dt){if((g.fgT=(g.fgT||0)-dt)>0||g.dead)return;g.fgT=.6;const v=G.S.minD*.28*L.lF/100*(1+(G.S.g('fireP')+G.S.g('eleP'))/200);for(const e of near(g.x,g.y,1.15))hurtMob(e,rawC([0,v,0,0,0],{ign:10,gd:1}))}
-function lacCai(g){const L=G.S.la[g.a||(!g.k?'guardioes':'')];if(!L||!L.lX||G.over)return;const x=g.x,y=g.y,v=G.S.minD*4*L.lX/100*(1+(G.S.g('fireP')+G.S.g('eleP'))/200);G.zn.push({k:'eco',t:0,dur:.05,fn:()=>{for(const e of near(x,y,2.2))hurtMob(e,rawC([0,v,0,0,0],{ign:40,gd:1}));fxp({k:'expl',el:1,x,y,r:2.2,d:.45});say('boom')}})}
+function lacCai(g,p=1){const L=G.S.la[g.a||(!g.k?'guardioes':'')];if(!L||!L.lX||G.over)return;const x=g.x,y=g.y,v=G.S.minD*4*p*L.lX/100*(1+(G.S.g('fireP')+G.S.g('eleP'))/200);G.zn.push({k:'eco',t:0,dur:.05,fn:()=>{for(const e of near(x,y,2.2))hurtMob(e,rawC([0,v,0,0,0],{ign:40,gd:1}));fxp({k:'expl',el:1,x,y,r:2.2,d:.45});say('boom')}})}
 /* ---------- a cada passo ---------- */
 function supStep(dt){const h=G.h;h.esT=h.roll?0:(h.esT||0)+dt;for(const c of G.bar)if(c.sel){const s=h.selo||(h.selo={});s[c.id]=Math.min(3,(s[c.id]||0)+dt/2)}
  if((h.cbTk=(h.cbTk||0)-dt)<=0){h.cbTk=.2;for(const e of G.mobs)if(e.cuB&&e.cuT<=G.t){const f=e.cuB;e.cuB=0;if(e.dead||!(e.cur>0))continue;const g=G.S.g,v=rawC([0,0,0,0,WD(G.H.lv)*2.2*f/100*(1+(g('chaosP')+g('spP')+g('dmgP'))/100)],{gd:0});for(const q of near(e.x,e.y,1.9))hurtMob(q,v);fxp({k:'expl',el:4,x:e.x,y:e.y,r:1.9,d:.4});say('boom')}}}

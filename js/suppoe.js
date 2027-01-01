@@ -65,10 +65,10 @@ Object.assign(SU,{
  auDef:{n:'Aura: Couraça',c:'#c8d0da',at:'s',au:'au',d:'A aura também dá 10% de Armadura, Evasão e Escudo de Energia',st:{arP:10,evP:10,esP:10},e:{}},
  /* lacaios e companheiros */
  lcFer:{n:'Ferocidade',c:'#ff5a4a',at:'s',au:'lc',d:'Estes lacaios causam mais 32% de dano, mas têm -15% de Vida',e:{lD:32,lV:-15}},
- lcPel:{n:'Pele Dura',c:'#a8a08a',at:'s',au:'lc',d:'Estes lacaios têm mais 60% de Vida',e:{lV:60}},
+ lcPel:{n:'Pele Dura',c:'#a8a08a',at:'s',au:'lc',d:'Estes lacaios têm mais 60% de Vida e chamam a si os golpes dos inimigos',e:{lV:60,lT:1}},
  lcPre:{n:'Pressa dos Mortos',c:'#8cff9a',at:'d',au:'lc',d:'Estes lacaios atacam 24% mais depressa',e:{lS:24}},
  lcFog:{n:'Fogo nos Ossos',c:'#ff9a3a',at:'s',au:'lc',d:'Estes lacaios queimam quem está encostado a eles',e:{lF:100}},
- lcFim:{n:'Fim Explosivo',c:'#ffb84a',at:'i',au:'lc',d:'Quando caem, estes lacaios rebentam em fogo',e:{lX:100}},
+ lcFim:{n:'Fim Explosivo',c:'#ffb84a',at:'i',au:'lc',d:'Estes lacaios rebentam em fogo quando caem, e também ao atacar, com metade da força, de 8 em 8 segundos',e:{lX:100}},
  lcMais:{n:'Mais Um',c:'#e8e0c8',at:'i',au:'lc',d:'Mais 1 lacaio deste tipo, e todos com -18% de dano',e:{lN:1,lD:-18}},
  /* Linhagem */
  ln13:{ln:1,n:'Cume Solitário',at:'s',cm:0,c:'#e8e8f8',on:k=>!!k.c,d:'+3 níveis à habilidade se não tiver mais nenhum suporte',e:{solo:3}},
@@ -102,7 +102,7 @@ for(const k of['mdForte','mdLarga','mdPraga','mdHora','grEco','maFun','ln21'])SU
 for(const k of['cuS','cuD','cir','inR','tmx','solo','duo','qli','glr','cmP','ret','auZ','lI','lN','grX','ec3','auP','lvl'])SUI.add(k);
 /* auras com suportes: soma dos efeitos ligados */
 /* os Guardiões de Osso não têm Vida: nada que mexa na Vida ou na queda lhes serve. O que reforça o efeito só serve em auras com números */
-const supAuOK=(su,a)=>{const s=SU[su];if(!s||!AU[a]||!s.au)return false;if(s.au==='au')return!(s.e.auE>0)||Object.values(AU[a].s(10)).some(v=>v>0);return!!AU[a].pet||a==='guardioes'&&!s.e.lV&&!s.e.lI&&!s.e.lX||a==='guardioes'&&su==='lcFer'};
+const supAuOK=(su,a)=>{const s=SU[su];if(!s||!AU[a]||!s.au)return false;if(s.au==='au')return!(s.e.auE>0)||Object.values(AU[a].s(10)).some(v=>v>0);/* o Falcão voa e nunca leva golpes */if(AU[a].pet==='falcao'&&(s.e.lT||s.e.lI))return false;return!!AU[a].pet||a==='guardioes'&&!s.e.lV&&!s.e.lI||a==='guardioes'&&su==='lcFer'};
 function auSu(H,a){const o={st:{}};for(const s of(H.aus||{})[a]||[])if(supAuOK(s,a)){const t=suT(H,s),q=SU[s];for(const e in q.e)o[e]=(o[e]||0)+suV(s,e,t);for(const e in q.st||{})o.st[e]=(o.st[e]||0)+q.st[e]*(q.ln?1:1+.1*(t-1))}return o}
 /* Espírito que uma aura reserva, já com os suportes */
 const spA=(H,a)=>{const o=auSu(H,a);return o.auZ?0:Math.max(5,Math.round(AU[a].sp*(1+(o.auP||0)/100)))};
