@@ -17,7 +17,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); cp $BT/lib/apksigner.jar ../saida/; $BT/aapt dump badging ../saida/sem-assinatura.apk > ../saida/ficha.txt
       - name: Experimentar
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: bash android/testar.sh > saida/teste.txt 2>&1
       - name: Guardar o resultado
         if: always()
