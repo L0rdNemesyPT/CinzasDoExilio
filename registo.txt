@@ -1,0 +1,250 @@
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7decf2e com.google.android.server.deviceconfig.resources/10202} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{dfcbc5c com.android.systemui.emulation.pixel_3_xl/10051} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1286b65 com.android.systemui.emulation.pixel_4_xl/10068} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{40cb03a com.android.systemui.emulation.pixel_fold/10026} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{df4e4eb com.android.providers.telephony.auto_generated_characteristics_rro/10017} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7c74248 com.android.simappdialog.auto_generated_rro_product__/10010} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1b958e1 com.android.htmlviewer/10115} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{4059606 com.google.android.health.connect.backuprestore/10190} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{8bae4c7 com.android.systemui.auto_generated_rro_product__/10050} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6e517ad com.google.android.apps.messaging/10134} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{8550c92 com.google.android.soundpicker/10164} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{f70663 com.google.android.marvin.talkbackoverlay/10090} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b21260 com.google.android.configupdater/10136} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3ab4319 com.android.internal.emulation.pixel_3a_xl/10020} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{cb35fde com.android.internal.emulation.pixel_6_pro/10067} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{349a5bf com.android.internal.emulation.pixel_7_pro/10083} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{795f48c com.android.internal.emulation.pixel_8_pro/10047} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ba3f7d5 com.android.internal.emulation.pixel_9_pro/10014} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e119bea com.android.internal.emulation.pixel_3a/10007} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{bfcdedb com.android.internal.emulation.pixel_4a/10039} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ef3cd78 com.android.internal.emulation.pixel_6a/10084} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{9393c51 com.android.internal.emulation.pixel_7a/10072} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{5658cb6 com.android.internal.emulation.pixel_8a/10006} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7e08db7 com.google.android.overlay.googlewebview/10046} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e3c0bdc com.google.android.apps.safetyhub/10129} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{44c8d com.google.android.hotspot2.osulogin/10195} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{335be42 com.android.simappdialog/10118} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6e64e53 com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{31ed390 com.android.internal.display.cutout.emulation.tall/10005} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{9f62489 com.android.internal.systemui.navbar.threebutton/10064} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{8260a2d com.android.camera2/10157} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c7d7caf com.android.internal.ranchu.commonoverlay/10056} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{bc598bc com.android.systemui.auto_generated_rro_vendor__/10087} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{5138045 com.google.android.deskclock/10148} BLOCKED
+01-01 23:44:27.737   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{4c0d39a com.android.internal.systemui.navbar.twobutton/10001} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e21cea8 com.google.android.as/10139} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1b184a8 com.google.android.gm/10161} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{f0dbc1 com.android.compos.payload/10205} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1c88f66 com.android.systemui.emulation.pixel_3/10024} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{cfa52a7 com.android.systemui.emulation.pixel_4/10031} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{fee4354 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7ee72fd com.android.systemui.emulation.pixel_6/10043} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{43e3bf2 com.android.systemui.emulation.pixel_7/10044} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3ef7243 com.android.systemui.emulation.pixel_8/10057} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{49640c0 com.android.systemui.emulation.pixel_9/10034} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3441f9 com.android.printspooler/10126} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1f0253e com.google.android.connectivity.resources.goldfish.overlay/10085} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a8cef9f com.android.dreams.basic/10114} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{2fea8ec com.google.android.networkstack.tethering.emulator/10029} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6e04b5 com.android.providers.settings.auto_generated_rro_product__/10077} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{d45574a com.google.android.as.oss/10131} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{45ae6bb com.android.traceur.auto_generated_rro_product__/10035} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ca367d8 com.android.internal.emulation.pixel_9_pro_fold/10053} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1bdd980 com.google.android.devicelockcontroller/10198} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6099e16 com.google.android.dialer/10130} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b473397 com.android.internal.emulation.pixel_3/10023} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{cd32984 com.android.internal.emulation.pixel_4/10055} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ca7156d com.android.internal.emulation.pixel_5/10061} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{af985a2 com.android.internal.emulation.pixel_6/10038} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{417233 com.android.internal.emulation.pixel_7/10016} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{31b59f0 com.android.internal.emulation.pixel_8/10030} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7ac9b69 com.android.internal.emulation.pixel_9/10059} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{80e59ee com.google.android.captiveportallogin/10120} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{996fe8f android.auto_generated_characteristics_rro/10058} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{874251c com.google.android.appsearch.apk/10191} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c6a8525 com.android.musicfx/10094} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{d8a26fa com.google.android.apps.docs/10158} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{47daeca com.google.android.apps.maps/10154} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b0ef4ab com.google.android.markup/10150} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{15b65b0 com.google.android.rkpdapp/10208} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6634ea1 com.google.android.contacts/10160} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{bc3b8c6 com.android.server.telecom.auto_generated_rro_product__/10037} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3c63087 com.android.phone.auto_generated_characteristics_rro/10018} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{d95fbb4 com.google.android.overlay.googleconfig/10076} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{cc533dd com.android.chrome/10145} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{fb29b52 com.android.bips.auto_generated_rro_product__/10048} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{dcb4e23 com.google.android.apps.customization.pixel/10149} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3711f20 com.google.android.tag/10099} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{16630d9 com.google.android.overlay.permissioncontroller/10060} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{35644e5 com.google.android.partnersetup/10132} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c3b1a9e com.google.android.apps.wallpaper.nexus/10159} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b7aa97f com.google.android.apps.nexuslauncher/10179} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a190d4c com.android.theme.font.notoserifsource/10045} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3800195 com.google.android.safetycenter.resources/10203} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c3a42aa com.android.internal.display.cutout.emulation.waterfall/10025} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e9a5e9b com.android.internal.systemui.navbar.transparent/10073} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{76fb238 com.google.android.connectivity.resources/10197} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{22c2211 com.android.providers.contacts.auto_generated_rro_product__/10011} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{951df76 com.google.android.feedback/10173} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{5364977 com.google.android.printservice.recommendation/10121} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b89b9e4 com.google.android.apps.photos/10168} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{55ca677 com.google.android.calendar/10163} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a9fce4d com.google.android.documentsui/10096} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3747d02 com.android.systemui.emulation.pixel_3a_xl/10078} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{83c0613 com.android.systemui.emulation.pixel_6_pro/10040} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{11a9050 com.android.systemui.emulation.pixel_7_pro/10063} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e280249 com.android.systemui.emulation.pixel_8_pro/10075} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{531674e com.android.systemui.emulation.pixel_9_pro/10022} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7d6f06f com.android.carrierconfig.auto_generated_rro_product__/10019} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{8a0617c com.android.devicediagnostics.auto_generated_rro_product__/10065} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{be57a05 com.android.providers.partnerbookmarks/10113} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c0aa5a com.android.wallpaper.livepicker/10097} BLOCKED
+01-01 23:44:27.738   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{18c248b com.android.providers.telephony.auto_generated_rro_product__/10033} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a501968 com.android.phone.auto_generated_rro_vendor__/10088} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a48b181 com.android.imsserviceentitlement/10137} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1cf1226 com.android.internal.emulation.pixel_9_pro_xl/10015} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{427c275 com.google.android.healthconnect.controller/10189} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ac16414 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c4de4bd com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a2ab2 com.android.internal.emulation.pixel_4_xl/10036} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{5029a03 com.android.internal.emulation.pixel_fold/10013} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e5aad80 com.android.bookmarkprovider/10112} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e790fb9 com.google.android.overlay.pixelconfigcommon/10008} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e6c3ffe com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10041} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{c0ad35f com.android.systemui.emulation.pixel_3a/10074} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{77d21ac com.android.systemui.emulation.pixel_4a/10042} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{791ee75 com.android.systemui.emulation.pixel_6a/10082} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{3485e0a com.android.systemui.emulation.pixel_7a/10081} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{833467b com.android.systemui.emulation.pixel_8a/10069} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{6dff3a6 com.google.android.settings.intelligence/10140} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b3eac57 com.google.android.projection.gearhead/10135} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b70ac98 com.google.android.uwb.resources/10201} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{47c1344 com.android.cts.ctsshim/10207} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{91ffcf1 com.google.android.wifi.resources/10194} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{51650d6 com.google.android.wifi.dialog/10196} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{2a5cf57 com.android.wallpaper/10176} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{af9ee8 com.android.microdroid.empty_payload/10193} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{a0ffa44 com.google.android.apps.wallpaper/10177} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ba6772d com.google.android.odad/10133} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{7fea462 com.android.settings.auto_generated_rro_product__/10062} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{34e09f3 com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{43476b0 com.android.companiondevicemanager.auto_generated_characteristics_rro/10054} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{2a05929 com.android.internal.systemui.navbar.gestural/10012} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{826a4ae com.google.android.apps.youtube.music/10152} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{b35524f com.android.bluetoothmidiservice/10116} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{ce24ddc com.android.storagemanager.auto_generated_rro_product__/10032} BLOCKED
+01-01 23:44:27.739   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{43c5ee5 com.google.android.cellbroadcastreceiver/10187} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{cbc5dba com.android.phone.auto_generated_rro_product__/10009} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{89ec46b com.android.systemui.emulation.pixel_9_pro_fold/10028} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{1346bc8 android.auto_generated_rro_product__/10002} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{d90461 com.google.android.inputmethod.latin/10155} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{fc29b86 android.auto_generated_rro_vendor__/10089} BLOCKED
+01-01 23:44:27.749   549  1791 I AppsFilter: interaction: PackageSetting{59222ba io.github.l0rdnemesypt.cinzas/10209} -> PackageSetting{e33c47 com.google.android.apps.restore/10138} BLOCKED
+01-01 23:44:27.877  4665  4665 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~EkBR5Lm2FRRIJbhWuSfVhg==/com.google.android.webview-N0xi9C5T1Fh98LdAMhOUEw==/WebViewGoogle.apk): ok
+01-01 23:44:27.889  4665  4685 E chromium: [0101/234427.884873:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-01 23:44:27.889  4665  4685 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.l0rdnemesypt.cinzas/app_webview/variations_seed_new"
+01-01 23:44:27.889  4665  4685 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 23:44:27.889  4665  4685 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.l0rdnemesypt.cinzas/app_webview/variations_seed"
+01-01 23:44:27.931  4665  4690 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 23:44:27.941   549  1819 I ActivityManager: Start proc 4688:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.l0rdnemesypt.cinzas/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 23:44:27.985  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/ad58dde95abab37f_0
+01-01 23:44:27.986   549  2328 W ProcessStats: Tracking association SourceState{29e6bdf io.github.l0rdnemesypt.cinzas/10209 BTop #6182} whose proc state 2 is better than process ProcessState{eade18d com.google.android.webview:webview_service/10151 pkg=com.google.android.webview} proc state 14 (0 skipped)
+01-01 23:44:27.987  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/f9c821791ff3eaa1_0
+01-01 23:44:27.988  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/31f9c48f07b8e67d_0
+01-01 23:44:27.989  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/e8e9c91d938f0bb2_0
+01-01 23:44:27.990  4688  4688 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 23:44:27.991  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/f93f4b298f09b374_0
+01-01 23:44:27.992  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/0203d44a71610f11_0
+01-01 23:44:27.993  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/d56a8944acf47557_0
+01-01 23:44:27.996  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/cef3038e2a794664_0
+01-01 23:44:27.996  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/9abca730a8ff1bf5_0
+01-01 23:44:27.996  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/b4d25fb9bbb0942e_0
+01-01 23:44:27.999  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/de555a0caec34763_0
+01-01 23:44:28.004  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/283f96fd7e83ea15_0
+01-01 23:44:28.004  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/index-dir
+01-01 23:44:28.004  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/65efa8d1795eba83_0
+01-01 23:44:28.004  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js/7c5203b9f3263956_0
+01-01 23:44:28.004  4665  4697 E chromium: [ERROR:simple_file_enumerator.cc(43)] readdir /data/user/0/io.github.l0rdnemesypt.cinzas/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 23:44:28.005  4665  4697 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 23:44:28.026   549  1791 D ConnectivityService: requestNetwork for uid/pid:10209/4665 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.l0rdnemesypt.cinzas UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+01-01 23:44:28.028   549   817 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.l0rdnemesypt.cinzas UnderlyingNetworks: Null] ]
+01-01 23:44:28.028   549   817 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.l0rdnemesypt.cinzas UnderlyingNetworks: Null] ]
+01-01 23:44:28.028   549   817 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.l0rdnemesypt.cinzas UnderlyingNetworks: Null] ]
+01-01 23:44:28.028   549   817 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: io.github.l0rdnemesypt.cinzas UnderlyingNetworks: Null] ]
+01-01 23:44:28.188   549  1791 D CoreBackPreview: Window{7e0d397 u0 io.github.l0rdnemesypt.cinzas/io.github.l0rdnemesypt.cinzas.Jogo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ee79ee, mPriority=0, mIsAnimationCallback=false}
+01-01 23:44:28.212  4688  4717 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 23:44:28.212  4688  4717 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-01 23:44:28.466   549   569 W ziparchive: Unable to open '/data/app/~~uYBgNhGcOgbB3Yd1DNxlhA==/io.github.l0rdnemesypt.cinzas-r_3K_IrmC9CoTfTdT_SNLQ==/base.dm': No such file or directory
+01-01 23:44:28.515   549   569 I ActivityTaskManager: Displayed io.github.l0rdnemesypt.cinzas/.Jogo for user 0: +1s859ms
+01-01 23:44:28.721   549   671 I ImeTracker: io.github.l0rdnemesypt.cinzas:33d00f86: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 23:44:28.785  1304  1304 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.l0rdnemesypt.cinzas, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 23:44:28.840   549  1925 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.l0rdnemesypt.cinzas and userId: 0
+01-01 23:44:29.005   549   565 D CoreBackPreview: Window{2ba19ae u0 Splash Screen io.github.l0rdnemesypt.cinzas EXITING}: Setting back callback null
+01-01 23:44:29.013   549  1794 W InputManager-JNI: Input channel object '2ba19ae Splash Screen io.github.l0rdnemesypt.cinzas (client)' was disposed without first being removed with the input manager!
+01-01 23:44:29.364  4665  4751 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.l0rdnemesypt.cinzas
+01-01 23:44:29.534  4688  4717 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 23:44:29.573  4665  4665 I chromium: [INFO:CONSOLE(0)] "The FetchEvent for "https://fonts.googleapis.com/css2?family=Jacquard+12&display=swap" resulted in a network error response: the promise was rejected.", source:  (0)
+01-01 23:44:29.619  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:29.664  4665  4665 I chromium: [INFO:CONSOLE(182)] "Uncaught (in promise) TypeError: Failed to fetch", source: https://l0rdnemesypt.github.io/CinzasDoExilio/sw.js (182)
+01-01 23:44:29.842  1150  1158 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uYBgNhGcOgbB3Yd1DNxlhA==/io.github.l0rdnemesypt.cinzas-r_3K_IrmC9CoTfTdT_SNLQ==/base.apk' with 1 weak references
+01-01 23:44:29.922  1150  1150 I ImeTracker: io.github.l0rdnemesypt.cinzas:33d00f86: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 23:44:30.461  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:31.965  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:33.596  4665  4670 I nemesypt.cinzas: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+01-01 23:44:35.590   549   652 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+01-01 23:44:35.634   142   142 I lowmemorykiller: lmkd data connection established
+01-01 23:44:35.664   142   142 I lowmemorykiller: Using psi monitors for memory pressure detection
+01-01 23:44:35.664   142   142 I lowmemorykiller: Properties reinitilized
+01-01 23:44:35.665  4787  4787 I lowmemorykiller: lmkd updated properties successfully
+01-01 23:44:35.665   142   142 I lowmemorykiller: lmkd data connection dropped
+01-01 23:44:35.665   142   142 I lowmemorykiller: closing lmkd data connection
+01-01 23:44:37.429   549   817 D WifiScanRequestProxy: Sending scan available broadcast: true
+01-01 23:44:37.433   549   817 I WifiScanRequestProxy: Scanning is enabled
+01-01 23:44:37.433   549   817 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+01-01 23:44:37.459   549   817 D WifiScanRequestProxy: Sending scan available broadcast: true
+01-01 23:44:37.469   549   817 I WifiScanRequestProxy: Scanning is enabled
+01-01 23:44:37.470   549   817 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+01-01 23:44:37.544  1214  2811 I NearbyDiscovery: FastPairScanner: eventType=AIRPLANE_OFF, intReq=false, scanning=false, scanAllowed=true, bleEnabled=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+01-01 23:44:37.597   549   817 D WifiScanRequestProxy: Sending scan available broadcast: true
+01-01 23:44:37.599   549   817 I WifiScanRequestProxy: Scanning is enabled
+01-01 23:44:37.599   549   817 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+01-01 23:44:38.394  1214  2811 I NearbyDiscovery: FastPairScanner: eventType=BLE_ON, intReq=false, scanning=false, scanAllowed=true, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+01-01 23:44:38.600  1214  2811 I NearbyDiscovery: FastPairScanner: eventType=BLUETOOTH_ON, intReq=false, scanning=true, scanAllowed=true, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+01-01 23:44:41.542   549  1819 W ScanResultUtil: Empty or null ScanResult list
+01-01 23:44:41.542   549  1819 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+01-01 23:44:41.543   549  1795 W ScanResultUtil: Empty or null ScanResult list
+01-01 23:44:41.543   549  1795 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+01-01 23:44:41.543   549  1819 W ScanResultUtil: Empty or null ScanResult list
+01-01 23:44:41.543   549  1819 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+01-01 23:44:41.543   549  1819 W ScanResultUtil: Empty or null ScanResult list
+01-01 23:44:41.543   549  1819 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+01-01 23:44:44.637  1214  2811 I NearbyDiscovery: FastPairScanner: eventType=INTERNAL_DOWNGRADE_SCAN, intReq=true, scanning=true, scanAllowed=true, bleEnabled=true, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+01-01 23:44:45.606  4665  4671 I nemesypt.cinzas: Background concurrent mark compact GC freed 2792KB AllocSpace bytes, 8(160KB) LOS objects, 49% free, 2654KB/5308KB, paused 64us,1.374ms total 131.799ms
+01-01 23:44:45.609  4665  4673 W nemesypt.cinzas: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~EkBR5Lm2FRRIJbhWuSfVhg==/com.google.android.webview-N0xi9C5T1Fh98LdAMhOUEw==/WebViewGoogle.apk' with 2 weak references
+01-01 23:44:47.045  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:47.109   549  1925 I WindowManager: finishDrawing of orientation change: Window{7e0d397 u0 io.github.l0rdnemesypt.cinzas/io.github.l0rdnemesypt.cinzas.Jogo} 84ms
+01-01 23:44:47.149   549   569 V WindowManager:         {WCT{RemoteToken{282be72 Task{ad4c962 #10 type=standard A=10209:io.github.l0rdnemesypt.cinzas}}} m=CHANGE f=NONE p=WCT{RemoteToken{309e141 DefaultTaskDisplayArea@240452905}} leash=Surface(name=Task=10)/@0x148db27 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:0 taskParent=-1},
+01-01 23:44:47.234  1304  1304 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.l0rdnemesypt.cinzas, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 23:44:47.241   549  1155 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.l0rdnemesypt.cinzas and userId: 0
+01-01 23:44:47.408   549   671 I ImeTracker: io.github.l0rdnemesypt.cinzas:8cd4a1e6: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 23:44:47.409   549   671 I ImeTracker: io.github.l0rdnemesypt.cinzas:8cd4a1e6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 23:44:47.490  1304  1304 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.l0rdnemesypt.cinzas, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 23:44:47.494   549  1925 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.l0rdnemesypt.cinzas and userId: 0
+01-01 23:44:49.588   549   563 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uYBgNhGcOgbB3Yd1DNxlhA==/io.github.l0rdnemesypt.cinzas-r_3K_IrmC9CoTfTdT_SNLQ==/base.apk' with 1 weak references
+01-01 23:44:52.346  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:52.381   549  1041 I WindowManager: finishDrawing of orientation change: Window{7e0d397 u0 io.github.l0rdnemesypt.cinzas/io.github.l0rdnemesypt.cinzas.Jogo} 105ms
+01-01 23:44:52.389   549   569 V WindowManager:         {WCT{RemoteToken{282be72 Task{ad4c962 #10 type=standard A=10209:io.github.l0rdnemesypt.cinzas}}} m=CHANGE f=NONE p=WCT{RemoteToken{309e141 DefaultTaskDisplayArea@240452905}} leash=Surface(name=Task=10)/@0x148db27 sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 540, 1200) d=0 r=1->0:0 taskParent=-1},
+01-01 23:44:52.636   549   671 I ImeTracker: io.github.l0rdnemesypt.cinzas:5b020206: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 23:44:52.638  1304  1304 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.l0rdnemesypt.cinzas, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+01-01 23:44:52.642   549   671 I ImeTracker: io.github.l0rdnemesypt.cinzas:5b020206: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 23:44:52.654   549  1795 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.l0rdnemesypt.cinzas and userId: 0
+01-01 23:44:52.711  1304  1304 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.l0rdnemesypt.cinzas, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 23:44:52.713   549  1797 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.l0rdnemesypt.cinzas and userId: 0
+01-01 23:44:57.321  4688  4717 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 23:44:57.352  4665  4702 D nemesypt.cinzas: PlayerBase::PlayerBase()
+01-01 23:44:57.413  4688  4717 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 23:44:57.731  1080  1094 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uYBgNhGcOgbB3Yd1DNxlhA==/io.github.l0rdnemesypt.cinzas-r_3K_IrmC9CoTfTdT_SNLQ==/base.apk' with 1 weak references
+01-01 23:46:00.291   905   913 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uYBgNhGcOgbB3Yd1DNxlhA==/io.github.l0rdnemesypt.cinzas-r_3K_IrmC9CoTfTdT_SNLQ==/base.apk' with 2 weak references
+01-01 23:46:03.204  4665  4676 I nemesypt.cinzas: Explicit concurrent mark compact GC freed 1431KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2735KB/5470KB, paused 114us,1.672ms total 57.119ms
+01-01 23:46:03.286   549   651 D ActivityManager: freezing 2936 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

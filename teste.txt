@@ -1,0 +1,21 @@
+
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 23:41 /dev/kvm
+/dev/root       145G   64G   81G  45% /
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+t.avd
+t.ini
+Performing Streamed Install
+Success
+WebView Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+1. primeira vez sem internet → [true,["1.96",true,false,"https://l0rdnemesypt.github.io/CinzasDoExilio/",412,866]]
+2. com internet → [true,["1.96",true,"cinzas-8r7m7k",false,false,true,true]]
+3. jogar sem conta e criar um herói → [1,"home"]
+4. botão Voltar fecha o menu → ["baul",[null,2],"na entrada sai: true","visible"]
+6. grava ao sair para o ecrã principal → [true,[false,"1.96",["Teste"],true]]
+7. procurar atualização → [true,true]
+8. nuvem responde → 401
+9. uma dungeon, gráficos baixos → [true,"7,7,true pid 4665","16,12,true pid 4665","26,16,true pid 4665","36,20,true pid 4665","46,26,true pid 4665","56,29,true pid 4665"]
+memória TOTAL PSS:   103199            TOTAL RSS:   273504      TOTAL SWAP (KB):        0
+processo vivo 4665
+OK: killing emulator, bye bye
+OK
