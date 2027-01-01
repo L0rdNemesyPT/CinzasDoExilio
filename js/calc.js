@@ -200,7 +200,10 @@ const utilV=S=>{let u=0;for(const k in UTL){const v=S.m[k];if(v)u+=UTL[k]*(k==='
    Serve só para comparar peças: uma só habilidade dizia melhor ou pior por causa de gemas que o herói quase não usa.
    As que gastam cadáveres só contam uma parte, porque contra um chefe não há corpos. */
 function ritmo(L){let r=1,t=0;for(const[v,q]of L.map(c=>{const u=Math.max(.05,c.time),e=Math.max(u,c.cd||0,c.k.cmb?c.k.cmb*.75:0);return[c.dps*e/u,c.k.k==='corpse'?Math.min(.3,u/e):u/e]}).sort((a,b)=>b[0]-a[0])){const s=Math.min(r,q);t+=v*s;r-=s;if(r<=0)break}return t}
-function heroPow(H,ov,fw){const S=stats(H,ov,null,fw),S2=ws2(H,ov,null,fw);let best=null;const L=[];for(const b of H.bar)if(b&&H.sk[b.id]&&!SK[b.id].buff){const c=skOn(H,S,S2,b.id,b.su);if(c&&c.dps>0)L.push(c);if(c&&(!best||c.dps>best.dps))best=c}const md=S.minN*S.minD*S.lgD*1.1*(1+(S.la.guardioes&&S.la.guardioes.lS||0)/100)+S.pets.reduce((a,p)=>a+petD(S,p)/PET[p.k].cd*(1+(p.a&&S.la[p.a].lS||0)/100),0)+S.minD*.003*(S.minN*(S.la.guardioes&&S.la.guardioes.lX||0)+S.pets.reduce((a,p)=>a+(p.a&&S.la[p.a].lX||0),0))+dpsTg(H,S);const rt=L.length?ritmo(L):WD(H.lv)*2;return{S,dps:(best?best.dps:0)+md,rd:rt+md,nh:L.length,best,ehp:S.ehp,pw:Math.pow(rt+md+1,.55)*Math.pow(S.ehp,.45)*utilV(S)}}
+/* o que o jogador prefere neste herói (H.pf): d mais dano · e mais defesa · sem nada, equilíbrio.
+   Muda o peso de cada lado no total e quanto se aceita perder do outro. Dano e defesa em si não mudam. */
+const PFX={d:[.72,.28,.3,1.5],e:[.36,.64,1.5,.3],m:[.55,.45,.6,.6]},PFN={d:'Mais dano',m:'Equilíbrio',e:'Mais defesa'},pfX=p=>PFX[p]||PFX.m;
+function heroPow(H,ov,fw){const S=stats(H,ov,null,fw),S2=ws2(H,ov,null,fw);let best=null;const L=[];for(const b of H.bar)if(b&&H.sk[b.id]&&!SK[b.id].buff){const c=skOn(H,S,S2,b.id,b.su);if(c&&c.dps>0)L.push(c);if(c&&(!best||c.dps>best.dps))best=c}const md=S.minN*S.minD*S.lgD*1.1*(1+(S.la.guardioes&&S.la.guardioes.lS||0)/100)+S.pets.reduce((a,p)=>a+petD(S,p)/PET[p.k].cd*(1+(p.a&&S.la[p.a].lS||0)/100),0)+S.minD*.003*(S.minN*(S.la.guardioes&&S.la.guardioes.lX||0)+S.pets.reduce((a,p)=>a+(p.a&&S.la[p.a].lX||0),0))+dpsTg(H,S);const rt=L.length?ritmo(L):WD(H.lv)*2;return{S,dps:(best?best.dps:0)+md,rd:rt+md,nh:L.length,best,ehp:S.ehp,pf:H.pf,pw:Math.pow(rt+md+1,pfX(H.pf)[0])*Math.pow(S.ehp,pfX(H.pf)[1])*utilV(S)}}
 /* dano de um companheiro: escala como os Guardiões e com o nível da gema */
 const petD=(S,p)=>PET[p.k].asc?0:S.minD*PET[p.k].dm*(1+p.l*.05)*laD(S,p.a);
 /* dano dos lacaios de uma aura, com os suportes dela */
@@ -213,7 +216,7 @@ function bestSlot(H,it){const b=BASE[it.b],L=equipSlots(b);if(L.length===1)retur
 /* valor de um frasco: quanto cura, a que velocidade, e quantas vezes dá para o usar */
 const flV=i=>{const c=icalc(i),l=c.lo;return c.heal*(l.f_now?2.15:1+Math.min(100,l.f_ins||0)/100*.35+(c.rt-1)*.2)*(1+(l.f_low||0)*.003+(l.f_min||0)*.0005)*(.55+.4*(c.chg+(l.f_sec||0)*.8+(l.f_kill||0)*.004)/(c.cost/20)+.05*c.mx/60)*(l.f_full?1.6:1)*(1+Object.values(modsU(i)).length*.12*(i.u?1.6:1))};
 const modsU=i=>icalc(i).us;
-const heroKey=H=>H.id+H.lv+'|'+H.tree.length+'|'+H.ascn.length+'|'+SLOTS.map(s=>H.eq[s]?H.eq[s].id+H.eq[s].m.length+(H.eq[s].q||0)+(H.eq[s].ru||'')+(H.eq[s].an||'')+H.eq[s].m.reduce((a,m)=>a+m[2],0):'').join()+'|'+JSON.stringify([H.tw,H.sul,H.skq,H.aus,H.wsk])+'|'+H.aur+'|'+H.bar.map(b=>b?b.id+(H.sk[b.id]||0)+b.su:'')+'|'+(H.ws&&H.ws.arma?H.ws.arma.id+H.ws.arma.m.length+(H.ws.mao?H.ws.mao.id:''):'')+'|'+Object.entries(H.jw).map(([k,j])=>k+j.id+j.m.length).join()+H.tree[H.tree.length-1];
+const heroKey=H=>H.id+H.lv+(H.pf||'')+'|'+H.tree.length+'|'+H.ascn.length+'|'+SLOTS.map(s=>H.eq[s]?H.eq[s].id+H.eq[s].m.length+(H.eq[s].q||0)+(H.eq[s].ru||'')+(H.eq[s].an||'')+H.eq[s].m.reduce((a,m)=>a+m[2],0):'').join()+'|'+JSON.stringify([H.tw,H.sul,H.skq,H.aus,H.wsk])+'|'+H.aur+'|'+H.bar.map(b=>b?b.id+(H.sk[b.id]||0)+b.su:'')+'|'+(H.ws&&H.ws.arma?H.ws.arma.id+H.ws.arma.m.length+(H.ws.mao?H.ws.mao.id:''):'')+'|'+Object.entries(H.jw).map(([k,j])=>k+j.id+j.m.length).join()+H.tree[H.tree.length-1];
 const CMC=new WeakMap();let CMA={k:'',v:null};
 function cmpItem(H,it){const k=heroKey(H),ik=k+it.m.length+it.m.reduce((a,m)=>a+m[2]+m[0],0)+(it.q||0)+(it.ru||'')+(it.an||'')+(it.ci||'')+(it.ci2||'');const c=CMC.get(it);if(c&&c.k===ik)return c.v;if(CMA.k!==k)CMA={k,v:heroPow(H,null,1)};const v=cmpRaw(H,it,CMA.v);CMC.set(it,{k:ik,v});return v}
 /* ---------- o que dizer de uma troca ----------
@@ -221,13 +224,29 @@ function cmpItem(H,it){const k=heroKey(H),ik=k+it.m.length+it.m.reduce((a,m)=>a+
    Se o ganho vem à custa de muito dano ou defesa, de uma aura que se desliga ou de uma habilidade que deixa de servir, é uma troca, e quem decide é o jogador.
    sim melhor · troca ganha de um lado e perde do outro · igual quase igual · nao pior */
 const MELP=.03,MELJ=.01;
-function cmpV(c,j){if(!c||c.no)return'nao';const m=j||c.s==='joia'?MELJ:MELP;if(c.p<=-m)return'nao';if(c.p<m)return'igual';return!c.fl&&(c.off||c.hab||-Math.min(c.d,c.e)>Math.max(.04,c.p*.6))?'troca':'sim'}
+function cmpV(c,j){if(!c||c.no)return'nao';const m=j||c.s==='joia'?MELJ:MELP;if(c.p<=-m)return'nao';if(c.p<m)return'igual';const q=pfX(c.pf),t=k=>Math.max(k<.5?.02:k>1?.08:.04,c.p*k);return!c.fl&&(c.off||c.hab||-c.d>t(q[2])||-c.e>t(q[3]))?'troca':'sim'}
 const cmpSim=(H,i)=>fits(H,i)&&cmpV(cmpItem(H,i))==='sim';
 /* o herói com estas peças, já com as auras que o Espírito deixa ligadas */
 function powCom(H,eq,A){let B=heroPow(H,eq,1);if(B.S.spU>B.S.sp&&A.S.spU<=A.S.sp){const a=H.aur;H.aur=a.slice();try{while(H.aur.length){H.aur.pop();const S=stats(H,eq);if(S.spU<=S.sp)break}const n=a.length-H.aur.length;B=heroPow(H,eq,1);B.off=n}finally{H.aur=a}}return B}
-const cmpDif=(s,A,B)=>({s,A,B,off:B.off||0,hab:Math.max(0,A.nh-B.nh),d:B.rd/Math.max(1,A.rd)-1,e:B.ehp/A.ehp-1,p:B.pw/A.pw-1});
+const cmpDif=(s,A,B)=>({s,A,B,pf:A.pf,off:B.off||0,hab:Math.max(0,A.nh-B.nh),d:B.rd/Math.max(1,A.rd)-1,e:B.ehp/A.ehp-1,p:B.pw/A.pw-1});
+/* ---------- a mesma peça, pronta a usar ----------
+   A que o herói usa conta com as runas e a Qualidade dela; a do Baú, acabada de cair, conta vazia. Aqui a nova fica com o que a outra tem,
+   até onde as regras deixam (encaixes, corrupção, runas que não servem). Devolve null se não houver nada para igualar. */
+function igualar(it,o){const b=BASE[it.b];if(!o||isFl(b)||b.jk||!b.w&&!b.df)return null;const n={...it},R=(o.ru||[]).filter(k=>RUNE[k]&&runeEf(k,b)),f={so:0,q:0,ru:[]},tem=(n.ru||[]).filter(Boolean).length;
+ while((n.so||0)<Math.min(6,tem+R.length)&&!craftErr(n,'artif')){n.so=(n.so||0)+1;f.so++}
+ if(!(uOf(it)&&uOf(it).nos)){const r=(n.ru||[]).slice();for(let i=0;i<(n.so||0)&&R.length;i++)if(!r[i]){r[i]=R.shift();f.ru.push(r[i])}if(f.ru.length)n.ru=r}
+ if(!f.ru.length&&f.so){n.so-=f.so;f.so=0}
+ while((n.q||0)<Math.min(20,o.q||0)&&!craftErr(n,'sucata')){n.q=Math.min(20,(n.q||0)+5);f.q++}
+ return f.ru.length||f.q?{it:n,f}:null}
+const CPRC=new WeakMap();
+/* comparação com a peça já pronta: {c, v, f} ou null. Guarda-se, porque o Baú pergunta por todas */
+function cmpPr(H,it){const c0=cmpItem(H,it);if(c0.fl||c0.no||c0.s==='joia')return null;const o=H.eq[c0.s],k=heroKey(H)+JSON.stringify([it.m,it.q,it.so,it.ru,it.co]);let c=CPRC.get(it);if(c&&c.k===k)return c.v;const g=igualar(it,o);let v=null;if(g){const q=cmpRaw(H,g.it,c0.A);v={c:q,v:cmpV(q),f:g.f}}CPRC.set(it,{k,v});return v}
+/* só é "melhor com runas" se ainda não é melhor como está */
+const cmpPot=(H,i)=>{if(!fits(H,i)||cmpV(cmpItem(H,i))==='sim')return null;const r=cmpPr(H,i);return r&&r.v==='sim'?r:null};
+/* o máximo que a peça pode dar: é o que protege das limpezas */
+const gMax=(H,i)=>{const p=cmpItem(H,i).p;if(p>.005)return p;const r=cmpPot(H,i);return r?r.c.p:p};
 const freeSock=H=>H.tree.find(n=>TREE[n].t===4&&!H.jw[n]);
-function cmpRaw(H,it,A0){const b0=BASE[it.b];if(b0.jk){let n=freeSock(H),v=null;const ss=n!=null?[n]:H.tree.filter(i=>TREE[i].t===4);if(!ss.length)return{s:'joia',p:0,d:0,e:0,no:1};for(const q of ss){const o=H.jw;H.jw={...o,[q]:it};const B=heroPow(H,null,1);H.jw=o;const r={s:'joia',n:q,d:B.rd/Math.max(1,A0.rd)-1,e:B.ehp/A0.ehp-1,p:B.pw/A0.pw-1};if(!v||r.p>v.p)v=r}return v}
+function cmpRaw(H,it,A0){const b0=BASE[it.b];if(b0.jk){let n=freeSock(H),v=null;const ss=n!=null?[n]:H.tree.filter(i=>TREE[i].t===4);if(!ss.length)return{s:'joia',p:0,d:0,e:0,no:1};for(const q of ss){const o=H.jw;H.jw={...o,[q]:it};const B=heroPow(H,null,1);H.jw=o;const r={s:'joia',n:q,pf:A0.pf,d:B.rd/Math.max(1,A0.rd)-1,e:B.ehp/A0.ehp-1,p:B.pw/A0.pw-1};if(!v||r.p>v.p)v=r}return v}
  const s=bestSlot(H,it),b=BASE[it.b];if(b.rec){const o=H.eq[s];return{s,p:o?flV(it)/flV(o)-1:1,fl:1}}
  return cmpDif(s,A0,powCom(H,eqWith(H.eq,it,s).eq,A0))}
 /* espaços de gema como no PoE2: 9 ao todo, partilhados por habilidades e auras. O ataque da arma não conta */

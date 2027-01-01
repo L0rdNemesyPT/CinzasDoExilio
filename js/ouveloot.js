@@ -26,7 +26,7 @@ const LTOR={divino:'orbe4',anul:'orbe3',corr:'orbe3',sorte:'orbe3',extr:'orbe3',
 const ltChefe=u=>{const q=UQM[u];return!!(q&&(q.pb||q.tp||q.fo||q.un||q.vz))};
 /* o que o Filtro vai fazer à peça quando a apanhares, sem lhe mexer: as mesmas regras de takeItem */
 function ltFica(it){const f=A.filt,H=Hc(),b=BASE[it.b];if(b.jk&&it.r<3)return true;if(it.u&&!A.uq[it.u])return true;let a=srQuer(it)?'guarda':f['r'+it.r];if(it.r<3&&it.il<f.min&&!isFl(b))a='vende';else if(fatOn()&&fatVale(it,b))a=fatOK(it)?'guarda':f.at.el;
- if(isFl(b)&&it.r<3)return fits(H,it)&&cmpItem(H,it).p>.01;return a==='guarda'||!!(f.up&&fits(H,it)&&cmpItem(H,it).p>.02)}
+ if(isFl(b)&&it.r<3)return fits(H,it)&&cmpItem(H,it).p>.01;return a==='guarda'||!!(f.up&&fits(H,it)&&gMax(H,it)>.02)}
 /* lista de [som, valor, opções] */
 function ltSons(d){const R=(k,o)=>[[k,LTS[k][2],o||{}]];
  if(d.k==='gold')return R(d.n>(20+G.L*7)*.6?'ouro2':'ouro1');if(d.k==='orb')return R(LTOR[d.o]||'orbe1');if(d.k==='gem')return R(d.g==='l'?'gemaL':d.g==='q'||d.g==='j'?'orbe2':'gema');

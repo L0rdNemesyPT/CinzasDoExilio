@@ -5,7 +5,7 @@
 const jkEncs=H=>H.tree.filter(n=>TREE[n]&&TREE[n].t===4).sort((a,b)=>a-b),jkNome=(H,n)=>`Encaixe ${jkEncs(H).indexOf(+n)+1}${H.tw&&H.tw[n]?` · só arma ${H.tw[n]}`:''}`;
 /* corre f com esta Joia neste encaixe e volta a pôr tudo como estava */
 function jkCom(H,n,it,f){const o=H.jw;H.jw={...o,[n]:it};try{return f()}finally{H.jw=o}}
-function jkCmp(H,n,it,A0){const B=jkCom(H,n,it,()=>heroPow(H,null,1));return{n,o:H.jw[n]||null,A:A0,B,d:B.rd/Math.max(1,A0.rd)-1,e:B.ehp/A0.ehp-1,p:B.pw/A0.pw-1}}
+function jkCmp(H,n,it,A0){const B=jkCom(H,n,it,()=>heroPow(H,null,1));return{n,pf:A0.pf,o:H.jw[n]||null,A:A0,B,d:B.rd/Math.max(1,A0.rd)-1,e:B.ehp/A0.ehp-1,p:B.pw/A0.pw-1}}
 function jkMuda(H,q){const a=q.A.S,b=q.B.S,o=[],D=(n,x,y,u='')=>{const v=Math.round(y)-Math.round(x);if(v)o.push([n,v,u])};D('Vida',a.life,b.life);D('Escudo',a.es,b.es);D('Mana',a.mana,b.mana);D('Armadura',a.ar,b.ar);D('Evasão',a.ev,b.ev);for(let i=1;i<5;i++)D('Resist. '+ELN[i],a.resC[i],b.resC[i],'%');D('Espírito',a.sp,b.sp);D('Raridade',a.g('rar'),b.g('rar'),'%');return o}
 const jkMods=(H,i,n)=>i.m.map(m=>modTxt(modK(i,m),m[2])).join(' · ')+(BASE[i.b].ra?`${i.m.length?'<br>':''}${nosR(raioN(H,+n,H.tw&&H.tw[n]||1))}`:''),jkPc=(q,g)=>`<span class="jkp">${[['Dano',q.d],['Defesa',q.e],...g?[['Geral',q.p]]:[]].map(([n,v])=>`<em>${n} <i class="${sbd(v)}">${pc(v)}</i></em>`).join(' ')}</span>`;
 /* todos os encaixes que tens, do melhor para o pior */
@@ -15,7 +15,7 @@ function jkHTML(H,it){const L=jkLista(H,it),m=L[0],ok=m.p>=MELJ,vz=L.some(q=>!q.
 /* a troca em si: nunca muda o número de peças que tens */
 function jkTroca(H,id,n){n=+n;const i=A.stash.findIndex(q=>q.id===id),it=A.stash[i];if(!it||!BASE[it.b].jk||!H.tree.includes(n)||!TREE[n]||TREE[n].t!==4)return null;const o=H.jw[n];if(o)A.stash.splice(i,1,o);else A.stash.splice(i,1);H.jw[n]=it;it.nw=0;trU=[];return{it,o}}
 /* "Equipar o melhor do Baú" punha a Joia num espaço que não existe e ela desaparecia: se alguma lá ficou, volta para o Baú */
-{const f0=fixSave;fixSave=function(o){const r=f0(o);for(const H of r.heroes||[])if(H.eq&&H.eq.joia){r.stash.push(H.eq.joia);delete H.eq.joia}return r}}
+{const f0=fixSave;fixSave=function(o){const r=f0(o);for(const H of r.heroes||[])if(H){if(H.pf!=='d'&&H.pf!=='e')delete H.pf;if(H.eq&&H.eq.joia){r.stash.push(H.eq.joia);delete H.eq.joia}}return r}}
 const jkDiz=r=>toast(r.o?'Joia trocada':'Joia encaixada',r.o?itName(r.o)+' voltou para o Baú':itName(r.it));
 /* peças que não levam runas deixam de cair com um encaixe de runas que ninguém pode usar */
 {const m0=mkItem;mkItem=function(...a){const it=m0(...a);if(it.so&&!maxSo(BASE[it.b]))delete it.so;return it}}

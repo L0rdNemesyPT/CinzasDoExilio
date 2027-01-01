@@ -14,7 +14,7 @@ const stN=(L=A.stash)=>{const c={};let n=0;for(const i of L)if(!i.u||(c[i.u]=(c[
 const stCheio=it=>it&&it.u&&A.stash.reduce((n,i)=>n+(i.u===it.u?1:0),0)<CFMX?false:stN()>=STMX;
 /* quanto uma peça melhora um herói qualquer dos teus, com memória por herói */
 const cfM=new WeakMap();
-function cfGanho(H,i,k=heroKey(H)){if(!fits(H,i))return 0;const q=k+'|'+i.m.length+i.m.reduce((a,m)=>a+m[2]+m[0],0)+(i.q||0)+(i.ru||'')+(i.an||'');let m=cfM.get(i);if(!m)cfM.set(i,m=new Map());if(!m.has(q)){if(m.size>12)m.clear();m.set(q,cmpItem(H,i).p)}return m.get(q)}
+function cfGanho(H,i,k=heroKey(H)){if(!fits(H,i))return 0;const q=k+'|'+i.m.length+i.m.reduce((a,m)=>a+m[2]+m[0],0)+(i.q||0)+(i.ru||'')+(i.an||'');let m=cfM.get(i);if(!m)cfM.set(i,m=new Map());if(!m.has(q)){if(m.size>12)m.clear();m.set(q,gMax(H,i))}return m.get(q)}
 const cfServe=i=>A.heroes.some(H=>cfGanho(H,i)>.005);
 /* ---------- apanhar com o Baú cheio ---------- */
 function rcMete(it){const R=A.rcp||(A.rcp=[]);it.nw=1;R.unshift(it);while(R.length>RCMX){let n=R.length-1;while(n>0&&R[n].u)n--;if(R[n].u)n=R.length-1;const i=R.splice(n,1)[0],v=sellV(i);A.gold+=v;recG(i,v)}}
@@ -32,7 +32,7 @@ function rcMete(it){const R=A.rcp||(A.rcp=[]);it.nw=1;R.unshift(it);while(R.leng
 function sheetRcp(){const R=A.rcp||[];open('rcp','Recuperar',`<p style="margin-top:0">Peças valiosas que não couberam no Baú. Faz lugar e guarda-as. Aqui cabem ${RCMX}.</p>${R.length?`<div class="cap" style="margin:8px 0"><u><i style="width:${Math.min(100,stN()/STMX*100)}%"></i></u><span>Baú: ${stN()} de ${STMX}</span></div><div class="acts"><button class="btn gold" data-a="rcT">Guardar as que cabem</button><button class="btn" data-a="bLp">Limpar o Baú</button></div>${R.map(i=>row(itUrl(i),`<span style="color:${RC[i.r]};font-size:inherit">${esc(itName(i))}</span>`,i.m.slice(0,3).map(m=>modIt(i,m)).join(' · ')||BASE[i.b].n,'Ver',`data-a="rcI" data-i="${i.id}"`)).join('')}`:'<p>Não há nada à espera.</p>'}`,{back:'baul',x:goldP()})}
 const rcTira=id=>{const n=A.rcp.findIndex(i=>i.id===id);return n<0?null:A.rcp.splice(n,1)[0]};
 /* ---------- Baú ---------- */
-const cfVer=()=>{const S=cfSet();return i=>S.has(i)&&!i.nw&&!(fits(Hc(),i)&&!BASE[i.b].jk&&cmpItem(Hc(),i).p>.005)};
+const cfVer=()=>{const S=cfSet();return i=>S.has(i)&&!i.nw&&!(fits(Hc(),i)&&!BASE[i.b].jk&&gMax(Hc(),i)>.005)};
 function cfBarra(){if(bSel)return'';const S=cfSet().size,R=(A.rcp||[]).length,n=stN();return(R?`<button class="bte rcb" data-a="rcp"><img src="${glyph('tBau','#ff9a4a')}" alt=""><span><b>${pcs(R)} por recuperar</b>Não couberam no Baú</span><em>Ver</em></button>`:'')+(n>=STMX*.9?`<button class="bte rcb" data-a="bLp"><img src="${gI}" alt=""><span><b>O Baú está ${n>=STMX?'cheio':'quase cheio'}</b>Vê o que nenhum herói teu aproveita</span><em>Limpar</em></button>`:'')+`<button class="bte cfb" data-a="cole"><img src="${glyph('skull','#ff9a4a')}" alt=""><span><b>Cofre dos Únicos</b>${S===1?'1 guardado':S+' guardados'}, sem gastar espaço</span><em>Abrir</em></button>`}
 /* ---------- Cofre: a coleção mostra o que tens, o que já viste e o que falta ---------- */
 const cfTem=()=>{const g={};const p=(i,o)=>{if(i&&i.u)(g[i.u]=g[i.u]||[]).push({i,o})};for(const i of A.stash)p(i,'');for(const i of A.rcp||[])p(i,'Recuperar');for(const H of A.heroes){for(const i of new Set([...Object.values(H.eq),...Object.values(H.jw||{}),...Object.values(H.ws||{})]))p(i,H.n)}return g};
