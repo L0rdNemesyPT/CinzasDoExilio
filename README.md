@@ -140,6 +140,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/combos.js` | Conjuntos ao acaso de habilidades, suportes e auras, à procura de erros |
 | `testes/atributos.js` | Gera peças, usa todas as moedas e confirma prefixos e sufixos |
 | `testes/unicos.js`, `testes/arena2.js` | Testa todos os Únicos e cada efeito especial em combate |
+| `testes/monstros.js`, `testes/chefes.js` | Testa os modificadores dos monstros e os golpes especiais dos chefes |
+| `testes/atlas.js` | Confirma as Pedras-Guia, as passivas do Atlas, os Mestres, os Sítios Únicos e as Tábuas |
 | `testes/passivas.js`, `testes/auras.js` | Testa as passivas, as Ascendências, as auras e as suportes delas |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |
 

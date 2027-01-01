@@ -63,6 +63,7 @@ function wVence(k,R){const n=wDe(k);if(wFeito(k))return;A.wd.f[k]=1;delete A.wd.
  else if(n.tp==='tes'){A.orb.exal=(A.orb.exal||0)+1;g.push('+1 '+ORB.exal.n)}else if(n.tp==='corr'){{const n=2+(G.at.corrO||0);A.orb.corr=(A.orb.corr||0)+n;g.push('+'+n+' '+ORB.corr.n)};if(Math.random()<.5){const t=mkTab();if(dTab(t))g.push(tabN(t))}}
  else if(n.tp==='uni'){cnt('wu');A.wd.un[n.un]=(A.wd.un[n.un]||0)+1;g.push('Sítio Único vencido');if(n.un==='saber'){A.unc.s++;g.push('+1 Gema de Suporte')}}else if(n.tp==='esc'){if(A.wd.es[n.es]){A.orb.exal=(A.orb.exal||0)+2;g.push('+2 '+ORB.exal.n)}else{A.wd.es[n.es]=1;cnt('we');g.push('Esconderijo novo: '+ESN[n.es])}}
  else if(Math.random()<.2*aM('tab')){const t=mkTab();if(dTab(t))g.push(tabN(t))}
+ if(n.tp!=='corr'&&G.at.corrO){A.orb.corr=(A.orb.corr||0)+G.at.corrO;g.push('+'+G.at.corrO+' '+ORB.corr.n)}
  g.push(...meVence(n,R));miConta(n,R.nivel||0,g);
  R.gift.push(...g)}
 /* próximo sítio quando o jogo repete sozinho: o mais perto do último, sem Cidadelas nem Corrompidos */
