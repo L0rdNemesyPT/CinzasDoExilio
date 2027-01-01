@@ -1,0 +1,25 @@
+plugins { id "com.android.application" }
+android {
+  namespace "io.github.l0rdnemesypt.cinzas"
+  compileSdk 35
+  defaultConfig {
+    applicationId "io.github.l0rdnemesypt.cinzas"
+    minSdk 24
+    targetSdk 35
+    versionCode 1
+    versionName "1.0"
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  buildFeatures { buildConfig true }
+  // sem assinatura aqui: a chave não pode estar num repositório público
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+  androidResources { noCompress "webp", "png", "woff", "bin" }
+}
+dependencies { implementation "androidx.webkit:webkit:1.12.1" }
+// o jogo inteiro vai dentro da APK, para abrir logo da primeira vez mesmo sem internet
+tasks.register("copiaJogo", Sync) {
+  from("../..") { include "index.html", "manifest.webmanifest", "js/**", "icones/**", "letras/**" }
+  into layout.buildDirectory.dir("jogo/jogo")
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir("jogo"))
+tasks.named("preBuild") { dependsOn "copiaJogo" }
