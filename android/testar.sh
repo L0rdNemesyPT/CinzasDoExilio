@@ -12,6 +12,8 @@ ok=; for i in $(seq 1 150); do [ "$($A shell getprop sys.boot_completed 2>/dev/n
 sleep 15
 $A shell settings put secure immersive_mode_confirmations confirmed
 $A install -r android/app/build/outputs/apk/debug/app-debug.apk
-node android/testar.js
-$A logcat -d | grep -iE "cinzas|AndroidRuntime" | tail -60 > saida/registo.txt
+$A shell wm size 540x1200; $A shell wm density 210; $A logcat -c
+($A logcat -b main,system,crash > /tmp/log.txt 2>/dev/null &)
+timeout 840 node android/testar.js
+grep -iE 'cinzas|AndroidRuntime|chromium|lowmemory|lmkd|ANR|Fatal signal|DEBUG  ' /tmp/log.txt | tail -250 > saida/registo.txt
 $A emu kill; $A kill-server; exit 0
