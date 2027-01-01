@@ -139,6 +139,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/simular.js` | Joga a campanha sozinho para testar bugs e equilíbrio |
 | `testes/combos.js` | Conjuntos ao acaso de habilidades, suportes e auras, à procura de erros |
 | `testes/atributos.js` | Gera peças, usa todas as moedas e confirma prefixos e sufixos |
+| `testes/unicos.js`, `testes/arena2.js` | Testa todos os Únicos e cada efeito especial em combate |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |
 
 Os afixos dos itens são guardados pela posição na lista. **Junta sempre os novos no fim**, senão os itens dos saves antigos mudam. O mesmo vale para os nós da árvore.

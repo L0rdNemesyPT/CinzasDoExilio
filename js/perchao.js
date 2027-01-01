@@ -4,9 +4,9 @@
    2. Orbe da Tempestade dispara quando usas raios perto dele · Projétil Glacial, de onde pode sair a Nova de Gelo · Estalo Elemental. */
 /* ---------- 1. chão perigoso ---------- */
 const CPL=8,CPM=5;let CPON=1;
-const semEf=el=>el===3?!!G.S.g('fxNoShk'):el===1?!!G.S.g('fxNoIgn'):false;
+const semEf=el=>el===2?!!G.S.g('fxNoFrz'):el===3?!!G.S.g('fxNoShk'):el===1?!!G.S.g('fxNoIgn'):false;
 /* estar em cima: gelado abranda, em choque sofres +20% de dano, a arder continua a queimar depois de saíres */
-function pisaChao(dt){const h=G.h;if(!CPON||G.over||h.roll||(h.pcT=(h.pcT||0)-dt)>0)return;for(const z of G.hz)if(z.el>0&&z.el<4&&z.t>.3&&Math.hypot(h.x-z.x,h.y-z.y)<z.r+.05){h.pcT=.4;if(z.el===2)h.chl=Math.max(h.chl||0,.9*(1-Math.min(80,G.S.g('chlR'))/100));else if(z.el===3)debOn(h,'shk',.9);else debOn(h,'ign',1.6,z.dps*.3)}}
+function pisaChao(dt){const h=G.h;if(!CPON||G.over||h.roll||(h.pcT=(h.pcT||0)-dt)>0)return;for(const z of G.hz)if(z.el>0&&z.el<4&&z.t>.3&&Math.hypot(h.x-z.x,h.y-z.y)<z.r+.05){h.pcT=.4;if(z.el===2&&semEf(2))continue;if(z.el===2)h.chl=Math.max(h.chl||0,.9*(1-Math.min(80,G.S.g('chlR'))/100));else if(z.el===3)debOn(h,'shk',.9);else debOn(h,'ign',1.6,z.dps*.3)}}
 {const h0=hzStep;hzStep=function(dt){h0(dt);pisaChao(dt)}}
 /* golpe elemental de um chefe (ou grande, de um Raro): fica uma mancha onde bateu, sem encher a sala */
 function chaoGolpe(g){const e=g.src;if(!CPON||!e||e.dead||!(g.el>0&&g.el<4)||G.L<CPL||G.bossDead||!(e.boss||e.rar===2&&g.k==='c'&&g.r>=2)||(e.chT||0)>G.t||G.hz.filter(z=>z.ch).length>=CPM)return;
