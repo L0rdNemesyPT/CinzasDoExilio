@@ -8,7 +8,7 @@
 const anOn=()=>GR.an===1,ANM=600,ANL=[],ANX=new Set();let anT=0;
 /* passo k (em meios) de uma volta de quatro posições */
 const anW=v=>{const k=Math.floor(v*2)%8;return'w'+(k>>1)+(k&1?'.5':'')};
-const anF=u=>{if(u.atk>0){const k=clamp(Math.floor((1-u.atk)*6),0,5);return'a'+(k>>1)+(k&1?'.5':'')}return u.mt>0?anW(u.mv*3.6):'i'};
+let anF=u=>{if(u.atk>0){const k=clamp(Math.floor((1-u.atk)*6),0,5);return'a'+(k>>1)+(k&1?'.5':'')}return u.mt>0?anW(u.mv*3.6):'i'};
 const anSeg=f=>f[0]==='w'?'w'+(+f[1]+1)%4:f[1]==='2'?'i':'a'+(+f[1]+1);
 /* peças a meio caminho entre as de A e as de B; falso se não casarem */
 function anMistura(g,A,B){const P=A.p,Q=B.p,n=P.length;if(n!==Q.length)return false;for(let i=0;i<n;i++)if(P[i].k!==Q[i].k||P[i].k===3&&P[i].ex.length!==Q[i].ex.length)return false;
@@ -16,7 +16,7 @@ function anMistura(g,A,B){const P=A.p,Q=B.p,n=P.length;if(n!==Q.length)return fa
   g.m=[x[0]*s,y[0]*s,z[0]*s,x[1]*s,y[1]*s,z[1]*s,x[2]*s,y[2]*s,z[2]*s];g.o=me(a.o,b.o);g.add(a.k,0,0,0,me(a.bb,b.bb),a.mat,a.ex&&(a.k===3?a.ex.map((p,j)=>me(p,b.ex[j])):me(a.ex,b.ex)))}
  return true}
 /* faz uma posição intermédia; devolve null se a figura não deixar */
-function anFaz(key,fn,dir,f){const x=key+'|'+f,k=`u|${key}|${dir}|${f}`,s0=SPR.get(k);if(s0)return s0;if(ANX.has(x))return null;const um=q=>{const g=new Grp();g.rz(dir*Math.PI/4);fn(g,q);return g},g=new Grp();if(!anMistura(g,um(f.slice(0,2)),um(anSeg(f)))){ANX.add(x);return null}
+function anFaz(key,fn,dir,f){const x=key+'|'+f,k=`u|${key}|${dir}|${f}`,s0=SPR.get(k);if(s0)return s0;if(ANX.has(x))return null;const um=q=>{const g=new Grp();g.rz(dir*Math.PI/4);fn(g,q);return g};let g=new Grp();glF=0;const A=um(f);if(glF)g=A;else if(!anMistura(g,um(f.slice(0,2)),um(anSeg(f)))){ANX.add(x);return null}
  const s=spr(k,q=>{q.p=g.p},{outline:true});ANL.push(k);if(ANL.length>ANM)SPR.delete(ANL.shift());return s}
 {const u0=uspr;uspr=function(key,fn,dir,f){if(f.length<3)return u0(key,fn,dir,f);const s=SPR.get(`u|${key}|${dir}|${f}`);if(s)return s;const i=f.slice(0,2),t=performance.now();
  /* as que faltam fazem-se aos poucos: quanto mais lento o aparelho, mais espaçadas */
