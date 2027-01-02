@@ -42,7 +42,7 @@ function tUsa(o){const L=G.L,l=o.tl,x=o.x,y=o.y,d=q=>drop(x,y,q);burst(x,y,TSL[o
  else if(o.tt0==='forja')for(let i=0;i<l*2;i++)d({k:'orb',o:pick(['regio','alq','artif','caos','exal','anul','sucata','osso'])});
  else if(o.tt0==='ouro')for(let i=0;i<4;i++)d({k:'gold',n:Math.round((20+L*7)*l*rnd(.5,.8))});
  else if(o.tt0==='sang'){const n=Math.round(l*20*rnd(1,1.6)*(1+L/120));A.trib+=n;G.run.trib=(G.run.trib||0)+n;ftx(x,y,'+'+n+' de Tributo','#ff8a7a',1);if(l>2)d({k:'cur',c:'om',id:pick(Object.keys(OMN))})}
- else if(o.tt0==='alq')for(let i=0;i<l;i++){d({k:'cur',c:'ess',id:pick(Object.keys(ESS))});d({k:'cur',c:'emo',id:pick(Object.keys(EMO))})}
+ else if(o.tt0==='alq')for(let i=0;i<l;i++){d({k:'cur',c:'ess',...essSai(G.L)});d({k:'cur',c:'emo',id:pick(Object.keys(EMO))})}
  else ftx(x,y,TSL[o.tt0].n+' ativo','#ffe08a',1)}
 /* fim da visita: paga o que depende da vitória e deixa cair parte do teto */
 function tFim(R){const T=A.tp,s=tSoma(),d=G.def.tpl;T.n++;cnt('tp');if(G.win){if(s.corr){let n=0;for(const k in T.g)if(T.g[k]==='corr')n+=tNv(k);T.dc+=n;R.gift.push(`+${n} ${n>1?'corrupções duplas':'corrupção dupla'} para usar no Altar`)}if(d.al){T.w++;cnt('tq');T.c=Math.min(TCMAX,T.c+3);R.gift.push('+3 Cristais do Templo')}}

@@ -61,3 +61,5 @@ ME={'comet':'#a090ff','spark':'#ffd860','fire':'#ff6a20','shard':'#50b8ff','bolt
 for n,c in ME.items():
     simb(n);d=dict(tm(7));d[LUZ]=[*[x*.8 for x in g(c)[:3]],1];d[GEMA2]=g(c,1);p('s_'+n,'medalha',(0,0),(-.22,.12,0,1),d,(),None,f'simb/{n}.f32')
 MAT=[x.split('|')[0] for x in L]
+# catalisadores: frasquinho facetado com o símbolo do que reforça
+for i,(c,mo) in enumerate((('#ff6a5a','coracao'),('#c0dcff','gelo'),('#b0a890','pedra'),('#d8843a','presas'),('#ffd84a','raio'),('#b45aff','tentaculo'),('#6a8aff','estrela'),('#7ae08a','mao'))):p('m_cat'+c[1:],'frasco',([6,2,0,5,4,7,1,3][i],[3,0,2,1][i%4],[1,4,0,5][i%4],MO[mo]),(.24-.12*(i%4),.16,.10*((i%3)-1),1),{**fm(c,1,[BR,PR,FE,OU][i%4]),LUZ:g(c,1)},(),(0,-.35,0,*hx(c),.2),seed=40+i)

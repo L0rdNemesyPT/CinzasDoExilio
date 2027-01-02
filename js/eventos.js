@@ -98,7 +98,7 @@ function evStep(dt){const h=G.h;if(G.over)return;if(G.wi)espStep(dt);if(G.tm.len
   /* Fenda: quem mata depressa segura-a e obriga o Marechal a aparecer */
   if(o.f>0&&!o.mr&&o.kl>=14-(G.at.fendaK||0)){o.mr=1;ftx(o.x,o.y,'Fenda estabilizada','#e0b0ff',1);const e=mkMob('demonio',o.x,o.y,2,o.r,{aw:1});daMod(e,'emp');e.mhp*=1.5;e.hp=e.mhp;e.nm='Vruun, Marechal da Fenda';e.amb=o;o.f=1.2;o.nx=99;say('trompa')}}}
 /* prémios: a Essência pode ser corrompida, o Abismo pode ter um fundo, o Cofre usa o seu tipo */
-{const m0=mechDone;mechDone=function(o){if(o.tt0)return m0(o);if(o.k==='essencia'){for(let i=0;i<(o.nE||1)+(o.co?1:0);i++)drop(o.x,o.y,{k:'cur',c:'ess',id:pick(Object.keys(ESS))});if(o.co)drop(o.x,o.y,{k:'item',it:rollItem(G.L,{r:2,c:G.H.c})});if(G.at.esO)avOrb(o.x,o.y);say('gema');return}
+{const m0=mechDone;mechDone=function(o){if(o.tt0)return m0(o);if(o.k==='essencia'){for(let i=0;i<(o.nE||1)+(o.co?1:0);i++)drop(o.x,o.y,{k:'cur',c:'ess',...essSai(G.L)});if(o.co)drop(o.x,o.y,{k:'item',it:rollItem(G.L,{r:2,c:G.H.c})});if(G.at.esO)avOrb(o.x,o.y);say('gema');return}
  if(o.k==='abismo'&&!o.fd&&G.L>=24&&aP('abF',28)){o.fd=1;o.wv=0;ftx(o.x,o.y,'As Profundezas','#8cff8a',1);say('trompa');G.shake=.4;fxp({k:'pedras',x:o.x,y:o.y,r:2.2,d:.7});guarda(o,6,null,{rr:1,ab:1,md:'emp'});if(evVivos(o))return}
  if(o.k==='abismo'&&o.fd){for(let i=0;i<2+(G.at.abI||0);i++)drop(o.x,o.y,{k:'item',it:rollItem(G.L,{c:G.H.c,rar:200})});drop(o.x,o.y,{k:'orb',o:'osso'})}
  if(o.k==='fenda'&&o.mr)drop(o.x,o.y,{k:'item',it:rollItem(G.L,{c:G.H.c,rar:240,sl:pick(['anel','amuleto'])})});m0(o);if(o.k==='delirio'&&o.gr)dropLoot({x:G.h.x,y:G.h.y,rar:2},1)}}

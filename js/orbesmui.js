@@ -1,6 +1,6 @@
 'use strict';
 /* ===== ORBES MAIORES E PERFEITOS, FRATURA E VISÃO: Bancada, Mercado, sons e Guia ===== */
-Object.assign(MV,{trans2:.12,aum2:.18,regio2:1,caos2:2.4,exal2:3,trans3:1.6,aum3:2.2,regio3:6,caos3:15,exal3:18,frat:16,visao:60});
+Object.assign(MV,{trans2:.06,aum2:.09,regio2:.9,caos2:2.4,exal2:3,trans3:.3,aum3:.45,regio3:4.5,caos3:12,exal3:15,frat:16,visao:60}/* os Maiores valem 3 normais e os Perfeitos 5 Maiores, como nas receitas: assim o Câmbio nunca dá lucro */);
 for(const k in ORB)if(ORB[k].v)LTOR[k]=ORB[k].v===3?'orbe4':'orbe3';LTOR.frat=LTOR.visao='orbe4';
 /* desenhos de reserva: o orbe normal com uma orla e pontos, e dois próprios */
 for(const k in ORB)if(ORB[k].v)MIS[k]=P=>{MIS[ORB[k].bs](P);P.add(rng2(0,0,15,1.4),mMet(ORB[k].v===3?'#ffd060':'#d8e0ec'),{b:1.2})};
