@@ -15,7 +15,7 @@ const HDS={
  mana:{n:'Mana',v:S=>int(S.mana),d:'Paga as habilidades.',b:(H,S)=>[['Nível '+H.lv,40+5*H.lv],['Inteligência',S.int*1.6]],f:['mana'],p:['manaP']},
  ar:{n:'Armadura',v:S=>`${int(S.ar)} <small>${Math.round(S.arR*100)}%</small>`,d:'Reduz o dano Físico. A percentagem é para um golpe normal do teu nível: contra golpes muito fortes protege menos.',f:['ar'],p:['arP'],x:(H,S)=>[['Força',S.str*.1]]},
  ev:{n:'Evasão',v:S=>`${int(S.ev)} <small>${Math.round(S.evC*100)}%</small>`,d:'Hipótese de um ataque não te acertar. O máximo é 75%.',b:(H,S)=>[['Nível '+H.lv,10+5*H.lv],['Destreza',S.dex*1.5]],f:['ev'],p:['evP']},
- block:{n:'Bloqueio',v:S=>Math.round(S.block)+'%',d:'Hipótese de bloquear um golpe. O máximo é 60%.',f:['block'],u:1},
+ block:{n:'Bloqueio',v:S=>Math.round(S.block)+'%',d:'Hipótese de bloquear um golpe. O máximo é 60%. Com um escudo, o herói também levanta a guarda quando vê o golpe chegar, e quanto mais Bloqueio tens, mais depressa a volta a levantar.',f:['block'],u:1},
  defC:{n:'Desvio de golpes',v:S=>Math.round(S.defC*100)+'%',d:'Um golpe desviado tira menos Vida. Vem de uma parte da tua Evasão. O máximo é 75%.',f:['defl'],u:1,q:'Parte da Evasão que passa a Desvio'},
  arER:{n:'Armadura contra elementos',v:S=>Math.round(S.arER*100)+'%',d:'Parte da Armadura que também protege do dano Elemental.',f:['arE'],u:1,q:'Parte da Armadura que conta',s:S=>S.arER>0},
  dr:{n:'Dano sofrido a menos',v:S=>nf(S.dr)+'%',d:'Tira esta parte a todo o dano. O máximo é 40%.',b:H=>CLDR[H.c]?[[CLS[H.c].n,CLDR[H.c]]]:[],f:['dr'],u:1},

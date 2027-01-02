@@ -16,7 +16,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 - 4 Provações com portas à escolha: cada uma traz uma bênção, uma maldição e um prémio
 - Segundo conjunto de armas, companheiros animais e gatilhos que lançam feitiços sozinhos
 - Mecânicas dentro das dungeons: Fenda, Ritual, Delírio, Abismo, Essências, Emboscadas, Exilados Rivais e Expedições
-- 242 Únicos (23 habilidades próprias, conversões de elemento e desvantagens), árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 74 Desafios
+- 242 Únicos (23 habilidades próprias, conversões de elemento e desvantagens), árvore de passivas com 850 nós, encaixes de Joias e pontos por conjunto de armas, árvore do Atlas com 75 nós e 6 árvores de liga, 19 objetivos e 77 Desafios
 - 14 tipos de evento nas dungeons, 12 santuários, 14 cofres e 77 modificadores de monstros
 - 126 habilidades com requisitos e ficha, 31 auras, 149 suportes com 5 níveis (32 de Linhagem, só de chefes), também para auras e lacaios, espaços abertos com Orbes do Joalheiro, cargas, combos, qualidade das gemas e lacaios
 - Bancada com orbes, essências, presságios, runas, unção de amuletos e reforja
@@ -114,6 +114,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/gemas.js` | Cargas, combos, qualidade, suportes, Linhagem, habilidades e lacaios |
 | `js/arvore.js` | Anéis de fora da árvore, fundamentais, Joia do Tempo e repor passivas |
 | `js/ia.js` | Como lutam os monstros: o papel de cada criatura, grupos, rondas, emboscadas e manhas |
+| `js/defesa.js` | Guarda do escudo, aparar, atordoar em dois níveis e dificuldade Normal e Difícil |
 | `js/modmob.js` | Modificadores dos monstros e estados no herói |
 | `js/eventos.js`, `js/eventosd.js` | Eventos das dungeons (santuários, cofres, espíritos, círculos…), desenho deles e Guia |
 | `js/efeitos2.js` | Totens, feixes, chuvas, marcas nos inimigos e modelos dos lacaios |
@@ -146,6 +147,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/atlas.js` | Confirma as Pedras-Guia, as passivas do Atlas, os Mestres, os Sítios Únicos e as Tábuas |
 | `testes/passivas.js`, `testes/auras.js` | Testa as passivas, as Ascendências, as auras e as suportes delas |
 | `testes/ia.js` | Põe cada papel dos monstros em combate e confirma o que faz |
+| `testes/defesa.js` | Confirma a guarda, o aparar, o atordoar e a dificuldade |
 | `testes/saves.js` | Estraga cada campo de um progresso e confirma que o jogo abre sempre |
 | `testes/mapas.js` | Gera quase 2000 mapas e confirma que se chega a tudo |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |

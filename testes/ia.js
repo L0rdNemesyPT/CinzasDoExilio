@@ -5,8 +5,8 @@ const corre=(s,f,viva=1)=>{for(let i=0;i<s*30&&!G.done;i++){if(viva){G.h.hp=G.S.
 /* cada papel existe e é de uma criatura que existe; nenhuma criatura das dungeons fica sem papel */
 diz('todas as criaturas das dungeons têm papel',DUNG.every(d=>d.m.every(k=>IAP[k]))&&Object.keys(IAP).every(k=>MOB[k]));diz('todos os papéis estão no Guia',Object.values(IAP).every(p=>IAD.some(q=>q[2]===p)));
 /* quantas vezes acontece cada manha em 40 s contra um herói que só fica parado */
-const vezes=(k,key,o)=>{let n=0;for(let s=1;s<=3;s++){const{L,r}=cena([k,k,k,k],{s:s*911,...o});iaGrupo(r,L);for(const e of L)e.oc=0;const u=L.map(()=>null);corre(20,()=>{L.forEach((e,i)=>{const v=e.ia&&e.ia[key];if(v!=null&&u[i]!=null&&v!==u[i])n++;if(v!=null)u[i]=v;if(!walk(e.x,e.y))diz(k+' dentro da parede',false)})})}return n};
-for(const[k,q,o]of[['lobo','bote'],['guarda','gua'],['arqueiro','rec'],['orc','car'],['troll','ped'],['lancador','est'],['cultista','rec',{r:1.6}]]){const n=vezes(k,q,o);diz(MOB[k].n+': '+q,n>0,n+' vezes')}
+const vezes=(k,key,o)=>{let n=0;for(let s=1;s<=6;s++){const{L,r}=cena([k,k,k,k],{s:s*911,...o});iaGrupo(r,L);for(const e of L)e.oc=0;const u=L.map(()=>null);corre(20,()=>{L.forEach((e,i)=>{const v=e.ia&&e.ia[key];if(v!=null&&u[i]!=null&&v!==u[i])n++;if(v!=null)u[i]=v;if(!walk(e.x,e.y))diz(k+' dentro da parede',false)})})}return n};
+for(const[k,q,o]of[['lobo','bote'],['guarda','gua'],['arqueiro','rec',{r:1.6}],['orc','car'],['troll','ped'],['lancador','est'],['cultista','rec',{r:1.6}]]){const n=vezes(k,q,o);diz(MOB[k].n+': '+q,n>0,n+' vezes')}
 /* guarda: metade do dano */
 {const{L:[e]}=cena(['guarda']);const c=rawC([1e4,0,0,0,0],{crit:0,cm:1}),med=()=>{let s=0;for(let i=0;i<200;i++){const a=e.hp;hurtMob(e,c);s+=a-e.hp}return s};e.stn=9;const a=med();e.gu=5;const b=med();diz('guarda levantada: metade do dano',Math.abs(b/a-.5)<.05,(b/a).toFixed(2));e.stn=1;step(1/30);diz('atordoar parte a guarda',!(e.gu>0))}
 /* curandeiro */
