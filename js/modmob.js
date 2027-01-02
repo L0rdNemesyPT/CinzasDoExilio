@@ -84,5 +84,5 @@ function modMorte(e){for(const q of e.mods){const x={expl:1,expC:2,expR:3}[q],g=
  for(const q of G.mobs)if(!q.dead&&q!==e&&q.alm!==15&&q.mods.includes('alma')&&Math.hypot(q.x-e.x,q.y-e.y)<6){q.alm=Math.min(15,(q.alm||0)+1);q.sp*=1.02}}
 /* ---------- estados no herói ---------- */
 const DEBN={ign:['A arder',kCF],psn:['Envenenado',kCV],bld:['A sangrar',kCS],shk:['Em choque',kCR]};
-function heroDeb(dt){const h=G.h,D=h.deb;if(D&&!G.over)for(const k in D){const q=D[k];if(q.t<=0)continue;q.t-=dt;if(q.v){q.a=(q.a||0)+dt;if(q.a>=.5){q.a-=.5;hurtHero(q.v*.5,{ign:1,psn:4,bld:0}[k]||0,{dot:1,ex:1})}}}if(h.r50>G.t&&h.hpA!=null&&h.hp>h.hpA&&h.hp>G.S.life*.5)h.hp=Math.max(Math.min(h.hpA,G.S.life),G.S.life*.5);h.hpA=h.hp}
+function heroDeb(dt){if(G.cn)cnPisa(dt);const h=G.h,D=h.deb;if(D&&!G.over)for(const k in D){const q=D[k];if(q.t<=0)continue;q.t-=dt;if(q.v){q.a=(q.a||0)+dt;if(q.a>=.5){q.a-=.5;hurtHero(q.v*.5,{ign:1,psn:4,bld:0}[k]||0,{dot:1,ex:1})}}}if(h.r50>G.t&&h.hpA!=null&&h.hp>h.hpA&&h.hp>G.S.life*.5)h.hp=Math.max(Math.min(h.hpA,G.S.life),G.S.life*.5);h.hpA=h.hp}
 Object.assign(ST,{igR:'{}% menos Duração do Fogo em ti',psR:'{}% menos Duração do Veneno em ti',blR:'{}% menos Duração do Sangramento em ti',shR:'{}% menos Duração do Choque em ti',frR:'{}% menos Duração do Congelamento em ti'});
