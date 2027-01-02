@@ -23,7 +23,7 @@ function ltPeca(it){const b=BASE[it.b],w=b.w;if(b.jk)return'joia';if(isFl(b))ret
  if(b.sl==='anel'||b.sl==='amuleto')return'anel';if(b.sl==='cinto'||b.k==='aljava')return'couro';if(b.k==='foco')return'vidro';return{ar:'metal',ev:'couro',es:'pano'}[b.d]||'couro'}
 const LTOR={divino:'orbe4',anul:'orbe3',corr:'orbe3',sorte:'orbe3',extr:'orbe3',exal:'orbe2',caos:'orbe2',regio:'orbe2',artif:'orbe2',osso:'orbe2'};
 /* Únicos que só vêm de um chefe ou sítio */
-const ltChefe=u=>{const q=UQM[u];return!!(q&&(q.pb||q.tp||q.fo||q.un||q.vz))};
+const ltChefe=u=>{const q=UQM[u];return!!(q&&(q.sx||q.pb||q.tp||q.fo||q.un||q.vz))};
 /* o que o Filtro vai fazer à peça quando a apanhares, sem lhe mexer: as mesmas regras de takeItem */
 function ltFica(it){const f=A.filt,H=Hc(),b=BASE[it.b];if(b.jk&&it.r<3)return true;if(it.u&&!A.uq[it.u])return true;let a=srQuer(it)?'guarda':f['r'+it.r];if(it.r<3&&it.il<f.min&&!isFl(b))a='vende';else if(fatOn()&&fatVale(it,b))a=fatOK(it)?'guarda':f.at.el;
  if(isFl(b)&&it.r<3)return fits(H,it)&&cmpItem(H,it).p>.01;return a==='guarda'||!!(f.up&&fits(H,it)&&gMax(H,it)>.02)}

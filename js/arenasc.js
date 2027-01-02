@@ -45,3 +45,5 @@ const CNL={agua:1,lodo:1,gelo:1,teia:1,areia:1};
 function cnPisa(dt){const cn=G.cn,h=G.h;if(!cn||cn.fim||G.over||G.bossDead)return;h.cnT=(h.cnT||0)-dt;if(h.cnT>0||h.roll)return;if(cnEst(cn,cnGr(cn,h.x,h.y),G.t)[0]!==2)return;h.cnT=.5;if(CNL[cn.v]&&!semEf(2))h.chl=Math.max(h.chl||0,.6*(1-Math.min(80,G.S.g('chlR'))/100));hurtHero(cn.dm*.5,cn.el,{dot:1,area:1})}
 /* ao andar para um alvo, não entra no chão perigoso; se ficar 3 segundos sem acertar em ninguém, atravessa */
 {const g0=heroGo;heroGo=function(x,y,dt,sp){const h=G.h;if(!G.cn||G.cn.fim||(h.wt||0)>3||cnMau(h.x,h.y))return g0(x,y,dt,sp);const X=h.x,Y=h.y,r=g0(x,y,dt,sp);if(cnMau(h.x,h.y)){h.x=X;h.y=Y;h.mt=0;return 0}return r}}
+/* ouve-se o chão quando uma parte começa a avisar */
+function cnOuve(cn,dt){if(cn.fim)return;for(let g=0;g<CNG[cn.d];g++){const s=cnEst(cn,g,G.t);if(s[0]===1&&s[1]<dt-1e-9){say('avX');return}}}

@@ -19,7 +19,8 @@ r1 coroa flor;r2 coracao espinhos;r3 caveira -;r4 fogo - v;b1 tentaculo -;b2 ped
 x1 fogo -;x2 raio hera v;x3 coroa coracao v;x4 caveira espinhos;x5 pedra -;x6 coracao espinhos v;x7 roda -;x8 penas -;x9 caveira penas;x10 presas asas;x11 fogo asas v;x12 rosa -;x13 fera -
 m1 roda -;m2 gelo -;m3 caveira cornos v;m4 rosa -;m5 papel -
 y1 fera penas;y2 hera tentaculo;y3 fera -;y4 presas cornos;y5 olho tentaculo v;y6 presas -;y7 fogo - v;y8 fogo - v;y9 pedra -;y10 caveira -;y11 mao -;y12 fogo - v;y13 asas -
-z1 tentaculo -;z2 fogo -;z3 penas -;z4 lua -;z5 papel -;z6 raio -;z7 serpente -;z8 roda -;z9 caveira -;z10 coracao -;z11 raio -;z12 gelo -;z13 papel -;z14 fera -'''
+z1 tentaculo -;z2 fogo -;z3 penas -;z4 lua -;z5 papel -;z6 raio -;z7 serpente -;z8 roda -;z9 caveira -;z10 coracao -;z11 raio -;z12 gelo -;z13 papel -;z14 fera -
+sg1 olho lua;sg2 lua serpente;sg3 serpente -;sg4 rosa -;sg5 tentaculo lua v;sg6 caveira -'''
 D={}
 for e in re.split(r'[;\n]',T):
     a=e.split();D[a[0]]=(a[1:]+['-','-','-'])[:3]

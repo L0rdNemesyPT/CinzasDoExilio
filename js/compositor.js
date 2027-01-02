@@ -16,6 +16,14 @@ const TEMA={
  a5:{bpm:92,r:50,esc:HAR,aA:[1,6,4,5],aB:[4,1,6,5],mA:"1:1 2:.5 3:.5 5:2 6:1.5 5:.5 3:2 4:1 6:1 1':1 6:1 5:1 7:1 2':2",mB:"6:1.5 1':.5 4:2 5:1 3:1 1:2 3:1 5:1 6:1 1':1 7:2 5:2",pad:'cordas',arp:'ostin',pA:'1 1 5 1 3 1 5 3',lead:['trompa','cello','flauta','trompa'],bx:'baixo',bt:[1,2,1,2],P1:'T..t..t.T...t.t.',P2:'T.ttT.t.T.ttx.tt',amb:'fogo',rev:.32},
  a6:{bpm:62,r:48,esc:EOL,aA:[1,6,4,1],aB:[6,7,3,5],mA:"3:2 2:1 1:1 1':3 7:1 6:2 4:2 5:4",mB:"6:1 1':1 3':2 2':2 7:2 7:1 5:1 3:2 2:4",pad:'coro',arp:'celesta',pA:'1 5 8 10 12 10 8 5',lead:['cello','trompa','flauta','trompa'],bx:'orgao',bt:[0,1,1,1],P1:'T...........t...',P2:'T...........t...',amb:'vento',rev:.46},
  boss:{bpm:138,r:40,esc:FRI,aA:[1,1,2,1],aB:[6,7,1,2],mA:"1':3 2':1 5:4 6:2 4:2 3:2 1:2",mB:"1':3 3':1 2':4 5:2 3:2 4:2 2:2",pad:'cordas',arp:'ostin',pA:'1 1 8 1 9 1 8 5',lead:['trompa','trompa','coroL','trompa'],bx:'baixo',bt:[1,2,2,3],P1:'T..tT.t.T..tT.tt',P2:'T.ttT.t.T.ttx.tt',P3:'T.ttx.ttT.ttx.xt',rev:.26,f2:2},
+ /* chefes dos atos III e IV */
+ boss2:{luta:1,bpm:126,r:43,esc:HAR,aA:[1,4,1,5],aB:[6,4,2,5],mA:"1:1 3:1 5:2 4:1.5 3:.5 2:2 1':2 7:1 5:1 5:4",mB:"6:2 1':2 4':3 3':1 2':2 1':2 7:4",pad:'drone',arp:'ostin',pA:'1 5 1 6 1 5 1 7',lead:['cello','trompa','flauta','cello'],bx:'pulso',bt:[1,2,2,3],P1:'F..fF...F..fF.f.',P2:'F.ffF.f.F.fFx.ff',P3:'F.fFx.fFF.fFx.xf',rev:.3,f2:2},
+ /* chefes dos atos V e VI */
+ boss3:{luta:1,bpm:152,r:42,esc:FRI,aA:[1,2,1,7],aB:[4,1,2,1],mA:"5:2 6:1 5:1 4:2 2:2 1':1 7:1 6:2 5:4",mB:"1':2 2':2 1':4 6:2 5:2 4:1 3:1 2:2",pad:'cordas',arp:'ostin',pA:'1 8 1 1 9 1 8 1',lead:['coroL','trompa','cello','trompa'],bx:'orgao',bt:[1,2,2,3],P1:'T.t.T.t.T.t.T.tt',P2:'T.tTx.t.T.tTx.tt',P3:'TttTxttxTttTxtxx',rev:.28,f2:2},
+ /* finais de ato */
+ ato:{luta:1,bpm:132,r:45,esc:HAR,aA:[1,6,7,1],aB:[4,1,2,5],mA:"1':3 2':1 3':2 1':2 2':3 7:1 1':4",mB:"4':3 3':1 1':4 2':2 4':2 7:2 2':2",pad:'coro',arp:'ostin',pA:'1 3 5 8 5 3 5 8',lead:['trompa','coroL','cello','trompa'],bx:'baixo',bt:[1,2,2,3],P1:'T..tT..tT..tT.tt',P2:'T.ttT.t.T.ttx.tt',P3:'TtttxtttTtttxtxt',rev:.34,f2:2},
+ /* chefes secretos: lento, com sinos, e a percussão só entra a meio */
+ segredo:{luta:1,bpm:104,r:45,esc:FRD,aA:[1,2,1,2],aB:[6,4,2,1],mA:"5:3 4:1 3:2 2:2 1:3 2:1 1:4",mB:"1':2 2':1 1':1 6:4 5:2 4:2 2:4",pad:'coro',arp:'celesta',pA:'1 8 5 9 1 8 6 5',lead:['flauta','cello','coroL','trompa'],bx:'pulso',bt:[0,1,1,3],P1:'F.....f.F...f...',P2:'F..f..f.F.f.x...',P3:'F.ffx.f.F.ffx.xf',rev:.48,f2:2},
  final:{bpm:146,r:48,esc:HAR,aA:[1,6,4,5],aB:[1,6,4,5],mA:"1':4 6:2 1':2 4':3 3':1 2':4",mB:"5:2 3:2 3':4 1':2 6:2 7:4",pad:'coro',arp:'ostin',pA:'1 5 8 5 3 5 8 5',lead:['trompa','coroL','trompa','coroL'],bx:'orgao',bt:[2,2,3,3],P1:'T..tT.t.T..tT.tt',P2:'T.ttT.t.T.ttx.tt',P3:'TtttxtttTtttxtxt',rev:.3,f2:2}};
 const mz=n=>440*Math.pow(2,(n-69)/12);
 const nota=(T,g,o=0)=>{const i=((g-1)%7+7)%7;return T.r+T.esc[i]+12*(Math.floor((g-1)/7)+o)};
@@ -51,7 +59,7 @@ function grava(id){const T=TEMA[id],bt=60/T.bpm,bar=bt*4,f2=T.f2||1,LEN=16*f2*ba
  const I=(ins,m,t,d,v,p)=>{if(ins==='alaude'){toca('alaude',m,t,0,v*.86,p);toca('alaude',m,t+.013,0,v*.36,-(p||0))}else if(ins==='alaudeL'){const c=Math.max(1,Math.round(d/.16));for(let i=0;i<c;i++)toca('alaude',m,t+i*d/c,0,v*(i?.6:1.05),.12)}else if(ins==='coroL')toca('coro',m,t,d,v*1.9,p||.05);else if(ins==='pulso')for(let i=0;i<4;i++)toca('baixo',m+(i===3?7:0),t+i*d/4,d/4*.7,v*(i?.7:1));else toca(ins,m,t,/harpa|marimba|celesta|^.$/.test(ins)?0:d,v,p)};
  const PN={cello:-.14,trompa:.16,flauta:.1,t:.25,s:-.3,f:.2};
  const mA=lerMel(T.mA),mB=lerMel(T.mB),pA=T.pA.split(' '),hu=x=>x+(Math.random()-.5)*.012;
- for(let rep=0;rep<f2;rep++)for(let S=0;S<4;S++){const B=S===2,ch=B?T.aB:T.aA,t0=(rep*16+S*4)*bar+.02,luta=id==='boss'||id==='final';
+ for(let rep=0;rep<f2;rep++)for(let S=0;S<4;S++){const B=S===2,ch=B?T.aB:T.aA,t0=(rep*16+S*4)*bar+.02,luta=id==='boss'||id==='final'||!!T.luta;
   for(let b=0;b<4;b++){const g=ch[b],t=t0+b*bar,mai=S===3||f2>1&&S>1;
    const A=[g,g+2,g+4].map(q=>{let x=nota(T,q,1);while(x>T.r+21)x-=12;while(x<T.r+9)x+=12;return x});(T.pad==='drone'?[nota(T,1,0),nota(T,5,0),...A.slice(0,2)]:A).forEach((x,i)=>I(T.pad,x,t,bar,(S===0&&!rep?.72:.9)+(mai?.15:0),(i-1)*.4));
    const gb=nota(T,g,0)-(T.r>=48?12:0);if(T.bx==='baixo'){I('baixo',gb,t,bar*.5,.9);I('baixo',nota(T,g+(b&1?4:0),0)-(T.r>=48?12:0),t+bar*.5,bar*.5,.75)}else I(T.bx,gb,t,bar,.9);

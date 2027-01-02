@@ -11,8 +11,10 @@ function saida(h){let b=null;const L=G.tg.filter(g=>g.t>=.22&&g.dl-g.t<1.15);for
 function poca(x,y,r,dur,dps,el){if(!walk(x,y))return;if(G.hz.length>=14)G.hz.shift();G.hz.push({x,y,r,dur,dps,el,t:0,nx:.35})}
 function hzStep(dt){const h=G.h;for(const z of G.hz){z.t+=dt;z.nx-=dt;if(z.nx<=0){z.nx=.5;if(!G.over&&Math.hypot(h.x-z.x,h.y-z.y)<z.r+.05)hurtHero(z.dps*.5,z.el,{dot:1,area:1})}}if(G.hz.length)G.hz=G.hz.filter(z=>z.t<z.dur&&!G.bossDead)}
 function puxa(e,h,m=1.3){for(let i=0;i<40;i++){const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<=m)break;const X=h.x+(e.x-h.x)/d*.15,Y=h.y+(e.y-h.y)/d*.15;if(!walk(X,Y))break;h.x=X;h.y=Y}h.roll=null;unstick(h)}
+/* som do aviso, conforme a forma; quando saem muitos ao mesmo tempo ouve-se só o primeiro */
+const AVS={c:'avC',l:'avL',a:'avA',s:'avS'};function avisa(e,k){if((e.avT||-9)>G.t-.32||!AVS[k])return;e.avT=G.t;say(AVS[k])}
 /* ferramentas de um golpe */
-function mkK(e){const h=G.h,D=e.dm,rg=e.hp<e.mhp*.45,put=(o,dl,m,x)=>{const g=Object.assign({t:0,dl,dm:D*m,el:e.el,src:e,sg:1},o,x);G.tg.push(g);return g},K={e,h,D,rg,a:Math.atan2(h.y-e.y,h.x-e.x),
+function mkK(e){const h=G.h,D=e.dm,rg=e.hp<e.mhp*.45,put=(o,dl,m,x)=>{const g=Object.assign({t:0,dl,dm:D*m,el:e.el,src:e,sg:1},o,x);G.tg.push(g);avisa(e,o.k);return g},K={e,h,D,rg,a:Math.atan2(h.y-e.y,h.x-e.x),
  C:(x,y,r,dl,m,o)=>put({k:'c',x,y,r},dl,m,o),L:(x,y,a,len,w,dl,m,o)=>put({k:'l',x,y,a,len,w},dl,m,o),A:(x,y,r0,r,dl,m,o)=>put({k:'a',x,y,r0,r},dl,m,o),S:(x,y,a,hw,r,dl,m,o)=>put({k:'s',x,y,a,hw,r},dl,m,o),
  w:(t,f)=>e.q.push({t,f}),P:(x,y,r=1,dur=4,m=.55)=>poca(x,y,r,dur,D*m,e.el),mira:()=>{K.a=Math.atan2(h.y-e.y,h.x-e.x);e.dir=dirOf(h.x-e.x,h.y-e.y);return K.a},
  vai:(x,y)=>{fxp({k:'onda',x:e.x,y:e.y,r:.9,c:ELC[e.el],d:.35});if(walk(x,y)){e.x=x;e.y=y}unstick(e);fxp({k:'onda',x:e.x,y:e.y,r:1.1,c:ELC[e.el],d:.35})},
