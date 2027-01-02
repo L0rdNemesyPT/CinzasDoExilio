@@ -6,6 +6,7 @@ def m(n,fam,q,pose=V0,c='#ffb040',c2=None,mots=(),luz=True,seed=0,**k):
     d=dict(ST);d.update({GEMA:g(c,1),GEMA2:g(c2 or c,.9),LUZ:g(c,1)});d.update({globals()[x]:y for x,y in k.items()});p(n,fam,q,pose,d,mots,(0,0,.1,*g(c)[:3],.10) if luz else None,seed=seed)
 # orbes
 m('o_trans','orb2',(0,),c='#4a78ff',FERRO=[.10,.11,.16]);m('o_aum','orb2',(1,),c='#30b8ff',OURO=[.25,.42,.62]);m('o_regio','orb2',(2,),(-.3,.16,0,1),c='#b01030',c2='#ffd24a');m('o_alq','orbe',(23,),(-.42,.16,0,1),c=RUB,c2=ESM,LUZ=g('#ffb030',1));m('o_exal','orbe',(21,),(.28,.22,.06,1),c='#ffb860');m('o_caos','orbe',(20,),(.3,.25,0,1),c='#8a2aff');m('o_anul','orb2',(6,),c='#e8f0ff');m('o_divino','orbe',(22,),(-.22,.12,0,1),c='#2a62e8',PRATA=[.70,.58,.34]);m('o_artif','orb2',(8,),c='#ff9a30');m('o_sucata','orb2',(9,),(-.3,.22,0,1),c='#ff8a30',FERRO=[.22,.17,.14]);m('o_corr','orb2',(10,),c='#ff1830',c2='#ff1830',FERRO=[.12,.03,.035],luz=True);m('o_osso','orb2',(11,),c='#8cff7a');m('o_sorte','orb2',(4,),(-.26,.16,0,1),c='#18a848');m('o_extr','orb2',(5,),(-.3,.26,0,1),c='#38d8ff')
+m('o_frat','orb2',(12,),(.26,.16,0,1),c='#ff6a1a',FERRO=[.15,.13,.14]);m('o_visao','orb2',(13,),(-.18,.10,0,1),c='#3af0d0',c2='#28c8b0')
 # runas
 fam=[]
 for k,n,c,f,gr in J['RUNE']:

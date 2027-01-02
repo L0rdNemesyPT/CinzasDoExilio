@@ -1,0 +1,23 @@
+'use strict';
+/* ===== ORBES MAIORES E PERFEITOS, FRATURA E VISÃO: Bancada, Mercado, sons e Guia ===== */
+Object.assign(MV,{trans2:.12,aum2:.18,regio2:1,caos2:2.4,exal2:3,trans3:1.6,aum3:2.2,regio3:6,caos3:15,exal3:18,frat:16,visao:60});
+for(const k in ORB)if(ORB[k].v)LTOR[k]=ORB[k].v===3?'orbe4':'orbe3';LTOR.frat=LTOR.visao='orbe4';
+/* desenhos de reserva: o orbe normal com uma orla e pontos, e dois próprios */
+for(const k in ORB)if(ORB[k].v)MIS[k]=P=>{MIS[ORB[k].bs](P);P.add(rng2(0,0,15,1.4),mMet(ORB[k].v===3?'#ffd060':'#d8e0ec'),{b:1.2})};
+MIS.frat=P=>{P.add(cir(0,0,12),mGem('#c84a1a',0,0,13),{b:6});P.add(uni(seg(-9,-8,1,0,1.6),seg(1,0,-3,9,1.6),seg(1,0,10,-5,1.4)),mMet('#2a1a14'),{b:1})};
+MIS.visao=P=>{P.add(ell(0,0,14,8.5),mMet('#8ab8b0'),{b:3});P.add(cir(0,0,6),mGem('#5af0d8',0,0,7),{b:5});P.add(cir(0,0,2.2),mMet('#10201e'),{b:1})};
+/* versões de um orbe, com quantos tens de cada */
+const orVers=o=>OMF.includes(orB(o))?`<div class="seg orv">${[1,2,3].map(v=>{const k=orB(o)+(v>1?v:'');return`<button class="${o===k?'on':''}" data-a="cO" data-v="${k}">${v===1?'Normal':OMN2[v]}<small>×${A.orb[k]||0}</small></button>`}).join('')}</div>`:'';
+const orTot=o=>[o,o+2,o+3].reduce((a,k)=>a+(A.orb[k]||0),0),orOk=(it,o)=>(OMF.includes(o)?[o,o+2,o+3]:[o]).some(k=>A.orb[k]>0&&!craftErr(it,k));
+/* diferença entre a peça agora e como ficaria */
+function orDif(it,n){const s=m=>JSON.stringify(m.slice(0,4)),a=new Map(it.m.map(m=>[s(m),m])),b=new Map(n.m.map(m=>[s(m),m])),L=[];
+ const ln=(c,t,p,m)=>L.push(`<div class="ord ${c}"><b>${t}</b><span>${modIt(p,m)}${p.u?'':` <small>${modT(p,m)}</small>`}</span></div>`);
+ const fo=it.m.filter(m=>!b.has(s(m))),en=n.m.filter(m=>!a.has(s(m)));for(const m of fo){const j=en.findIndex(q=>q[0]===m[0]&&q[1]===m[1]);if(j>=0){const q=en.splice(j,1)[0];L.push(`<div class="ord md"><b>Muda</b><span>${modIt(it,m)} → ${modIt(n,q)}</span></div>`)}else ln('dn','Sai',it,m)}for(const m of en)ln('up','Entra',n,m);
+ if(n.r!==it.r)L.unshift(`<div class="ord md"><b>Passa a</b><span style="color:${RC[n.r]}">${['Normal','Mágica','Rara','Única'][n.r]}</span></div>`);if((n.so||0)>(it.so||0))L.push('<div class="ord up"><b>Abre</b><span>1 encaixe para runas</span></div>');if((n.q||0)>(it.q||0))L.push(`<div class="ord up"><b>Qualidade</b><span>${it.q||0}% → ${n.q}%</span></div>`);if(n.ci&&!it.ci)L.push(`<div class="ord up"><b>Poder</b><span>${modTxt(n.ci[0],n.ci[1])}</span></div>`);if(n.co&&!it.co)L.push('<div class="ord dn"><b>Fica</b><span>corrompida, e já não muda mais</span></div>');return L.join('')}
+const omDe=o=>{const k=Object.keys(OMN).find(q=>OMN[q].o===orB(o));return k&&A.omOn[k]&&A.om[k]>0?k:null};
+{const i0=itemHTML;itemHTML=function(it){const h=i0(it);return it.vi?h.replace(/<small class="rar">/,'<small style="color:#9af0e0">Com Visão: mostra o que o próximo orbe lhe faz</small><small class="rar">'):h};
+ const s0=sheetCraft;sheetCraft=function(){s0();const f=cI&&findIt(cI);if(!f||!f.it.vi||cT!=='orb')return;const it=f.it,m=$('shB').querySelector('.msg');if(!m)return;let h='';if(['sorte','extr'].includes(cO))h='<p>A Visão não mostra o que este orbe faria.</p>';else{const r=orVe(it,cO,omDe(cO));if(r)h=`<h3>O que vai sair</h3>${orDif(it,r[0])||`<p>${r[1]||'A peça fica igual.'}</p>`}<p>Experimenta os outros orbes antes de escolher. A Visão gasta-se quando usares um.</p>`}
+  if(h)m.insertAdjacentHTML('afterend',`<div class="orvis">${h}</div>`)};
+ const c0=ACT.cO;ACT.cO=function(d){const v=d.v;if(OMF.includes(v)&&orB(cO)!==v&&!A.orb[v]){const k=[v+2,v+3].find(q=>A.orb[q]>0);if(k)d={...d,v:k}}return c0.call(ACT,d)};
+ const u0=ACT.cuse;ACT.cuse=function(d){const o=cO,n=A.orb[o]||0,r=u0.call(ACT,d);if(cT==='orb'&&(A.orb[o]||0)<n){if(ORB[o].v)cnt('om2');if(o==='frat')cnt('frt');if(o==='visao')cnt('vis')}return r}}
+GITN.push(['Orbes Maiores e Perfeitos','#ffe08a',`Cinco orbes têm versões melhores: Transmutação, Aumento, Régio, Exaltado e Caos. O Maior só deixa sair atributos de nível ${OMV[2]} ou mais e o Perfeito de nível ${OMV[3]} ou mais. Começam a aparecer no lugar dos normais em sítios de nível 50 e 65, e trocam-se no Câmbio.`],['Orbe da Fratura','#ff9a5a','Prende para sempre um atributo ao acaso de uma peça Rara com 4 ou mais. Quanto menos atributos tiver a peça, maior a hipótese de prender o que queres. Vem dos chefes a partir do nível 50, sobretudo dos de topo e dos secretos.'],['Orbe da Visão','#9af0e0','Depois de o usares, a Bancada mostra exatamente o que cada orbe faria àquela peça. Escolhe o melhor resultado e usa-o. É dos mais raros do jogo: vem dos chefes de topo, dos secretos e dos mapas mais altos.']);
