@@ -22,8 +22,8 @@ const raiosDe=(K,x,y,n,a0,len,w,dl,m)=>{for(let i=0;i<n;i++)K.L(x,y,a0+i*6.283/n
 for(const[k,s]of Object.entries({forjaF:'martelada fornalha lingotes',mareF:'relogio ondaC paraT',juizF:'balanca sentencaF veredito',cinzaF:'martelada fornalha passosC'}))BOSS[k].sig=s.split(' ');
 /* ---------- fases ----------
    Ao chegar à Vida marcada, o chefe pára, fica imune um instante, muda de elemento e de golpes. Nenhum golpe salta uma fase. */
-const fsProx=e=>{const F=BOSS[e.bk]&&BOSS[e.bk].fs;return F&&F[e.fsN||0]};
+const fsDe=e=>e.fsq||BOSS[e.bk]&&BOSS[e.bk].fs,fsProx=e=>{const F=fsDe(e);return F&&F[e.fsN||0]};
 function fsMorte(e){const f=fsProx(e);if(!f)return false;e.hp=e.mhp*f.p;return true}
-function faseStep(e,dt){if(e.imu>0&&!e.mods.length&&!e.pos)e.imu-=dt;const f=fsProx(e);if(!f||e.hp>e.mhp*f.p)return;e.fsN=(e.fsN||0)+1;e.hp=e.mhp*f.p;e.el=f.el;e.sigs=f.sig;e.bn=f.s;e.sn=0;e.lsg=0;e.imu=2.2;G.tg=G.tg.filter(g=>g.src!==e);G.hz=[];G.pr=G.pr.filter(p=>p.foe!==e);e.vol=e.esp=null;e.stn=e.frz=0;e.psn=[];e.ign=e.bld=0;
- if(!e.q)e.q=[];e.q.length=0;e.res[f.el]=Math.max(e.res[f.el],50);G.ban={t:0,s:f.t,b:1};G.shake=.6;say('trompa');fxp({k:'onda',x:e.x,y:e.y,r:5.5,c:ELC[f.el],d:.9});fxp({k:'expl',el:f.el,x:e.x,y:e.y,r:3,d:.6});
+function faseStep(e,dt){fcEntra(e);if(e.imu>0&&!e.mods.length&&!e.pos)e.imu-=dt;const f=fsProx(e);if(!f||e.hp>e.mhp*f.p)return;e.fsN=(e.fsN||0)+1;e.hp=e.mhp*f.p;e.el=f.el;e.sigs=f.sig;if(f.s)e.bn=f.s;e.sn=0;e.lsg=0;e.imu=2.2;G.tg=G.tg.filter(g=>g.src!==e);G.hz=[];G.pr=G.pr.filter(p=>p.foe!==e);e.vol=e.esp=null;e.stn=e.frz=0;e.psn=[];e.ign=e.bld=0;
+ if(!e.q)e.q=[];e.q.length=0;if(f.el)e.res[f.el]=Math.max(e.res[f.el],50);G.ban=f.n?{t:0,s:f.n,f:f.t,b:1}:{t:0,s:f.t,b:1};G.shake=.6;say('trompa');fxp({k:'onda',x:e.x,y:e.y,r:5.5,c:ELC[f.el],d:.9});fxp({k:'expl',el:f.el,x:e.x,y:e.y,r:3,d:.6});
  const K=mkK(e);K.C(e.x,e.y,2.4,1.5,1.7);K.A(e.x,e.y,2.4,5.6,2.15,1.7);e.hold=2.3;e.mc=2.6;for(const o of['a','b']){const h=G.h;h.fl[o==='a'?'v':'m']=Math.min(60,(h.fl[o==='a'?'v':'m']||0)+20)}}

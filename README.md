@@ -106,6 +106,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/reforja.js` | Materiais de cerco, atributos presos e atributos Forjados em Sangue |
 | `js/pares.js` | Comparação de anéis e elixires com os dois que estão equipados |
 | `js/finaisg.js` | Golpes dos Finais e mudanças de fase |
+| `js/fasesc.js` | Chefes da campanha: fases, falas, golpes novos e apresentação |
 | `js/filtro.js` | Filtro de loot por atributos: etiquetas, escalão e classe |
 | `js/unicos2.js` | Revisão dos Únicos e subida dos que já estão nos saves |
 | `js/suppoe.js`, `js/suppoeg.js`, `js/supfich.js` | Suportes à maneira do Path of Exile 2: dados e regras, motor e menus |
@@ -148,6 +149,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/passivas.js`, `testes/auras.js` | Testa as passivas, as Ascendências, as auras e as suportes delas |
 | `testes/ia.js` | Põe cada papel dos monstros em combate e confirma o que faz |
 | `testes/defesa.js` | Confirma a guarda, o aparar, o atordoar e a dificuldade |
+| `testes/fases.js` | Confirma as fases, as falas e a Vida dos chefes da campanha |
 | `testes/saves.js` | Estraga cada campo de um progresso e confirma que o jogo abre sempre |
 | `testes/mapas.js` | Gera quase 2000 mapas e confirma que se chega a tudo |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |

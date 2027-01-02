@@ -42,7 +42,7 @@ function mePod(e){if(!G.def.pod||G.def.pin||e.bk==='fonteC'||e.bk==='furiaE')ret
 /* o Nexo: quando o chefe cai, sai de lá a Fonte */
 /* a Fúria luta ao lado do chefe do sítio */
 function meFuria(){for(const e of G.mobs)if(e.bk==='furiaE'){e.mhp*=3.6;e.hp=e.mhp;e.dm*=2.2;e.mc=1.5}}
-function meMorre(e){if(!G.def.nexo||e.bk==='fonteC'||G.nxF)return;G.nxF=1;spawnBoss(G.map.bossR,'fonteC');const f=G.boss;f.x=e.x;f.y=e.y;unstick(f);f.mhp*=1.5;f.hp=f.mhp;f.dm*=1.45;f.aw=1;f.mc=2;f.imu=1.6;fxp({k:'expl',el:4,x:f.x,y:f.y,r:3.4,d:.7});fxp({k:'onda',x:f.x,y:f.y,r:6,c:'#ff4a5a',d:1});G.shake=.7;say('trompa')}
+function meMorre(e){if(!G.def.nexo||e.bk==='fonteC'||G.nxF)return;G.nxF=1;spawnBoss(G.map.bossR,'fonteC');const f=G.boss;f.x=e.x;f.y=e.y;unstick(f);f.mhp*=1.5;f.hp=f.mhp;f.dm*=1.45;f.aw=1;f.apr=1;f.mc=2;f.imu=1.6;fxp({k:'expl',el:4,x:f.x,y:f.y,r:3.4,d:.7});fxp({k:'onda',x:f.x,y:f.y,r:6,c:'#ff4a5a',d:1});G.shake=.7;say('trompa')}
 function mePremio(e){const x=e.x,y=e.y,P=k=>Math.random()*100<(G.at[k]||0);if(e.pod){for(let i=0;i<3;i++)avIt(x,y,{rar:220+G.o.rar});avIt(x,y,{r:2});if(G.mp)drop(x,y,{k:'map',m:mkMap(Math.min(15,G.mp.t+1))});if(G.L>=50&&Math.random()<.08)drop(x,y,{k:'gem',g:'l',id:pick(LNS)});if(P('podU'))avIt(x,y,{r:3});if(P('podT')){const t=mkTab(2);if(dTab(t)){(G.run.tab=G.run.tab||[]).push(t);logL(tabN(t),'#ffe08a')}}}
  if(G.def.pin&&P('pinU'))avIt(x,y,{r:3});if(e.bk==='fonteC'){for(let i=0;i<3;i++)avIt(x,y,{rar:260+G.o.rar});drop(x,y,{k:'orb',o:'corr'});drop(x,y,{k:'orb',o:pick(['exal','divino','caos'])})}if(e.bk==='furiaE')for(let i=0;i<4;i++)avIt(x,y,{rar:300+G.o.rar})}
 /* outro chefe à solta: um Raro com o nome e o tamanho de um chefe */
