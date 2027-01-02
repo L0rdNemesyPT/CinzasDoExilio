@@ -49,8 +49,8 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*S;vec2 u=vec2(v.x,1.-v.y);/* o ar que uma on
  /* o que os efeitos pintaram no chão traz a sua própria luz: não se lava com a do herói; por cima das figuras (z>0) não conta */if(gf>0.&&z<.05){vec4 f=texture2D(F,u);f.rgb*=f.a;float q0=max(max(f.r,f.g),f.b),m=smoothstep(.04,.30,q0)*smoothstep(.22,.62,q0/max(f.a,.01));o=mix(o,o*(1.-f.a*.8)+f.rgb,m*.95);}
  vec3 gl=vec3(0.);if(gb>0.){vec3 e=texture2D(B1,v).rgb,w=texture2D(B2,v).rgb;gl=(e*1.3+w*2.5)*gb;gl=gl/(1.+max(max(gl.r,gl.g),gl.b)*1.25)*(1.-.55*lu);
   /* o que um feitiço pintou já é luz: guarda a sua cor e a sua forma */
-  if(gx>0.){vec3 y=abs(texture2D(C,u).rgb-texture2D(X,u).rgb);float m=smoothstep(.06,.34,max(max(y.r,y.g),y.b))*smoothstep(.2,.55,max(max(c.r,c.g),c.b));gl*=.8;o=mix(o,c*(.93-a*.12)+hz*.05,m*.86);gl*=1.-m*.62;}o+=gl;}
- if(!(on&&rq>14.5)){vec3 x=max(o-.74,0.);o=min(o,.74)+x/(1.+x*2.6);}
+  if(gx>0.){vec3 y=abs(texture2D(C,u).rgb-texture2D(X,u).rgb);float m=smoothstep(.06,.34,max(max(y.r,y.g),y.b))*smoothstep(.2,.55,max(max(c.r,c.g),c.b));gl*=.8;o=mix(o,c*(.93-a*.12)+hz*.05,m*.86);gl*=1.-m*.62;}/* onde já há muita luz o brilho quase não soma: senão a luta desaparece num clarão */o+=gl*(1.-.6*smoothstep(.42,.9,dot(o,vec3(.3,.59,.11))));}
+ if(!(on&&rq>14.5)){vec3 x=max(o-.66,0.);o=min(o,.66)+x/(1.+x*3.4);}
  if(gt>0.){/* cor de cinema: sombras frias, luzes quentes, menos saturação e uma curva suave */float y=dot(o,vec3(.3,.59,.11));o=mix(vec3(y),o,mix(.70,.96,smoothstep(.35,.85,y)));o=mix(o,o*mix(vec3(.86,.95,1.12),vec3(1.08,1.01,.90),smoothstep(.06,.5,y)),.8*gt);o=mix(o,o*o*(3.-2.*o),.22*gt)*1.10;}
  if(on||gl.r+gl.g+gl.b>.03)o=floor(o*80.+by(p)*.9+.05)/80.;gl_FragColor=vec4(o,1.);}`;
 /* o que dá luz: o que está marcado como luz própria (15) e tudo o que os feitiços pintaram por cima (diferença para a imagem X, tirada antes deles) */

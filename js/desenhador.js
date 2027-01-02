@@ -4,7 +4,7 @@
    Recebe pedidos de oficina.js, procura primeiro no que ficou guardado neste aparelho (IndexedDB) e só desenha o que faltar.
    O resultado é, píxel a píxel, o que o jogo faria sozinho.
    VD muda quando muda algum ficheiro de desenho (testes/versao.js trata disso) e deita fora o que estava guardado. */
-/*VD*/const VD='90733ce975';/*FIMVD*/
+/*VD*/const VD='4fd001f25b';/*FIMVD*/
 const DZL=['render','graficos','oclusao','relevo','models','suave','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','habil','look','draw','efeitos','som','look3','atlas','itens','cores','golpes','heroi','monstros','cenario','ruido','efeitos2','particulas','rasto','procedural','eventosd','ascendd','habpoed','vila','temploui','animar','reflexos','objetos','corpos'];
 /* aqui não há página: umas folhas a fingir guardam os píxeis; tudo o resto da página não faz nada */
 (()=>{const nada=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='length'?0:nada(),set:()=>true,apply:()=>nada(),construct:()=>nada()});

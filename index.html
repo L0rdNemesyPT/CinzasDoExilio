@@ -83,6 +83,13 @@ img[src^="blob:"]{image-rendering:auto}.arte .it .hd img,.arte .stage.fr img,.ar
 .nav{position:fixed;left:0;right:0;bottom:0;height:var(--nav);padding:0 4px var(--B);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#140e10 var(--tx);background-size:128px;border-top:2px solid #0a0606;box-shadow:0 -1px 0 var(--ln2),inset 0 1px 0 #fff1;z-index:3}
 .nav button{position:relative;display:grid;place-content:center;justify-items:center;gap:2px;font-size:14px;font-weight:600;color:var(--dim)}.nav img{width:28px;height:28px;filter:grayscale(.7) brightness(.85)}.nav .on{color:#ffe7a6;background:linear-gradient(#e8b84a38,#e8b84a00)}.nav .on img{filter:none}.nav .on:before{content:"";position:absolute;left:12%;right:12%;top:0;height:3px;background:var(--gold)}.nav i{position:absolute;top:5px;left:calc(50% + 8px)}
 .nav .mid{color:#ffe7a6}.nav .mid img{width:42px;height:42px;filter:none;margin-top:-12px;filter:drop-shadow(0 0 7px #a07aff)}
+
+/* com um menu aberto o portal encolhe: tapava os botões do fundo */
+.arte body:has(#sheet:not([hidden])) .nav .mid img{width:50px;height:50px;margin-top:-10px}
+/* alvos de toque maiores do que o texto, sem mexer no desenho */
+@media (min-width:360px) and (orientation:portrait){.lab:after{content:"";position:absolute;inset:-9px -6px}}
+/* telemóvel deitado: o botão Grupo tapava "Dungeons" */
+@media (orientation:landscape) and (max-height:480px){.home #labels{left:120px}}
 </style>
 <button id="gpB" class="oh" data-a="grupo"></button><div class="top oh"><button id="who" data-a="heroi"></button><div class="pill"><img id="gI" alt="Ouro"><span id="gold">0</span></div><button class="sq" data-a="cfg" aria-label="Definições"><svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="#e8d5a8"><path d="M5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM2 2h2v1h4V2h2v2H9v4h1v2H8V9H4v1H2V8h1V4H2zM5 5v2h2V5z" fill-rule="evenodd"/></svg></button></div>
 <div id="labels" class="oh"></div>
@@ -219,7 +226,7 @@ h3{margin:20px 0 9px;font-family:'Cinzas Titulo',serif;font-size:calc(19px*var(-
 .so.ch:before,.so.ch:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.so.ch:before{inset:16%;background:radial-gradient(circle,var(--c) 30%,#0000 72%);opacity:.75;animation:soB 3.2s ease-in-out infinite;z-index:0}.so.ch:after{inset:-14%;background:radial-gradient(circle,var(--c) 20%,#0000 68%);opacity:.22;animation:soA 3.2s ease-in-out infinite;z-index:-1}.so img:first-child{z-index:-1}.so .r{z-index:1}.so .g{z-index:2}.so{isolation:isolate}
 @keyframes soB{50%{opacity:.4}}@keyframes soA{50%{opacity:.1}}.so.nov .r{animation:soR .42s cubic-bezier(.5,0,.9,.6) backwards}.so.nov .g{animation:soG .3s .36s ease-out backwards}.so.nov:after{animation:soF .7s .36s ease-out backwards}@keyframes soR{0%{transform:translateY(-34px) scale(1.7) rotate(-14deg);opacity:0;filter:brightness(2)}60%{opacity:1}}@keyframes soG{0%{transform:scale(1.35);opacity:0}}@keyframes soF{0%{opacity:1;transform:scale(.5)}40%{opacity:.85;transform:scale(1.55)}100%{opacity:.22;transform:none}}
 @media(prefers-reduced-motion:reduce){.so,.so *,.so:before,.so:after{animation:none!important}}.skp{position:absolute;left:-4px;bottom:-4px;display:flex;z-index:2;filter:drop-shadow(0 1px 1px #000)}.sl .skp img{position:static;width:16.5px;height:16.5px;image-rendering:pixelated;animation:none!important;transform:none!important}.sl .skp img+img{margin-left:-2px}.sl .skp:has(img:nth-child(3)) img+img{margin-left:-6px}.sl:has(.skp img:nth-child(3)) u{bottom:10px}
-@media(max-width:374px){#shX .pill,#shX>*{font-size:13px;padding-left:4px;padding-right:4px;gap:3px}#shX img{width:16px;height:16px}.sh h2{font-size:21px;padding-left:2px}.cls button span{font-size:10.5px!important}#who .um{white-space:normal;line-height:1.05;font-size:12.5px}.hud small{font-size:12.5px;letter-spacing:-.2px}.fl span{font-size:10.5px;letter-spacing:-.5px}}
+@media(max-width:374px){#shX .pill,#shX>*{font-size:13px;padding-left:4px;padding-right:4px;gap:3px}#shX img{width:16px;height:16px}.sh h2{font-size:21px;padding-left:2px}.cls button span{font-size:11px!important;letter-spacing:-.45px}#who .um{white-space:normal;line-height:1.05;font-size:12.5px}.hud small{font-size:12.5px;letter-spacing:-.2px}.fl span{font-size:10.5px;letter-spacing:-.5px}}
 #tip{border:0;background:linear-gradient(90deg,#4a3216f2,#1a1315f2);box-shadow:0 0 0 1px var(--gold);padding:6px 12px}
 #shB.full .abas{position:static;flex:none}
 .px button{background:#120c0ee6!important}

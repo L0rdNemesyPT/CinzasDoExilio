@@ -70,7 +70,7 @@ async function nvSubmete(){if(nvOcup)return;const n=$('ctN').value.trim().replac
 function nvConfirma(r){return new Promise(ok=>{const i=r.info&&Array.isArray(r.info.h)?r.info.h:[];$('conta').innerHTML=`<div class="ctC"><h2>A tua conta já tem um jogo</h2><h3>Na nuvem</h3><div class="msg fr ctH"><div>${nvLista(i)}</div></div><h3>Neste aparelho</h3><div class="msg fr ctH"><div>${nvLista(nvInfo().h)}</div></div><p>O jogo da nuvem fica no lugar do que está neste aparelho. Se preferires guardar este, cria uma conta nova.</p><button class="btn gold big wide" data-a="ctX" data-v="1">Usar o jogo da nuvem</button><button class="btn wide" data-a="ctX">Voltar</button></div>`;nvEscolha=ok})}
 let nvEscolha=null;
 function nvPronto(a,b){const f=nvFim;if(boot.ok){TV.h=null;cI=null;nvCasa();if(!A.heroes.length)sheetNew(1)}if(f)f();setTimeout(()=>toast(a,b),300)}
-function nvLimpa(){A=newAcc();ts0=0;canSave=false;try{localStorage.removeItem(SKEY)}catch(e){}idbPut('null')}
+function nvLimpa(){A=newAcc();ts0=0;canSave=false;try{localStorage.removeItem(SKEY);localStorage.removeItem(SKA)}catch(e){}idbPut('null')}
 /* ---------- definições ---------- */
 const nvEstado=()=>nvEst==='rede'?'Sem ligação à nuvem. O jogo está guardado neste aparelho e segue para a nuvem quando a ligação voltar.':nvEst?'A nuvem não aceitou a última gravação. O jogo está guardado neste aparelho.':CT&&CT.e?'Guardado na nuvem e neste aparelho às '+nvHora(CT.e)+'.':'Ainda sem jogo guardado na nuvem.';
 function nvHTML(){if(!nvUsa)return'';if(!nvSessao())return'<h3>Conta</h3><p>Estás a jogar só neste aparelho. Com uma conta, o teu jogo fica guardado na nuvem.</p><button class="btn gold wide" data-a="ctA">Criar conta ou entrar</button>';

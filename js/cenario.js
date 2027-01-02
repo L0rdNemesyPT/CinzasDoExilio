@@ -254,8 +254,8 @@ wallFn=function(k,tall,v,b){const nb=Object.keys(BIO).find(q=>BIO[q]===b||BIO[q]
   /* topo: lajes soltas, para a parede vista de cima não ser um quadrado liso */
   for(const[x,y]of[[-.26,-.26],[.26,-.26],[-.26,.26],[.26,.26]])if(hash(v*3+(x>0?1:0),y>0?2:1)>.22)g.box(x,y,1.18,.46,.46,.02+hash(v,(x>0?1:0)+(y>0?2:0))*.05,hash(x*50|0,v+(y*50|0))>.5?K.l:fm(shd(wc,1.02),.14));
   (OR[(C.par||['liso'])[v%6]]||OR.liso)(g,K);
-  if(nb==='fortaleza'){g.sph(-.1,-.1,1.2,.56,.52,.08,M.snow).sph(.3,.2,1.19,.3,.34,.06,M.snow);face(g,()=>g.sph(.52,-.1,.0,.12,.44,.1,M.snow))}
-  if(nb==='tumulo')face(g,()=>g.sph(.52,.12,-.01,.2,.42,.11,fm('#c4a463',.12)));
+  if(nb==='fortaleza'){/* manto de neve contínuo de bloco para bloco, com a beira irregular; eram bolas iguais e pareciam cogumelos */const nA=fm('#aab6c2',.1),nB=fm('#8d9aa8',.1);g.box(0,0,1.18,1.06,1.06,.055,nA);rep(5,i=>g.sph(hash(i,v*3)*.8-.4,hash(v*3,i)*.8-.4,1.225,.2+.14*hash(i,v),.17+.12*hash(v,i+4),.028,i&1?nB:nA));face(g,()=>{rep(4,i=>g.box(.535,-.4+i*.266+hash(i,v)*.06,1.1-.09*hash(v,i+2),.03,.2+.1*hash(i,v+7),.08+.09*hash(v,i+2),i&1?nB:nA));rep(3,i=>g.sph(.52,-.34+i*.33+hash(i,v+1)*.1,-.02,.06+.05*hash(i,v),.16,.045+.04*hash(v,i),i&1?nA:nB))})}
+  if(nb==='tumulo')face(g,()=>rep(3,i=>g.sph(.52,-.32+i*.32+hash(i,v)*.1,-.02,.08+.07*hash(v,i),.17,.05+.05*hash(i,v+3),fm(i&1?'#927a48':'#a58b55',.12))));
   if(C.mus&&v%2)rep(5,i=>g.sph(hash(i,v)*.8-.3,hash(v,i)*.8-.3,1.2,.13,.12,.03,laM(shd(C.mus,.9),shd(C.mus,1.4))));return}
  if(RCH[k]){const c=nb==='coracao'?'#5a2836':nb==='costaM'?'#9a998e':RCH[k][0],m=rm(c),d=rm(shd(c,.7)),l=rm(shd(c,1.2)),bl=(x,y,z,w,q,h,a,t,mt)=>g.push().t(x,y,z).rz(a).ry(t).box(0,0,-.06,w,q,h,mt).pop();
   if(!tall){bl(0,0,0,.72,.66,R(.2,.28),.3+v,.08,m);bl(.28,.22,0,.36,.34,.2,.9,.12,d);bl(-.22,.28,0,.3,.3,.14,.2,.1,l);if(nb==='costaM'||nb==='praia')g.sph(.1,.3,.0,.4,.24,.06,fm(b.g,.12));return}

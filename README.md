@@ -144,6 +144,8 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/comparar.js` | Equipa peças que o jogo diz serem melhores e mede em combate se o são |
 | `testes/atlas.js` | Confirma as Pedras-Guia, as passivas do Atlas, os Mestres, os Sítios Únicos e as Tábuas |
 | `testes/passivas.js`, `testes/auras.js` | Testa as passivas, as Ascendências, as auras e as suportes delas |
+| `testes/saves.js` | Estraga cada campo de um progresso e confirma que o jogo abre sempre |
+| `testes/mapas.js` | Gera quase 2000 mapas e confirma que se chega a tudo |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |
 
 Os afixos dos itens são guardados pela posição na lista. **Junta sempre os novos no fim**, senão os itens dos saves antigos mudam. O mesmo vale para os nós da árvore.
