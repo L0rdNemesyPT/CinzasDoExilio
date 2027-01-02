@@ -113,6 +113,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `js/runas.js`, `js/runaui.js` | 98 runas (4 escalões, Antigas, Nobres, Núcleos e Ídolos): dados, origem e Bancada |
 | `js/gemas.js` | Cargas, combos, qualidade, suportes, Linhagem, habilidades e lacaios |
 | `js/arvore.js` | Anéis de fora da árvore, fundamentais, Joia do Tempo e repor passivas |
+| `js/ia.js` | Como lutam os monstros: o papel de cada criatura, grupos, rondas, emboscadas e manhas |
 | `js/modmob.js` | Modificadores dos monstros e estados no herói |
 | `js/eventos.js`, `js/eventosd.js` | Eventos das dungeons (santuários, cofres, espíritos, círculos…), desenho deles e Guia |
 | `js/efeitos2.js` | Totens, feixes, chuvas, marcas nos inimigos e modelos dos lacaios |
@@ -144,6 +145,7 @@ Joga-se no browser, em https://l0rdnemesypt.github.io/CinzasDoExilio/, ou instal
 | `testes/comparar.js` | Equipa peças que o jogo diz serem melhores e mede em combate se o são |
 | `testes/atlas.js` | Confirma as Pedras-Guia, as passivas do Atlas, os Mestres, os Sítios Únicos e as Tábuas |
 | `testes/passivas.js`, `testes/auras.js` | Testa as passivas, as Ascendências, as auras e as suportes delas |
+| `testes/ia.js` | Põe cada papel dos monstros em combate e confirma o que faz |
 | `testes/saves.js` | Estraga cada campo de um progresso e confirma que o jogo abre sempre |
 | `testes/mapas.js` | Gera quase 2000 mapas e confirma que se chega a tudo |
 | `testes/arena.js` | A arena de testes usada por `combos.js` |

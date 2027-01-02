@@ -1,5 +1,5 @@
 const fs=require('fs');global.document={createElement:()=>({getContext:()=>({})})};global.window={};
-const src=['render','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','equilibrio','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
+const src=['render','data','uniques','extra','leva3','gemas','mecanica','habpoe','suppoe','afixos','perigo','finais','fortes','ascend','reforja','filtro','historia','templo','calc','arvore','unpoe','runas','unicos2','mundo','save','sim','chefes','finaisg','modmob','ia','eventos','atlarv','mestres','fortaleza','ascendg','habpoeg','unpoeg','cadeia','perchao','suppoeg','equilibrio','mercado'].map(f=>fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8').replace("'use strict';",'')).join('\n');
 const dirOfSrc="const dirOf=(dx,dy)=>(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;";
 new Function('process','require',src+'\n'+dirOfSrc+`
 const cls=process.argv[2]||'guerreiro',MAXR=+(process.argv[3]||80),VZ=process.argv[4];
@@ -9,7 +9,7 @@ const SP=['brutal','rapid','conc','fogo','multi','crit','raio','letal','perf','v
 const NV={guerreiro:['estampida','fendavulc'],arqueira:['vinhas','gasarr','barragem','tornado','pararaio'],feiticeira:['projglac','estalo','incinerar','bolaraio','condutor','fraqueza'],mercenario:['gasgran','perfura'],monge:['cascata','milecos','relampasso','sino'],bruxa:['drena','hexa','desespero'],cacadora:['lancexp','cacada'],druida:['garras','devasta'],duelista:['milcortes','lamraio'],sombra:['armgas','vortice']};PLAN[cls]=[...new Set([...PLAN[cls],...NV[cls]])];
 A.heroes=[newHero('Bot',cls)];const H=A.heroes[0];
 function manage(){
- for(let i=0;i<3;i++)for(const it of [...A.stash]){if(!fits(H,it)||!A.stash.includes(it))continue;if(cmpItem(H,it).p>.005){const s=bestSlot(H,it),r=eqWith(H.eq,it,s);H.eq=r.eq;A.stash.splice(A.stash.indexOf(it),1);A.stash.push(...r.out)}}
+ for(let i=0;i<3;i++)for(const it of [...A.stash]){if(!fits(H,it)||!A.stash.includes(it))continue;/* a mesma regra da seta do Baú: nunca troca por uma arma que apague as habilidades */const cI=cmpItem(H,it);if(typeof cmpV==='function'?cmpV(cI)==='sim':cI.p>.005){const s=bestSlot(H,it),r=eqWith(H.eq,it,s);H.eq=r.eq;A.stash.splice(A.stash.indexOf(it),1);A.stash.push(...r.out)}}
  for(const it of [...A.stash])if(BASE[it.b].jk){const n=freeSock(H);if(n!=null){H.jw[n]=it;A.stash.splice(A.stash.indexOf(it),1)}}
  while(atlFree()>0){let i=0;while(A.at.includes(i))i++;if(i>39)break;A.at.push(i)}
  for(const it of A.stash){A.gold+=sellV(it)}A.stash=[];
